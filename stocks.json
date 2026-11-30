@@ -2,43 +2,43 @@
   {
     "id": "ST001",
     "name": "ネクストテクノロジー",
-    "price": 808,
-    "previousPrice": 776,
-    "updatedAt": "2026-11-30T07:10:10.839346+00:00"
+    "price": 751,
+    "previousPrice": 808,
+    "updatedAt": "2026-11-30T20:57:57.362036+00:00"
   },
   {
     "id": "ST002",
     "name": "グリーンエナジー",
-    "price": 961,
-    "previousPrice": 1029,
-    "updatedAt": "2026-11-30T07:10:10.839346+00:00"
+    "price": 952,
+    "previousPrice": 961,
+    "updatedAt": "2026-11-30T20:57:57.362036+00:00"
   },
   {
     "id": "ST003",
     "name": "フューチャーAI",
-    "price": 1328,
-    "previousPrice": 1232,
-    "updatedAt": "2026-11-30T07:10:10.839346+00:00"
+    "price": 1246,
+    "previousPrice": 1328,
+    "updatedAt": "2026-11-30T20:57:57.362036+00:00"
   },
   {
     "id": "ST004",
     "name": "セントラル交通",
-    "price": 83,
-    "previousPrice": 89,
-    "updatedAt": "2026-11-30T07:10:10.839346+00:00"
+    "price": 88,
+    "previousPrice": 83,
+    "updatedAt": "2026-11-30T20:57:57.362036+00:00"
   },
   {
     "id": "ST005",
     "name": "ライフサポート",
-    "price": 380,
-    "previousPrice": 358,
-    "updatedAt": "2026-11-30T07:10:10.839346+00:00"
+    "price": 407,
+    "previousPrice": 380,
+    "updatedAt": "2026-11-30T20:57:57.362036+00:00"
   },
   {
     "id": "ST006",
     "name": "クリエイトメディア",
-    "price": 2179,
+    "price": 1962,
     "previousPrice": 2179,
-    "updatedAt": "2026-11-30T07:10:10.839346+00:00"
+    "updatedAt": "2026-11-30T20:57:57.362036+00:00"
   }
 ]
