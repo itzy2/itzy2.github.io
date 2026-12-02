@@ -3,462 +3,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MY MENU | GATE SQUARE</title>
+<title>マイメニュー | GATE SQUARE</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
-  --bg:#f5f7fa;
-  --white:#ffffff;
-  --text:#253247;
-  --muted:#718096;
-  --line:#e3e8ef;
-  --blue:#315fba;
-  --blue-dark:#244b96;
-  --blue-light:#edf3ff;
-  --green:#16845b;
-  --red:#c83d4d;
-  --shadow:0 3px 14px rgba(30,50,80,.055);
+:root {
+  --navy: #003b71;
+  --blue: #0066a6;
+  --light-blue: #eaf3fa;
+  --text: #263746;
+  --muted: #687987;
+  --line: #dce4eb;
+  --bg: #f4f7fa;
+  --white: #ffffff;
 }
 
-*{box-sizing:border-box}
+* { box-sizing: border-box; }
 
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:"Noto Sans JP",Meiryo,Arial,sans-serif;
-  line-height:1.65;
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.7;
 }
 
-button,input,textarea{font:inherit}
+button, input { font: inherit; }
 
-button{
-  cursor:pointer;
-  border:0;
-  border-radius:7px;
-  padding:10px 15px;
-  font-weight:700;
-  transition:.15s;
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
 }
 
-button:disabled{
-  cursor:not-allowed;
-  opacity:.55;
+.header-inner {
+  max-width: 1160px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-header{
-  height:64px;
-  position:sticky;
-  top:0;
-  z-index:20;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:0 5%;
-  background:#fff;
-  border-bottom:1px solid var(--line);
+.logo {
+  color: var(--navy);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-.logo{
-  font-size:21px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#26364c;
+.logo span { color: var(--blue); }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 13px;
 }
 
-.logo span{color:var(--blue)}
-
-.header-right{
-  display:flex;
-  align-items:center;
-  gap:13px;
+button {
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 700;
 }
 
-#headerName{
-  font-size:13px;
-  color:var(--muted);
+.primary {
+  background: var(--navy);
+  color: white;
 }
 
-main{
-  max-width:1160px;
-  margin:0 auto;
-  padding:27px 18px 55px;
+.secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--navy);
 }
 
-.login{
-  max-width:430px;
-  margin:75px auto;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:29px;
-  box-shadow:var(--shadow);
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 28px 20px 65px;
 }
 
-.login-logo{
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#26364c;
-  margin-bottom:4px;
+.login {
+  max-width: 430px;
+  margin: 75px auto;
+  padding: 32px;
+  background: white;
+  border: 1px solid var(--line);
 }
 
-.login-logo span{color:var(--blue)}
-
-.login-title{
-  font-size:20px;
-  margin:20px 0 3px;
+.login h1 {
+  font-size: 24px;
+  color: var(--navy);
 }
 
-.login-description{
-  color:var(--muted);
-  font-size:13px;
-  margin:0 0 23px;
+label {
+  display: block;
+  font-size: 13px;
+  margin-top: 15px;
 }
 
-label{
-  display:block;
-  font-size:13px;
-  color:#536176;
-  margin:8px 0 4px;
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5df;
+  border-radius: 3px;
+  margin-top: 6px;
 }
 
-input,textarea{
-  width:100%;
-  padding:11px 12px;
-  margin:4px 0 13px;
-  border:1px solid #ccd5e1;
-  border-radius:7px;
-  background:#fff;
-  color:var(--text);
+.login button {
+  width: 100%;
+  margin-top: 22px;
 }
 
-input:focus,textarea:focus{
-  outline:2px solid #d8e5ff;
-  border-color:var(--blue);
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 35px 38px;
+  margin-bottom: 25px;
 }
 
-.primary{
-  background:var(--blue);
-  color:#fff;
+.hero small {
+  letter-spacing: 2px;
+  opacity: .8;
 }
 
-.primary:hover{background:var(--blue-dark)}
-
-.secondary{
-  background:#f0f3f7;
-  color:#39485c;
-  border:1px solid #dce2e9;
+.hero h1 {
+  font-size: 30px;
+  margin: 10px 0;
 }
 
-.secondary:hover{background:#e7edf5}
-
-.danger{
-  background:#fff1f2;
-  color:#b42332;
-  border:1px solid #f2cbd0;
+.hero p {
+  margin: 0;
+  opacity: .9;
 }
 
-.hero{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:25px;
-  box-shadow:var(--shadow);
-  margin-bottom:19px;
+.welcome {
+  margin-top: 25px;
+  font-size: 19px;
+  font-weight: 700;
 }
 
-.eyebrow{
-  font-size:11px;
-  letter-spacing:2px;
-  color:var(--blue);
-  font-weight:800;
+.breadcrumb {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 15px;
 }
 
-h1{
-  font-size:28px;
-  margin:5px 0;
+.content-grid {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 22px;
 }
 
-h2{
-  font-size:19px;
-  margin:0 0 16px;
+.side-menu {
+  background: white;
+  border: 1px solid var(--line);
+  height: max-content;
 }
 
-h3{
-  font-size:15px;
-  margin:0 0 8px;
+.side-title {
+  padding: 15px;
+  background: #f0f4f7;
+  color: var(--navy);
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
 }
 
-p{margin:6px 0}
-
-.muted{color:var(--muted)}
-
-.welcome{
-  margin-top:17px;
-  font-size:15px;
-  font-weight:700;
+.side-menu a {
+  display: block;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text);
+  border-bottom: 1px solid #edf0f3;
+  font-size: 14px;
 }
 
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:11px;
-  margin-top:20px;
+.side-menu a:hover {
+  background: var(--light-blue);
+  color: var(--navy);
 }
 
-.stat{
-  background:#f8faff;
-  border:1px solid #e1e9f6;
-  border-radius:9px;
-  padding:13px 15px;
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  margin-bottom: 20px;
 }
 
-.stat span{
-  display:block;
-  color:var(--muted);
-  font-size:12px;
+.panel-title {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
 }
 
-.stat strong{
-  display:block;
-  font-size:21px;
-  color:var(--blue);
-  margin-top:4px;
+.panel-body { padding: 22px; }
+
+.info-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border-bottom: 1px solid #edf0f3;
+  padding: 13px 5px;
+  font-size: 14px;
 }
 
-.layout{
-  display:grid;
-  grid-template-columns:210px minmax(0,1fr);
-  gap:17px;
-  align-items:start;
+.info-row:last-child { border-bottom: 0; }
+
+.info-label { color: var(--muted); }
+
+.service {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5px;
+  border-bottom: 1px solid #edf0f3;
 }
 
-nav{
-  position:sticky;
-  top:80px;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:8px;
-  box-shadow:var(--shadow);
+.service:last-child { border-bottom: 0; }
+
+.service strong { color: var(--navy); }
+
+.service small {
+  display: block;
+  color: var(--muted);
 }
 
-nav button{
-  width:100%;
-  display:block;
-  text-align:left;
-  margin:2px 0;
-  padding:11px 12px;
-  background:transparent;
-  color:#536176;
-  font-size:13px;
+.status {
+  display: inline-block;
+  background: #e7f4ed;
+  color: #167447;
+  padding: 3px 10px;
+  font-size: 12px;
+  border-radius: 3px;
 }
 
-nav button:hover,
-nav button.active{
-  background:var(--blue-light);
-  color:var(--blue-dark);
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.panel{
-  display:none;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:23px;
-  margin-bottom:17px;
-  box-shadow:var(--shadow);
+.message {
+  color: var(--blue);
+  font-size: 13px;
+  margin-top: 12px;
+  white-space: pre-wrap;
 }
 
-.panel.active{display:block}
-
-.section-description{
-  font-size:13px;
-  color:var(--muted);
-  margin-top:-8px;
-  margin-bottom:16px;
+.password-area {
+  max-width: 450px;
 }
 
-.cards{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+.notice {
+  background: #f3f7fa;
+  border-left: 3px solid var(--blue);
+  padding: 13px 16px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
 }
 
-.card{
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:15px;
-  background:#fff;
+footer {
+  background: white;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.card p{
-  font-size:13px;
-  color:var(--muted);
+/* 印刷専用 */
+
+#printSheet { display: none; }
+
+@page {
+  size: A4 portrait;
+  margin: 15mm;
 }
 
-.card .price{
-  font-size:17px;
-  font-weight:800;
-  color:var(--green);
-  margin:12px 0;
-}
-
-.tag{
-  display:inline-block;
-  background:#edf3ff;
-  color:#315fba;
-  padding:3px 9px;
-  border-radius:20px;
-  font-size:11px;
-}
-
-.row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:12px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.row:last-child{border-bottom:0}
-
-.row-label{
-  color:var(--muted);
-  font-size:13px;
-}
-
-.row-value{
-  text-align:right;
-  font-size:13px;
-  font-weight:700;
-  overflow-wrap:anywhere;
-}
-
-.total-box{
-  background:#f8faff;
-  border:1px solid #e0e8f5;
-  border-radius:10px;
-  padding:17px;
-  margin:15px 0;
-}
-
-.total-box strong{
-  display:block;
-  font-size:27px;
-  color:var(--green);
-  margin:3px 0;
-}
-
-.fixed-services{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin:13px 0 20px;
-}
-
-.fixed-service{
-  background:#f8faff;
-  border:1px solid #dce6f5;
-  border-radius:9px;
-  padding:15px;
-}
-
-.fixed-service-name{
-  font-size:16px;
-  font-weight:800;
-  color:#294d83;
-}
-
-.fixed-service-description{
-  color:var(--muted);
-  font-size:12px;
-  margin:4px 0 9px;
-}
-
-.notice{
-  background:#f4f7fc;
-  border:1px solid #e1e7f0;
-  border-radius:8px;
-  padding:13px;
-  color:#526177;
-  font-size:13px;
-  margin:13px 0;
-}
-
-.search{max-width:420px}
-
-.price{color:var(--green);font-weight:800}
-
-#message,#loginMessage{
-  white-space:pre-wrap;
-  font-size:13px;
-  color:var(--blue);
-  margin:12px 0;
-}
-
-#message:empty,#loginMessage:empty{display:none}
-
-.check-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--line);
-  padding:12px 0;
-}
-
-.check-row input{
-  width:19px;
-  height:19px;
-  margin:0;
-}
-
-.empty{
-  padding:17px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  background:#fafbfd;
-  border:1px dashed #d8e0ea;
-  border-radius:8px;
-}
-
-footer{
-  text-align:center;
-  color:#8792a2;
-  font-size:11px;
-  padding:25px;
-}
-
-@media(max-width:760px){
-  header{padding:0 15px}
-  main{padding:17px 12px 40px}
-  .layout{grid-template-columns:1fr}
-  nav{
-    position:static;
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
+@media print {
+  body {
+    background: white !important;
+    color: #222 !important;
   }
-  nav button{
-    font-size:12px;
-    padding:10px 8px;
+
+  body * { visibility: hidden !important; }
+
+  #printSheet,
+  #printSheet * {
+    visibility: visible !important;
   }
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .cards,.fixed-services{grid-template-columns:1fr}
-  .hero,.panel{padding:17px}
-  h1{font-size:24px}
-  .header-right{gap:7px}
-  #headerName{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  #printSheet {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    font-family: Arial, "Noto Sans JP", Meiryo, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #222;
+  }
+
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-bottom: 2px solid #243f59;
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+  }
+
+  .print-logo {
+    font-size: 20pt;
+    font-weight: 800;
+    color: #173b5c;
+  }
+
+  .print-title {
+    font-size: 17pt;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .print-date {
+    text-align: right;
+    font-size: 9pt;
+    color: #555;
+  }
+
+  .print-section {
+    font-weight: 700;
+    border-bottom: 1px solid #777;
+    padding-bottom: 5px;
+    margin: 19px 0 8px;
+  }
+
+  .print-row {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    padding: 8px 5px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .print-label { color: #555; }
+
+  .print-footer {
+    margin-top: 35px;
+    padding-top: 10px;
+    border-top: 1px solid #aaa;
+    text-align: center;
+    font-size: 8pt;
+    color: #555;
+  }
 }
 
-@media(max-width:380px){
-  .logo{font-size:17px}
-  .header-right button{padding:8px;font-size:11px}
-  .stat strong{font-size:18px}
+@media(max-width:760px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .hero { padding: 25px 20px; }
+  .hero h1 { font-size: 25px; }
+  .info-row { grid-template-columns: 1fr; gap: 4px; }
+  .header-inner { padding: 13px; }
+  .header-right { gap: 7px; }
+  .logo { font-size: 19px; }
 }
 </style>
 </head>
@@ -466,1609 +378,472 @@ footer{
 <body>
 
 <header>
-  <div class="logo">GATE <span>SQUARE</span></div>
-  <div class="header-right">
-    <span id="headerName">未ログイン</span>
-    <button id="logoutButton" class="secondary" onclick="logout()" style="display:none">
-      ログアウト
-    </button>
+  <div class="header-inner">
+    <div class="logo">GATE <span>SQUARE</span></div>
+    <div class="header-right">
+      <span id="headerName">未ログイン</span>
+      <button class="secondary" id="logoutButton"
+        onclick="logout()" style="display:none">
+        ログアウト
+      </button>
+    </div>
   </div>
 </header>
 
-<!-- ログイン画面 -->
 <div id="loginArea" class="login">
-  <div class="login-logo">GATE <span>SQUARE</span></div>
-  <div class="login-title">MY MENU</div>
-  <p class="login-description">会員専用ページへログインしてください。</p>
+  <h1>MY MENU</h1>
+  <p style="color:#687987;font-size:13px">
+    GATE SQUARE 会員専用ページ
+  </p>
 
-  <label for="email">メールアドレス</label>
-  <input id="email" type="email" autocomplete="username" placeholder="メールアドレス">
+  <label>メールアドレス</label>
+  <input id="email" type="email" autocomplete="username">
 
-  <label for="password">パスワード</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="パスワード">
+  <label>パスワード</label>
+  <input id="password" type="password"
+    autocomplete="current-password">
 
-  <button class="primary" style="width:100%;margin-top:6px" onclick="login()">
-    ログイン
-  </button>
-
-  <div id="loginMessage"></div>
+  <button class="primary" onclick="login()">ログイン</button>
+  <div id="loginMessage" class="message"></div>
 </div>
 
-<!-- 会員ページ -->
 <main id="app" style="display:none">
 
-  <div class="hero">
-    <div class="eyebrow">GATE SQUARE MEMBER SERVICE</div>
-    <h1>MY MENU</h1>
-    <p class="muted">会員情報、サービス、契約内容を管理できます。</p>
-    <div class="welcome" id="welcome">こんにちは！</div>
+  <div class="breadcrumb">
+    GATE SQUARE ＞ 会員ページ ＞ マイメニュー
+  </div>
 
-    <div class="stats">
-      <div class="stat">
-        <span>追加契約中プラン</span>
-        <strong id="optionCount">0</strong>
-      </div>
-      <div class="stat">
-        <span>月額オプション合計</span>
-        <strong id="monthlyTotal">0円</strong>
-      </div>
-      <div class="stat">
-        <span>年間換算</span>
-        <strong id="yearlyTotal">0円</strong>
-      </div>
-      <div class="stat">
-        <span>選択可能プラン</span>
-        <strong>50</strong>
-      </div>
+  <div class="hero">
+    <small>GATE SQUARE MEMBER SERVICE</small>
+    <h1>マイメニュー</h1>
+    <p>会員情報・ご利用サービス・アカウント設定</p>
+    <div class="welcome" id="welcome">
+      こんにちは！
     </div>
   </div>
 
-  <div class="layout">
+  <div class="content-grid">
 
-    <nav>
-      <button class="active" onclick="showPanel('dashboard',this)">ホーム</button>
-      <button onclick="showPanel('profile',this)">アカウント情報</button>
-      <button onclick="showPanel('services',this)">共通サービス</button>
-      <button onclick="showPanel('options',this)">オプション契約</button>
-      <button onclick="showPanel('contracts',this)">契約内容</button>
-      <button onclick="showPanel('history',this)">利用状況</button>
-      <button onclick="showPanel('security',this)">セキュリティ</button>
-      <button onclick="showPanel('settings',this)">通知設定</button>
-      <button onclick="showPanel('support',this)">サポート</button>
-    </nav>
+    <aside class="side-menu">
+      <div class="side-title">会員メニュー</div>
+      <a href="#account">会員情報</a>
+      <a href="#services">ご利用サービス</a>
+      <a href="#print">会員情報の印刷</a>
+      <a href="#security">セキュリティ設定</a>
+      <a href="#support">お問い合わせ</a>
+    </aside>
 
     <div>
 
-      <!-- ホーム -->
-      <section id="dashboard" class="panel active">
-        <h2>ダッシュボード</h2>
-        <p class="section-description">会員情報とサービスの利用状況を確認できます。</p>
+      <section class="panel" id="account">
+        <div class="panel-title">会員情報</div>
+        <div class="panel-body">
 
-        <div class="total-box">
-          <div class="muted">追加オプション月額合計</div>
-          <strong id="dashboardTotal">0円</strong>
-          <p class="muted">現在契約中の追加オプション料金の合計です。</p>
-          <button class="primary" onclick="printMemberDocument()">
-            会員情報・契約明細を印刷
+          <div class="info-row">
+            <div class="info-label">会員氏名</div>
+            <strong id="memberName">---</strong>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">メールアドレス</div>
+            <strong id="memberEmail">---</strong>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">会員ID</div>
+            <span id="memberId"
+              style="overflow-wrap:anywhere">---</span>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">会員状態</div>
+            <span><span class="status">有効</span></span>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">登録日</div>
+            <span id="memberCreated">---</span>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel" id="services">
+        <div class="panel-title">ご利用サービス</div>
+        <div class="panel-body">
+
+          <div class="service">
+            <div>
+              <strong>ORBiS TEST</strong>
+              <small>オンラインテスト・学習サービス</small>
+            </div>
+            <span class="status">利用可能</span>
+          </div>
+
+          <div class="service">
+            <div>
+              <strong>STOCK POINT</strong>
+              <small>株式売買シミュレーションサービス</small>
+            </div>
+            <span class="status">利用可能</span>
+          </div>
+
+          <div class="service">
+            <div>
+              <strong>TANGO</strong>
+              <small>単語学習サービス</small>
+            </div>
+            <span class="status">利用可能</span>
+          </div>
+
+          <div class="service">
+            <div>
+              <strong>GATE MESSAGE</strong>
+              <small>会員向けメッセージサービス</small>
+            </div>
+            <span class="status">利用可能</span>
+          </div>
+
+          <div class="service">
+            <div>
+              <strong>GATE SQUARE RESERVE</strong>
+              <small>会員向け予約サービス</small>
+            </div>
+            <span class="status">利用可能</span>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel" id="print">
+        <div class="panel-title">会員情報の印刷</div>
+        <div class="panel-body">
+          <div class="notice">
+            現在の会員登録情報を、A4サイズ1枚のシンプルな
+            会員情報確認書として印刷できます。
+          </div>
+          <button class="primary" onclick="printMember()">
+            会員情報を印刷
           </button>
         </div>
+      </section>
 
-        <h2>全会員共通サービス</h2>
-        <div id="dashboardFixedServices" class="fixed-services"></div>
+      <section class="panel" id="security">
+        <div class="panel-title">セキュリティ設定</div>
+        <div class="panel-body password-area">
 
-        <h2>メニュー</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>アカウント情報</h3>
-            <p>登録名、メールアドレス、会員IDを確認できます。</p>
-            <button class="secondary" onclick="openPanel('profile')">確認する</button>
-          </div>
+          <label>新しいパスワード</label>
+          <input id="newPassword" type="password"
+            minlength="8" autocomplete="new-password">
 
-          <div class="card">
-            <h3>オプション契約</h3>
-            <p>追加できる50種類のプランを確認できます。</p>
-            <button class="secondary" onclick="openPanel('options')">プランを見る</button>
-          </div>
+          <button class="primary" onclick="changePassword()">
+            パスワードを変更
+          </button>
 
-          <div class="card">
-            <h3>契約内容</h3>
-            <p>共通サービスと追加オプションを確認できます。</p>
-            <button class="secondary" onclick="openPanel('contracts')">確認する</button>
-          </div>
-
-          <div class="card">
-            <h3>会員情報の印刷</h3>
-            <p>会員情報とサービス明細をA4形式で印刷できます。</p>
-            <button class="primary" onclick="printMemberDocument()">印刷画面を開く</button>
-          </div>
+          <div id="securityMessage" class="message"></div>
         </div>
       </section>
 
-      <!-- アカウント情報 -->
-      <section id="profile" class="panel">
-        <h2>アカウント情報</h2>
-        <p class="section-description">現在登録されている会員情報です。</p>
-
-        <div class="row">
-          <span class="row-label">会員氏名・表示名</span>
-          <strong class="row-value" id="profileName"></strong>
-        </div>
-
-        <div class="row">
-          <span class="row-label">メールアドレス</span>
-          <span class="row-value" id="profileEmail"></span>
-        </div>
-
-        <div class="row">
-          <span class="row-label">会員ID</span>
-          <span class="row-value" id="profileId"></span>
-        </div>
-
-        <div class="row">
-          <span class="row-label">会員登録日</span>
-          <span class="row-value" id="profileCreated"></span>
-        </div>
-
-        <div class="row">
-          <span class="row-label">アカウント状態</span>
-          <span class="tag">有効</span>
-        </div>
-
-        <div style="margin-top:17px">
-          <button class="primary" onclick="printMemberDocument()">会員情報を印刷する</button>
+      <section class="panel" id="support">
+        <div class="panel-title">お問い合わせ</div>
+        <div class="panel-body">
+          <strong>GATE SQUARE 運営窓口</strong>
+          <p style="font-size:13px;color:#687987">
+            サービスに関するご質問や不具合については、
+            GATE MESSAGEからお問い合わせください。
+          </p>
+          <a href="https://itzy2.github.io/gatemessage/"
+            style="color:#0066a6;font-weight:bold">
+            GATE MESSAGEを開く →
+          </a>
         </div>
       </section>
 
-      <!-- 固定サービス -->
-      <section id="services" class="panel">
-        <h2>全会員共通サービス</h2>
-        <p class="section-description">
-          以下のサービスは全会員に共通して表示される固定サービスです。
-          オプションの追加・解約では変更されません。
-        </p>
-
-        <div id="serviceFixedServices" class="fixed-services"></div>
-
-        <div class="notice">
-          これらの固定サービスは、追加オプション契約とは別に管理されます。
-          この画面から固定サービスを解約することはできません。
-        </div>
-      </section>
-
-      <!-- オプション -->
-      <section id="options" class="panel">
-        <h2>オプションプラン</h2>
-        <p class="section-description">
-          必要なプランを選択して追加できます。契約中のプランは「契約中」と表示されます。
-        </p>
-
-        <input
-          class="search"
-          id="planSearch"
-          placeholder="プラン名・カテゴリーで検索"
-          oninput="renderPlans()"
-        >
-
-        <div id="planList" class="cards"></div>
-      </section>
-
-      <!-- 契約内容 -->
-      <section id="contracts" class="panel">
-        <h2>契約内容</h2>
-        <p class="section-description">全会員共通サービスと、追加オプションの契約状況です。</p>
-
-        <h3>全会員共通サービス</h3>
-        <div id="contractFixedServices" class="fixed-services"></div>
-
-        <h3 style="margin-top:20px">追加オプション契約</h3>
-        <div id="contractList"></div>
-
-        <div class="total-box">
-          <div class="muted">追加オプション月額合計</div>
-          <strong id="contractTotal">0円</strong>
-          <div class="row">
-            <span class="row-label">年間換算</span>
-            <b id="contractYearly"></b>
-          </div>
-          <p class="muted">※この画面の金額は契約中プランの参考合計です。決済処理は行いません。</p>
-        </div>
-
-        <button class="primary" onclick="printMemberDocument()">契約内容を印刷</button>
-      </section>
-
-      <!-- 利用状況 -->
-      <section id="history" class="panel">
-        <h2>利用状況</h2>
-        <p class="section-description">
-          現在、契約中の追加オプションを表示しています。
-        </p>
-        <div id="historyList"></div>
-      </section>
-
-      <!-- セキュリティ -->
-      <section id="security" class="panel">
-        <h2>セキュリティ</h2>
-        <p class="section-description">ログイン用パスワードを変更できます。</p>
-
-        <label for="newPassword">新しいパスワード</label>
-        <input
-          id="newPassword"
-          type="password"
-          minlength="8"
-          autocomplete="new-password"
-          placeholder="8文字以上"
-        >
-
-        <button class="primary" onclick="changePassword()">パスワードを変更</button>
-      </section>
-
-      <!-- 通知設定 -->
-      <section id="settings" class="panel">
-        <h2>通知設定</h2>
-        <p class="section-description">会員向け通知の受信設定です。</p>
-
-        <div class="check-row">
-          <span>メール通知</span>
-          <input type="checkbox" id="emailNotifications">
-        </div>
-
-        <div class="check-row">
-          <span>サービス通知</span>
-          <input type="checkbox" id="serviceNotifications">
-        </div>
-
-        <button class="primary" style="margin-top:17px" onclick="saveSettings()">
-          設定を保存
-        </button>
-      </section>
-
-      <!-- サポート -->
-      <section id="support" class="panel">
-        <h2>サポート</h2>
-        <p class="section-description">GATE SQUAREの運営情報です。</p>
-
-        <div class="card">
-          <h3>GATE SQUARE</h3>
-          <p>所在地：岐阜県瑞浪市</p>
-          <p>会員サービスに関するお問い合わせは、管理者までご連絡ください。</p>
-        </div>
-      </section>
+      <div id="message" class="message"></div>
 
     </div>
   </div>
-
-  <div id="message"></div>
 </main>
 
-<footer>© GATE SQUARE | MEMBER SERVICE</footer>
+<!-- A4印刷専用 -->
+
+<div id="printSheet">
+
+  <div class="print-header">
+    <div class="print-logo">GATE SQUARE</div>
+    <div>
+      <div class="print-title">会員情報確認書</div>
+      <div class="print-date">
+        発行日：<span id="printDate"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="print-section">会員情報</div>
+
+  <div class="print-row">
+    <div class="print-label">会員氏名</div>
+    <strong id="printName"></strong>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">メールアドレス</div>
+    <span id="printEmail"></span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">会員ID</div>
+    <span id="printId"></span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">会員状態</div>
+    <span>有効</span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">登録日</div>
+    <span id="printCreated"></span>
+  </div>
+
+  <div class="print-section">ご利用サービス</div>
+
+  <div class="print-row">
+    <div class="print-label">学習・試験</div>
+    <span>ORBiS TEST</span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">シミュレーション</div>
+    <span>STOCK POINT</span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">単語学習</div>
+    <span>TANGO</span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">メッセージ</div>
+    <span>GATE MESSAGE</span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">予約サービス</div>
+    <span>GATE SQUARE RESERVE</span>
+  </div>
+
+  <div class="print-section">発行元</div>
+
+  <div class="print-row">
+    <div class="print-label">会社名</div>
+    <span>GATE SQUARE</span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">所在地</div>
+    <span>岐阜県瑞浪市</span>
+  </div>
+
+  <div class="print-row">
+    <div class="print-label">代表者</div>
+    <span>深海</span>
+  </div>
+
+  <div class="print-footer">
+    GATE SQUARE ｜ MEMBER SERVICE<br>
+    本書は発行日時点の会員登録情報に基づく確認書類です。
+  </div>
+
+</div>
+
+<footer>
+  © 2026 GATE SQUARE. All Rights Reserved.
+</footer>
 
 <script>
-/* =====================================================
-   Supabase設定
-===================================================== */
+const SUPABASE_URL =
+  "https://hxrtpftlklgwesvanlpk.supabase.co";
 
-const SUPABASE_URL="https://hxrtpftlklgwesvanlpk.supabase.co";
-const SUPABASE_KEY="sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
+const SUPABASE_KEY =
+  "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
-const db=window.supabase.createClient(
+const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
+let currentUser = null;
+let currentName = "会員";
 
-/* =====================================================
-   オプションプラン50種類
-===================================================== */
+function dateText(value) {
+  if (!value) return "登録情報なし";
 
-const plans=[
-  ["OPT001","プロフィール拡張","アカウント",0],
-  ["OPT002","プロフィール装飾","アカウント",100],
-  ["OPT003","追加プロフィール","アカウント",150],
-  ["OPT004","アカウント保護プラス","セキュリティ",300],
-  ["OPT005","ログイン通知プラス","セキュリティ",0],
-  ["OPT006","二段階認証サポート","セキュリティ",0],
-  ["OPT007","端末管理プラス","セキュリティ",200],
-  ["OPT008","アクセス履歴拡張","セキュリティ",100],
-  ["OPT009","プライバシー強化","セキュリティ",250],
-  ["OPT010","セキュリティ総合","セキュリティ",500],
-  ["OPT011","ストレージ追加10GB","ストレージ",100],
-  ["OPT012","ストレージ追加50GB","ストレージ",300],
-  ["OPT013","ストレージ追加100GB","ストレージ",500],
-  ["OPT014","ファイル管理プラス","ストレージ",200],
-  ["OPT015","バックアップサポート","ストレージ",300],
-  ["OPT016","データ整理アシスト","ストレージ",150],
-  ["OPT017","データ復旧相談","ストレージ",400],
-  ["OPT018","共有機能プラス","ストレージ",200],
-  ["OPT019","友達親切プラス","友達",500],
-  ["OPT020","ストレージ総合","ストレージ",800],
-  ["OPT021","通知カスタム","通知",0],
-  ["OPT022","メール通知拡張","通知",100],
-  ["OPT023","重要通知優先","通知",150],
-  ["OPT024","通知履歴保存","通知",100],
-  ["OPT025","予定リマインダー","通知",150],
-  ["OPT026","サービス更新通知","通知",0],
-  ["OPT027","メンテナンス通知","通知",0],
-  ["OPT028","通知まとめ配信","通知",100],
-  ["OPT029","通知管理プラス","通知",250],
-  ["OPT030","通知総合パック","通知",400],
-  ["OPT031","予約管理プラス","サービス",300],
-  ["OPT032","予約優先サポート","サービス",500],
-  ["OPT033","利用履歴拡張","サービス",150],
-  ["OPT034","サービス連携プラス","サービス",300],
-  ["OPT035","オルビステスト定期","オルビステスト",1500],
-  ["OPT036","オルビステストスタンダード","オルビステスト",1000],
-  ["OPT037","オルビステストプレミアム","オルビステスト",2500],
-  ["OPT038","サービス管理プロ","サービス",700],
-  ["OPT039","サービスサポート","サービス",300],
-  ["OPT040","サービス総合パック","サービス",900],
-  ["OPT041","お問い合わせ優先","サポート",300],
-  ["OPT042","チャットサポート","サポート",500],
-  ["OPT043","メールサポート拡張","サポート",200],
-  ["OPT044","トラブル相談","サポート",300],
-  ["OPT045","設定代行相談","サポート",500],
-  ["OPT046","サポート履歴保存","サポート",100],
-  ["OPT047","運用相談プラス","サポート",700],
-  ["OPT048","ビジネスサポート","サポート",1000],
-  ["OPT049","プレミアムサポート","サポート",1200],
-  ["OPT050","GATE SQUARE総合プラス","総合",1500]
-];
+  const d = new Date(value);
 
-
-/* =====================================================
-   会員共通設定
-===================================================== */
-
-let currentUser=null;
-let currentDisplayName="";
-let contracts=[];
-
-/* 全会員共通の固定サービス */
-const FIXED_SERVICES=[
-  {
-    name:"オルビステスト",
-    description:"オンラインテスト・学習サービス"
-  },
-  {
-    name:"STOCK POINT",
-    description:"株式売買シミュレーションサービス"
-  }
-];
-
-/*
-  メンテナンス案内
-  内容を変更すると、印刷書類にも反映されます。
-*/
-const MAINTENANCE_NOTICE={
-  title:"定期メンテナンスのお知らせ",
-  date:"2026年12月10日（予定）",
-  detail:"システムの点検および保守作業を予定しています。",
-  impact:"作業中、一部サービスが一時的に利用しづらくなる場合があります。",
-  nextDate:"2026年12月10日（予定）",
-  memberNotice:"メンテナンス開始前に必要な操作をお済ませください。"
-};
-
-
-/* =====================================================
-   共通関数
-===================================================== */
-
-function yen(value){
-  return Number(value||0).toLocaleString("ja-JP")+"円";
-}
-
-function formatDate(value){
-  if(!value)return "登録情報なし";
-
-  const date=new Date(value);
-
-  if(Number.isNaN(date.getTime())){
+  if (Number.isNaN(d.getTime())) {
     return "登録情報なし";
   }
 
-  return date.toLocaleDateString("ja-JP");
+  return d.toLocaleDateString("ja-JP");
 }
 
-function showMessage(message){
-  document.getElementById("message").textContent=message;
+function showLogin() {
+  document.getElementById("loginArea").style.display = "block";
+  document.getElementById("app").style.display = "none";
+  document.getElementById("logoutButton").style.display = "none";
+  document.getElementById("headerName").textContent = "未ログイン";
 }
 
-function shorten(value,maxLength){
-  const text=String(value??"");
-  if(text.length<=maxLength)return text;
-  return text.slice(0,maxLength)+"…";
-}
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const out = document.getElementById("loginMessage");
 
-function planByCode(code){
-  return plans.find(p=>p[0]===code);
-}
-
-function getPrice(contract){
-  if(
-    contract.monthly_price!==null &&
-    contract.monthly_price!==undefined
-  ){
-    return Number(contract.monthly_price)||0;
-  }
-
-  return Number(planByCode(contract.plan_code)?.[3]||0);
-}
-
-function getOptionTotal(){
-  return contracts.reduce((sum,contract)=>{
-    return sum+getPrice(contract);
-  },0);
-}
-
-
-/* =====================================================
-   固定サービス表示
-===================================================== */
-
-function renderFixedServices(){
-  const targetIds=[
-    "dashboardFixedServices",
-    "serviceFixedServices",
-    "contractFixedServices"
-  ];
-
-  targetIds.forEach(id=>{
-    const box=document.getElementById(id);
-    if(!box)return;
-
-    box.replaceChildren();
-
-    FIXED_SERVICES.forEach(service=>{
-      const card=document.createElement("div");
-      card.className="fixed-service";
-
-      const name=document.createElement("div");
-      name.className="fixed-service-name";
-      name.textContent=service.name;
-
-      const description=document.createElement("div");
-      description.className="fixed-service-description";
-      description.textContent=service.description;
-
-      const tag=document.createElement("span");
-      tag.className="tag";
-      tag.textContent="全会員共通サービス";
-
-      card.append(name,description,tag);
-      box.appendChild(card);
-    });
-  });
-}
-
-
-/* =====================================================
-   画面切り替え
-===================================================== */
-
-function showPanel(id,button){
-  document.querySelectorAll(".panel").forEach(panel=>{
-    panel.classList.remove("active");
-  });
-
-  const target=document.getElementById(id);
-  if(target)target.classList.add("active");
-
-  document.querySelectorAll("nav button").forEach(btn=>{
-    btn.classList.remove("active");
-  });
-
-  if(button)button.classList.add("active");
-
-  if(id==="contracts")renderContracts();
-  if(id==="history")renderHistory();
-  if(id==="options")renderPlans();
-}
-
-function openPanel(id){
-  const buttons=[...document.querySelectorAll("nav button")];
-
-  const target=buttons.find(button=>{
-    return button.getAttribute("onclick")?.includes("'"+id+"'");
-  });
-
-  showPanel(id,target);
-}
-
-
-/* =====================================================
-   ログイン・ログアウト
-===================================================== */
-
-async function login(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const message=document.getElementById("loginMessage");
-
-  message.textContent="";
-
-  if(!email||!password){
-    message.textContent="メールアドレスとパスワードを入力してください。";
+  if (!email || !password) {
+    out.textContent = "メールアドレスとパスワードを入力してください。";
     return;
   }
 
-  const {data,error}=await db.auth.signInWithPassword({
+  out.textContent = "ログインしています...";
+
+  const { data, error } = await db.auth.signInWithPassword({
     email,
     password
   });
 
-  if(error){
-    message.textContent="ログインできませんでした："+error.message;
+  if (error) {
+    out.textContent = "ログインできません：" + error.message;
     return;
   }
 
   await initializeUser(data.user);
 }
 
-async function logout(){
-  const {error}=await db.auth.signOut();
+async function initializeUser(user) {
+  currentUser = user;
 
-  if(error){
-    showMessage("ログアウトできませんでした："+error.message);
-    return;
-  }
+  document.getElementById("loginArea").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("logoutButton").style.display = "inline-block";
 
-  currentUser=null;
-  currentDisplayName="";
-  contracts=[];
+  document.getElementById("memberEmail").textContent =
+    user.email || "未登録";
 
-  document.getElementById("app").style.display="none";
-  document.getElementById("loginArea").style.display="block";
-  document.getElementById("logoutButton").style.display="none";
-  document.getElementById("headerName").textContent="未ログイン";
+  document.getElementById("memberId").textContent =
+    user.id || "未登録";
 
-  document.getElementById("password").value="";
-  document.getElementById("loginMessage").textContent="";
-}
+  document.getElementById("memberCreated").textContent =
+    dateText(user.created_at);
 
+  let name = user.user_metadata?.display_name ||
+             user.user_metadata?.full_name ||
+             "";
 
-/* =====================================================
-   会員情報の読み込み
-===================================================== */
-
-async function initializeUser(user){
-  if(!user)return;
-
-  currentUser=user;
-
-  document.getElementById("loginArea").style.display="none";
-  document.getElementById("app").style.display="block";
-  document.getElementById("logoutButton").style.display="inline-block";
-
-  document.getElementById("profileEmail").textContent=
-    user.email||"未登録";
-
-  document.getElementById("profileId").textContent=
-    user.id||"未登録";
-
-  document.getElementById("profileCreated").textContent=
-    formatDate(user.created_at);
-
-  let displayName=user.email||"会員";
-
-  const {data:profile,error:profileError}=await db
+  const { data: profile, error } = await db
     .from("profiles")
     .select("display_name")
-    .eq("id",user.id)
+    .eq("id", user.id)
     .maybeSingle();
 
-  if(!profileError&&profile?.display_name){
-    displayName=profile.display_name;
+  if (!error && profile?.display_name) {
+    name = profile.display_name;
   }
 
-  currentDisplayName=displayName;
+  currentName = name || user.email || "会員";
 
-  document.getElementById("headerName").textContent=displayName;
-  document.getElementById("welcome").textContent=
-    "こんにちは！"+displayName+"さん";
+  document.getElementById("memberName").textContent = currentName;
+  document.getElementById("welcome").textContent =
+    "こんにちは！" + currentName + "さん";
 
-  document.getElementById("profileName").textContent=displayName;
-
-  renderFixedServices();
-
-  await loadContracts();
-  await loadSettings();
+  document.getElementById("headerName").textContent =
+    currentName + " 様";
 }
 
+async function logout() {
+  const { error } = await db.auth.signOut();
 
-/* =====================================================
-   契約情報読み込み
-===================================================== */
-
-async function loadContracts(){
-  if(!currentUser)return;
-
-  const {data,error}=await db
-    .from("gs_member_options")
-    .select("*")
-    .eq("user_id",currentUser.id)
-    .eq("status","active")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    showMessage("契約情報を読み込めませんでした："+error.message);
+  if (error) {
+    alert("ログアウトできません：" + error.message);
     return;
   }
 
-  contracts=data||[];
-
-  renderFixedServices();
-  renderTotals();
-  renderContracts();
-  renderPlans();
-  renderHistory();
+  currentUser = null;
+  currentName = "会員";
+  showLogin();
 }
 
+async function changePassword() {
+  const password = document.getElementById("newPassword").value;
+  const out = document.getElementById("securityMessage");
 
-/* =====================================================
-   契約金額表示
-===================================================== */
-
-function renderTotals(){
-  const total=getOptionTotal();
-
-  document.getElementById("optionCount").textContent=
-    contracts.length+"件";
-
-  document.getElementById("monthlyTotal").textContent=
-    yen(total);
-
-  document.getElementById("yearlyTotal").textContent=
-    yen(total*12);
-
-  document.getElementById("dashboardTotal").textContent=
-    yen(total);
-
-  document.getElementById("contractTotal").textContent=
-    yen(total);
-
-  document.getElementById("contractYearly").textContent=
-    yen(total*12);
-}
-
-
-/* =====================================================
-   オプションプラン一覧
-===================================================== */
-
-function renderPlans(){
-  const search=document.getElementById("planSearch");
-  const box=document.getElementById("planList");
-
-  if(!box)return;
-
-  const query=(search?.value||"").toLowerCase();
-
-  box.replaceChildren();
-
-  const filtered=plans.filter(plan=>{
-    return plan.join(" ").toLowerCase().includes(query);
-  });
-
-  if(filtered.length===0){
-    const empty=document.createElement("div");
-    empty.className="empty";
-    empty.textContent="該当するプランがありません。";
-    box.appendChild(empty);
+  if (password.length < 8) {
+    out.textContent = "パスワードは8文字以上にしてください。";
     return;
   }
 
-  filtered.forEach(plan=>{
-    const active=contracts.some(c=>c.plan_code===plan[0]);
-
-    const card=document.createElement("div");
-    card.className="card";
-
-    const title=document.createElement("h3");
-    title.textContent=plan[1];
-
-    const category=document.createElement("span");
-    category.className="tag";
-    category.textContent=plan[2];
-
-    const price=document.createElement("div");
-    price.className="price";
-    price.textContent=plan[3]===0
-      ?"無料"
-      :"月額 "+yen(plan[3]);
-
-    const button=document.createElement("button");
-    button.className=active?"secondary":"primary";
-    button.textContent=active?"契約中":"このプランを追加";
-    button.disabled=active;
-    button.style.marginTop="5px";
-
-    button.onclick=()=>addOption(plan);
-
-    card.append(title,category,price,button);
-    box.appendChild(card);
+  const { error } = await db.auth.updateUser({
+    password: password
   });
+
+  if (error) {
+    out.textContent = "変更できません：" + error.message;
+    return;
+  }
+
+  document.getElementById("newPassword").value = "";
+  out.textContent = "パスワードを変更しました。";
 }
 
-
-/* =====================================================
-   オプション追加
-===================================================== */
-
-async function addOption(plan){
-  if(!currentUser){
+function printMember() {
+  if (!currentUser) {
     alert("ログインしてください。");
     return;
   }
 
-  const alreadyActive=contracts.some(c=>c.plan_code===plan[0]);
+  document.getElementById("printName").textContent =
+    currentName;
 
-  if(alreadyActive){
-    alert("このプランはすでに契約中です。");
+  document.getElementById("printEmail").textContent =
+    currentUser.email || "未登録";
+
+  document.getElementById("printId").textContent =
+    currentUser.id || "未登録";
+
+  document.getElementById("printCreated").textContent =
+    dateText(currentUser.created_at);
+
+  document.getElementById("printDate").textContent =
+    new Date().toLocaleDateString("ja-JP");
+
+  window.print();
+}
+
+async function initialize() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    document.getElementById("loginMessage").textContent =
+      error.message;
     return;
   }
 
-  const confirmMessage=
-    plan[1]+"を追加しますか？\n"+
-    "月額："+yen(plan[3]);
-
-  if(!confirm(confirmMessage))return;
-
-  const {error}=await db
-    .from("gs_member_options")
-    .insert({
-      user_id:currentUser.id,
-      plan_code:plan[0],
-      plan_name:plan[1],
-      monthly_price:plan[3],
-      status:"active"
-    });
-
-  if(error){
-    showMessage("契約できませんでした："+error.message);
-    return;
-  }
-
-  showMessage(plan[1]+"を追加しました。");
-  await loadContracts();
-}
-
-
-/* =====================================================
-   契約一覧
-===================================================== */
-
-function renderContracts(){
-  renderFixedServices();
-
-  const box=document.getElementById("contractList");
-  box.replaceChildren();
-
-  if(contracts.length===0){
-    const empty=document.createElement("div");
-    empty.className="empty";
-    empty.textContent="現在、追加オプションの契約はありません。";
-    box.appendChild(empty);
-    return;
-  }
-
-  contracts.forEach(contract=>{
-    const row=document.createElement("div");
-    row.className="row";
-
-    const information=document.createElement("div");
-
-    const name=document.createElement("strong");
-    name.textContent=contract.plan_name||contract.plan_code;
-
-    const price=document.createElement("div");
-    price.className="price";
-    price.textContent="月額 "+yen(getPrice(contract));
-
-    information.append(name,price);
-
-    const cancel=document.createElement("button");
-    cancel.className="danger";
-    cancel.textContent="解約";
-    cancel.onclick=()=>cancelOption(contract);
-
-    row.append(information,cancel);
-    box.appendChild(row);
-  });
-}
-
-
-/* =====================================================
-   オプション解約
-===================================================== */
-
-async function cancelOption(contract){
-  if(!currentUser)return;
-
-  const name=contract.plan_name||contract.plan_code;
-
-  if(!confirm(name+"を解約しますか？"))return;
-
-  const {error}=await db
-    .from("gs_member_options")
-    .delete()
-    .eq("id",contract.id)
-    .eq("user_id",currentUser.id);
-
-  if(error){
-    showMessage("解約できませんでした："+error.message);
-    return;
-  }
-
-  showMessage(name+"を解約しました。");
-  await loadContracts();
-}
-
-
-/* =====================================================
-   利用状況
-===================================================== */
-
-function renderHistory(){
-  const box=document.getElementById("historyList");
-  box.replaceChildren();
-
-  if(contracts.length===0){
-    const empty=document.createElement("div");
-    empty.className="empty";
-    empty.textContent="現在利用中の追加オプションはありません。";
-    box.appendChild(empty);
-    return;
-  }
-
-  contracts.forEach(contract=>{
-    const row=document.createElement("div");
-    row.className="row";
-
-    const name=document.createElement("span");
-    name.textContent=contract.plan_name||contract.plan_code;
-
-    const date=document.createElement("span");
-    date.className="row-value";
-    date.textContent=formatDate(contract.created_at);
-
-    row.append(name,date);
-    box.appendChild(row);
-  });
-}
-
-
-/* =====================================================
-   印刷用HTMLを作成する関数
-   サイトの画面とは完全に別のウィンドウで表示します。
-===================================================== */
-
-function escapeHTML(value){
-  return String(value??"")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#39;");
-}
-
-function printMemberDocument(){
-  if(!currentUser){
-    alert("ログインしてください。");
-    return;
-  }
-
-  const printWindow=window.open(
-    "",
-    "_blank",
-    "width=900,height=800"
-  );
-
-  if(!printWindow){
-    alert("印刷画面を開けませんでした。ブラウザのポップアップブロックを解除してください。");
-    return;
-  }
-
-  const today=new Date();
-
-  const issueDate=today.toLocaleDateString("ja-JP");
-
-  const documentNumber=
-    "GS-M-"+
-    today.getFullYear()+
-    String(today.getMonth()+1).padStart(2,"0")+
-    String(today.getDate()).padStart(2,"0")+
-    "-"+
-    String(currentUser.id||"").slice(0,8).toUpperCase();
-
-  const optionTotal=getOptionTotal();
-
-  const memberName=escapeHTML(
-    shorten(currentDisplayName||"会員",50)
-  );
-
-  const memberEmail=escapeHTML(
-    shorten(currentUser.email||"未登録",65)
-  );
-
-  const memberId=escapeHTML(currentUser.id||"未登録");
-
-  const registrationDate=escapeHTML(
-    formatDate(currentUser.created_at)
-  );
-
-  /*
-    オプションは最大10件だけ印刷。
-    それより多い場合は、残り件数を記載して1枚に収めます。
-  */
-  const maxPrintOptions=10;
-  const shownOptions=contracts.slice(0,maxPrintOptions);
-  const remainingOptions=Math.max(0,contracts.length-shownOptions.length);
-
-  let optionHTML="";
-
-  if(shownOptions.length===0){
-    optionHTML="<div class='option-none'>追加オプション契約はありません。</div>";
-  }else{
-    optionHTML=shownOptions.map((contract,index)=>{
-      const name=escapeHTML(
-        shorten(contract.plan_name||contract.plan_code,32)
-      );
-
-      const price=escapeHTML(yen(getPrice(contract)));
-
-      return `
-        <tr>
-          <td class="center">${index+1}</td>
-          <td>${name}</td>
-          <td class="right">${price}</td>
-          <td class="center">契約中</td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  const remainingHTML=remainingOptions>0
-    ?`<p class="remaining">ほか ${remainingOptions} 件の契約があります。</p>`
-    :"";
-
-  const maintenanceTitle=escapeHTML(
-    shorten(MAINTENANCE_NOTICE.title,55)
-  );
-
-  const maintenanceDate=escapeHTML(
-    shorten(MAINTENANCE_NOTICE.date,40)
-  );
-
-  const maintenanceDetail=escapeHTML(
-    shorten(MAINTENANCE_NOTICE.detail,110)
-  );
-
-  const maintenanceImpact=escapeHTML(
-    shorten(MAINTENANCE_NOTICE.impact,110)
-  );
-
-  const nextDate=escapeHTML(
-    shorten(MAINTENANCE_NOTICE.nextDate,40)
-  );
-
-  const memberNotice=escapeHTML(
-    shorten(MAINTENANCE_NOTICE.memberNotice,100)
-  );
-
-  const printHTML=`
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GATE SQUARE 会員情報・ご利用内容確認書</title>
-
-<style>
-*{
-  box-sizing:border-box;
-}
-
-@page{
-  size:A4 portrait;
-  margin:8mm;
-}
-
-html,body{
-  margin:0;
-  padding:0;
-  background:#fff;
-  color:#263449;
-  font-family:"Noto Sans JP",Meiryo,Arial,sans-serif;
-  font-size:9pt;
-  line-height:1.4;
-}
-
-body{
-  -webkit-print-color-adjust:exact;
-  print-color-adjust:exact;
-}
-
-.sheet{
-  width:100%;
-  height:279mm;
-  margin:0 auto;
-  padding:1mm 0;
-  overflow:hidden;
-  background:#fff;
-}
-
-.document-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  border-bottom:2px solid #294d7b;
-  padding-bottom:7px;
-  margin-bottom:8px;
-}
-
-.brand{
-  font-size:20pt;
-  font-weight:900;
-  letter-spacing:1.2px;
-  color:#243a56;
-  line-height:1.1;
-}
-
-.brand span{
-  color:#356bc2;
-}
-
-.brand-caption{
-  font-size:7pt;
-  color:#738095;
-  margin-top:4px;
-  letter-spacing:.5px;
-}
-
-.document-title{
-  text-align:right;
-  font-size:15pt;
-  font-weight:800;
-  color:#263b57;
-}
-
-.document-subtitle{
-  text-align:right;
-  font-size:7pt;
-  color:#7b8798;
-  letter-spacing:1px;
-  margin-top:2px;
-}
-
-.document-meta{
-  display:flex;
-  justify-content:space-between;
-  border:1px solid #cbd4df;
-  background:#f7f9fc;
-  padding:6px 9px;
-  margin-bottom:8px;
-  font-size:8pt;
-}
-
-.section{
-  margin-top:8px;
-  break-inside:avoid;
-  page-break-inside:avoid;
-}
-
-.section-title{
-  background:#edf2f8;
-  border-left:4px solid #356bc2;
-  color:#294566;
-  font-size:9pt;
-  font-weight:800;
-  padding:5px 8px;
-  margin-bottom:5px;
-}
-
-.info-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:5px;
-}
-
-.info-box{
-  border:1px solid #d5dce5;
-  padding:6px 8px;
-  min-height:36px;
-  overflow-wrap:anywhere;
-}
-
-.info-box.wide{
-  grid-column:1 / -1;
-}
-
-.info-label{
-  font-size:7pt;
-  color:#788496;
-  display:block;
-  margin-bottom:2px;
-}
-
-.info-value{
-  font-size:8.5pt;
-  font-weight:700;
-  color:#29384e;
-  overflow-wrap:anywhere;
-}
-
-.service-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
-}
-
-.service-box{
-  border:1px solid #cbd8e9;
-  background:#f8faff;
-  padding:8px 9px;
-  border-radius:3px;
-}
-
-.service-name{
-  font-weight:800;
-  color:#294d7b;
-  font-size:10pt;
-}
-
-.service-description{
-  font-size:7.5pt;
-  color:#718096;
-  margin-top:2px;
-}
-
-.service-label{
-  font-size:6.5pt;
-  color:#356bc2;
-  margin-top:4px;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  table-layout:fixed;
-  font-size:8pt;
-}
-
-th,td{
-  border:1px solid #d3dbe5;
-  padding:5px 6px;
-  overflow-wrap:anywhere;
-}
-
-th{
-  background:#f3f6fa;
-  color:#53647c;
-  font-weight:700;
-}
-
-th:nth-child(1){width:8%}
-th:nth-child(2){width:48%}
-th:nth-child(3){width:25%}
-th:nth-child(4){width:19%}
-
-.center{text-align:center}
-.right{text-align:right}
-
-.option-none{
-  padding:8px;
-  border:1px solid #d5dce5;
-  color:#68778b;
-  font-size:8pt;
-}
-
-.remaining{
-  font-size:7pt;
-  color:#68778b;
-  margin:3px 0 0;
-  text-align:right;
-}
-
-.total-area{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border:1.5px solid #294d7b;
-  padding:8px 10px;
-  margin-top:8px;
-}
-
-.total-label{
-  color:#294566;
-  font-weight:800;
-  font-size:9pt;
-}
-
-.total-price{
-  color:#1d754e;
-  font-weight:900;
-  font-size:16pt;
-}
-
-.total-note{
-  font-size:7pt;
-  color:#778397;
-  margin-top:2px;
-}
-
-.maintenance-box{
-  border:1px solid #d5dce5;
-  background:#fbfcfe;
-  padding:7px 9px;
-  font-size:7.5pt;
-  line-height:1.5;
-}
-
-.maintenance-title{
-  font-weight:800;
-  color:#294566;
-  margin-bottom:3px;
-}
-
-.maintenance-row{
-  margin:2px 0;
-  overflow-wrap:anywhere;
-}
-
-.footer{
-  display:flex;
-  justify-content:space-between;
-  border-top:1px solid #cbd4df;
-  margin-top:9px;
-  padding-top:5px;
-  font-size:6.5pt;
-  color:#778397;
-}
-
-@media screen{
-  body{
-    background:#e9edf3;
-    padding:15px;
-  }
-
-  .sheet{
-    max-width:194mm;
-    min-height:279mm;
-    height:auto;
-    padding:12mm;
-    box-shadow:0 2px 15px rgba(25,40,65,.15);
-  }
-
-  .print-controls{
-    max-width:194mm;
-    margin:0 auto 12px;
-    display:flex;
-    justify-content:flex-end;
-    gap:8px;
-  }
-
-  .print-controls button{
-    border:0;
-    border-radius:6px;
-    padding:10px 16px;
-    cursor:pointer;
-    font-weight:700;
-  }
-
-  .print-button{
-    background:#315fba;
-    color:#fff;
-  }
-
-  .close-button{
-    background:#fff;
-    color:#344054;
-    border:1px solid #d6dde7!important;
-  }
-}
-
-@media print{
-  html,body{
-    width:100%;
-    height:100%;
-    margin:0!important;
-    padding:0!important;
-    background:#fff!important;
-  }
-
-  .sheet{
-    width:100%;
-    height:279mm;
-    min-height:0;
-    max-height:279mm;
-    margin:0;
-    padding:0;
-    overflow:hidden;
-    box-shadow:none;
-  }
-
-  .print-controls{
-    display:none!important;
-  }
-
-  .section,
-  .document-header,
-  .document-meta,
-  .total-area,
-  .footer{
-    break-inside:avoid;
-    page-break-inside:avoid;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<div class="print-controls">
-  <button class="close-button" onclick="window.close()">閉じる</button>
-  <button class="print-button" onclick="window.print()">印刷する</button>
-</div>
-
-<div class="sheet">
-
-  <div class="document-header">
-    <div>
-      <div class="brand">GATE <span>SQUARE</span></div>
-      <div class="brand-caption">MEMBER SERVICE / CUSTOMER INFORMATION</div>
-    </div>
-
-    <div>
-      <div class="document-title">会員情報・ご利用内容確認書</div>
-      <div class="document-subtitle">MEMBER INFORMATION STATEMENT</div>
-    </div>
-  </div>
-
-  <div class="document-meta">
-    <span>書類番号：<strong>${escapeHTML(documentNumber)}</strong></span>
-    <span>発行日：<strong>${escapeHTML(issueDate)}</strong></span>
-  </div>
-
-  <div class="section">
-    <div class="section-title">01　会員情報</div>
-
-    <div class="info-grid">
-      <div class="info-box">
-        <span class="info-label">会員氏名・表示名</span>
-        <span class="info-value">${memberName}</span>
-      </div>
-
-      <div class="info-box">
-        <span class="info-label">会員登録日</span>
-        <span class="info-value">${registrationDate}</span>
-      </div>
-
-      <div class="info-box wide">
-        <span class="info-label">メールアドレス</span>
-        <span class="info-value">${memberEmail}</span>
-      </div>
-
-      <div class="info-box wide">
-        <span class="info-label">会員ID</span>
-        <span class="info-value">${memberId}</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">02　全会員共通サービス</div>
-
-    <div class="service-grid">
-      <div class="service-box">
-        <div class="service-name">オルビステスト</div>
-        <div class="service-description">オンラインテスト・学習サービス</div>
-        <div class="service-label">全会員共通サービス</div>
-      </div>
-
-      <div class="service-box">
-        <div class="service-name">STOCK POINT</div>
-        <div class="service-description">株式売買シミュレーションサービス</div>
-        <div class="service-label">全会員共通サービス</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">03　追加オプション契約</div>
-
-    <table>
-      <thead>
-        <tr>
-          <th class="center">No.</th>
-          <th>プラン名</th>
-          <th class="right">月額料金</th>
-          <th class="center">契約状態</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        ${optionHTML}
-      </tbody>
-    </table>
-
-    ${remainingHTML}
-
-    <div class="total-area">
-      <div>
-        <div class="total-label">追加オプション月額合計</div>
-        <div class="total-note">※固定サービスの料金を含まない参考合計です。</div>
-      </div>
-
-      <div class="total-price">${escapeHTML(yen(optionTotal))}</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">04　メンテナンス情報</div>
-
-    <div class="maintenance-box">
-      <div class="maintenance-title">${maintenanceTitle}</div>
-      <div class="maintenance-row">実施予定日：${maintenanceDate}</div>
-      <div class="maintenance-row">作業内容：${maintenanceDetail}</div>
-      <div class="maintenance-row">利用への影響：${maintenanceImpact}</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">05　次回予定・会員向け連絡事項</div>
-
-    <div class="info-grid">
-      <div class="info-box">
-        <span class="info-label">次回予定日</span>
-        <span class="info-value">${nextDate}</span>
-      </div>
-
-      <div class="info-box">
-        <span class="info-label">会員サービス状態</span>
-        <span class="info-value">利用可能</span>
-      </div>
-
-      <div class="info-box wide">
-        <span class="info-label">会員向け連絡事項</span>
-        <span class="info-value">${memberNotice}</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <span>GATE SQUARE ｜ MEMBER SERVICE</span>
-    <span>本書は発行日時点の登録情報に基づく確認書類です。</span>
-  </div>
-
-</div>
-
-</body>
-</html>
-`;
-
-  printWindow.document.open();
-  printWindow.document.write(printHTML);
-  printWindow.document.close();
-
-  printWindow.focus();
-}
-
-
-/* =====================================================
-   パスワード変更
-===================================================== */
-
-async function changePassword(){
-  if(!currentUser)return;
-
-  const password=document.getElementById("newPassword").value;
-
-  if(password.length<8){
-    showMessage("新しいパスワードは8文字以上にしてください。");
-    return;
-  }
-
-  const {error}=await db.auth.updateUser({
-    password:password
-  });
-
-  if(error){
-    showMessage("パスワードを変更できませんでした："+error.message);
-    return;
-  }
-
-  document.getElementById("newPassword").value="";
-  showMessage("パスワードを変更しました。");
-}
-
-
-/* =====================================================
-   通知設定読み込み
-===================================================== */
-
-async function loadSettings(){
-  if(!currentUser)return;
-
-  const {data,error}=await db
-    .from("gs_member_settings")
-    .select("*")
-    .eq("user_id",currentUser.id)
-    .maybeSingle();
-
-  if(error){
-    showMessage("通知設定を読み込めませんでした："+error.message);
-    return;
-  }
-
-  document.getElementById("emailNotifications").checked=
-    data?.email_notifications??true;
-
-  document.getElementById("serviceNotifications").checked=
-    data?.service_notifications??true;
-}
-
-
-/* =====================================================
-   通知設定保存
-===================================================== */
-
-async function saveSettings(){
-  if(!currentUser)return;
-
-  const {error}=await db
-    .from("gs_member_settings")
-    .upsert({
-      user_id:currentUser.id,
-      email_notifications:
-        document.getElementById("emailNotifications").checked,
-      service_notifications:
-        document.getElementById("serviceNotifications").checked,
-      updated_at:new Date().toISOString()
-    },{
-      onConflict:"user_id"
-    });
-
-  if(error){
-    showMessage("通知設定を保存できませんでした："+error.message);
-    return;
-  }
-
-  showMessage("通知設定を保存しました。");
-}
-
-
-/* =====================================================
-   初期起動・ログイン状態確認
-===================================================== */
-
-async function initialize(){
-  const {data,error}=await db.auth.getSession();
-
-  if(error){
-    document.getElementById("loginMessage").textContent=
-      "ログイン状態を確認できませんでした："+error.message;
-    return;
-  }
-
-  if(data.session?.user){
+  if (data.session?.user) {
     await initializeUser(data.session.user);
+  } else {
+    showLogin();
   }
 
-  db.auth.onAuthStateChange((event,session)=>{
-    if(event==="SIGNED_OUT"||!session){
-      currentUser=null;
-      currentDisplayName="";
-      contracts=[];
-
-      document.getElementById("app").style.display="none";
-      document.getElementById("loginArea").style.display="block";
-      document.getElementById("logoutButton").style.display="none";
-      document.getElementById("headerName").textContent="未ログイン";
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT" || !session) {
+      currentUser = null;
+      currentName = "会員";
+      showLogin();
     }
   });
 }
 
 initialize();
-
 </script>
 
 </body>
