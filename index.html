@@ -2,660 +2,328 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7fbf8">
-<title>GATE SQUARE | CORPORATE PORTAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE SQUARE | 公式ポータル</title>
+<meta name="description" content="GATE SQUARE公式ポータルサイト">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
-  --mint:#b8e6d2;
-  --mint-dark:#62b99a;
-  --pink:#f7c9d8;
-  --pink-dark:#e99bb5;
-  --lavender:#ded8f5;
-  --cream:#fffaf5;
-  --white:#ffffff;
-  --text:#53645d;
-  --muted:#89978f;
-  --border:#e8eee9;
-  --shadow:0 5px 20px rgba(83,120,101,.08);
+:root {
+  --main: #ffffff;
+  --bg: #f7f9fc;
+  --text: #303744;
+  --muted: #788393;
+  --line: #e9edf2;
+  --mint: #dff5ed;
+  --pink: #ffe8ef;
+  --purple: #eeeaff;
+  --blue: #e8f1ff;
+  --accent: #5caa91;
+  --radius: 20px;
 }
-
-*{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  font-family:"Meiryo","Noto Sans JP",sans-serif;
-  color:var(--text);
-  background:#f8fbf8;
-  line-height:1.7;
-}
-
-a{
-  text-decoration:none;
-  color:inherit;
-}
-
-button,input{font:inherit}
-
-button{cursor:pointer}
-
-/* ヘッダー */
-header{
-  background:rgba(255,255,255,.96);
-  border-bottom:1px solid var(--border);
-  padding:17px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.header-inner{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.logo-icon{
-  width:45px;
-  height:45px;
-  display:grid;
-  place-items:center;
-  border-radius:16px;
-  background:linear-gradient(135deg,var(--mint),var(--pink));
-  color:white;
-  font-size:23px;
-}
-
-.logo{
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#52645b;
-  line-height:1.2;
-}
-
-.logo span{color:#75bda0}
-
-.header-sub{
-  font-size:10px;
-  letter-spacing:2px;
-  color:#a0aaa3;
-}
-
-.search{
-  display:flex;
-  width:min(390px,100%);
-  background:#f6f9f6;
-  border:1px solid var(--border);
-  border-radius:30px;
-  overflow:hidden;
-}
-
-.search input{
-  flex:1;
-  min-width:0;
-  padding:11px 17px;
-  border:0;
-  outline:none;
-  background:transparent;
-  color:var(--text);
-}
-
-.search button{
-  border:0;
-  padding:0 20px;
-  background:var(--mint-dark);
-  color:white;
-  font-weight:bold;
-  transition:.2s;
-}
-
-.search button:hover{background:#4da786}
-
-/* ナビゲーション */
-nav{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:7px;
-  padding:12px 3%;
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:20;
-  border-bottom:1px solid var(--border);
-}
-
-nav a{
-  padding:9px 17px;
-  border-radius:30px;
-  color:#75847b;
-  font-size:13px;
-  font-weight:bold;
-  transition:.2s;
-}
-
-nav a:hover{
-  background:#eaf7f0;
-  color:#56a987;
-}
-
-/* 全体 */
-.background{
-  padding:35px 18px 55px;
-  background:
-    radial-gradient(circle at 8% 10%,#fce9ef 0,transparent 23%),
-    radial-gradient(circle at 93% 28%,#e4f6ed 0,transparent 25%),
-    #f8fbf8;
-}
-
-.layout{
-  width:100%;
-  max-width:1150px;
-  margin:auto;
-}
-
-.content{
-  min-width:0;
-}
-
-/* メインビジュアル */
-.hero{
-  display:grid;
-  grid-template-columns:1.3fr 1fr 1fr;
-  gap:17px;
-  margin-bottom:27px;
-}
-
-.hero-card{
-  min-height:190px;
-  padding:25px;
-  border-radius:23px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  overflow:hidden;
-  position:relative;
-  box-shadow:var(--shadow);
-}
-
-.hero-card:first-child{
-  background:linear-gradient(135deg,#d6f1e4,#b8e6d2);
-  color:#527c69;
-}
-
-.hero-card:nth-child(2){
-  background:linear-gradient(135deg,#fbe1e9,#f7c9d8);
-  color:#956879;
-}
-
-.hero-card:nth-child(3){
-  background:linear-gradient(135deg,#e8e3fa,#d8d2f2);
-  color:#77709e;
-}
-
-.hero-card::after{
-  content:"";
-  position:absolute;
-  width:130px;
-  height:130px;
-  border-radius:50%;
-  background:#ffffff35;
-  right:-35px;
-  bottom:-45px;
-}
-
-.hero-card strong{
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:1px;
-  position:relative;
-  z-index:1;
-}
 
-.hero-card p{
-  font-size:12px;
-  margin:7px 0 18px;
-  position:relative;
-  z-index:1;
+* {
+  box-sizing: border-box;
 }
 
-.hero-card a{
-  display:inline-block;
-  width:fit-content;
-  padding:8px 17px;
-  background:#ffffffb8;
-  border-radius:25px;
-  font-size:12px;
-  font-weight:bold;
-  position:relative;
-  z-index:1;
-  transition:.2s;
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.7;
 }
 
-.hero-card a:hover{
-  background:white;
-  transform:translateY(-2px);
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* セクション */
-.section{
-  background:white;
-  padding:25px;
-  margin-bottom:22px;
-  border-radius:22px;
-  box-shadow:var(--shadow);
-  scroll-margin-top:85px;
+header {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.heading{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:#64766c;
-  font-size:17px;
-  font-weight:900;
-  margin-bottom:20px;
+.header-inner {
+  max-width: 1120px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
 }
 
-.heading::before{
-  content:"";
-  width:7px;
-  height:25px;
-  border-radius:10px;
-  background:var(--mint-dark);
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
-.heading.red::before{background:var(--pink-dark)}
-
-.heading small{
-  font-size:10px;
-  color:#a8b2ab;
-  font-weight:normal;
-  letter-spacing:1px;
-}
-
-/* お知らせ */
-.news-item{
-  display:grid;
-  grid-template-columns:105px 55px 100px minmax(0,1fr);
-  align-items:center;
-  gap:12px;
-  padding:15px 8px;
-  border-bottom:1px solid #f0f3f0;
-  font-size:13px;
-  transition:.2s;
-}
-
-.news-item:hover{background:#fbfdfb}
-
-.news-date{
-  color:#9aa69e;
-  white-space:nowrap;
-}
-
-.news-new{
-  color:#e68eae;
-  font-size:11px;
-  font-weight:900;
+.logo small {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--muted);
 }
 
-.news-category{
-  background:#f9e4eb;
-  color:#c57d96;
-  padding:5px 10px;
-  border-radius:20px;
-  font-size:10px;
-  text-align:center;
-  white-space:nowrap;
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #687383;
 }
 
-.news-category.green{
-  background:#e4f5eb;
-  color:#5da987;
+nav a:hover {
+  color: var(--accent);
 }
 
-.news-category.blue{
-  background:#e6effb;
-  color:#7198c5;
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 30px 24px 70px;
 }
 
-.news-text{line-height:1.7}
-
-/* 事業案内 */
-.business-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-}
-
-.business-card{
-  padding:20px;
-  background:#f8fbf8;
-  border:1px solid #edf2ed;
-  border-radius:17px;
-}
-
-.business-icon{
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  background:#e4f5eb;
-  border-radius:14px;
-  color:#62ad8b;
-  font-size:20px;
-  margin-bottom:12px;
-}
-
-.business-card:nth-child(2) .business-icon{
-  background:#fbe9ef;
-  color:#d48ca6;
+.hero {
+  min-height: 300px;
+  border-radius: 28px;
+  padding: 54px 48px;
+  background: linear-gradient(120deg, #e4f7ef, #f4efff 55%, #fff0f3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 34px;
 }
 
-.business-card:nth-child(3) .business-icon{
-  background:#eeebfb;
-  color:#9388c7;
+.hero-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #648f82;
+  font-weight: 700;
 }
 
-.business-card h3{
-  font-size:14px;
-  margin:0 0 8px;
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.35;
+  margin: 12px 0;
+  letter-spacing: 1px;
 }
 
-.business-card p{
-  font-size:12px;
-  color:var(--muted);
-  margin:0;
-  line-height:1.8;
+.hero p {
+  max-width: 620px;
+  color: #687383;
+  margin: 0;
+  font-size: 14px;
 }
 
-/* サービス */
-.service-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
+.section {
+  margin-top: 42px;
 }
 
-.service{
-  display:flex;
-  flex-direction:column;
-  border:1px solid #edf1ed;
-  border-radius:18px;
-  overflow:hidden;
-  background:white;
-  transition:.25s;
+.section-heading {
+  margin-bottom: 18px;
 }
 
-.service:hover{
-  transform:translateY(-4px);
-  box-shadow:0 9px 24px rgba(75,115,91,.12);
-  border-color:#cde8d8;
+.section-heading h2 {
+  font-size: 21px;
+  margin: 0;
+  letter-spacing: .5px;
 }
 
-.service-top{
-  height:100px;
-  display:grid;
-  place-items:center;
-  color:white;
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:1px;
-  background:linear-gradient(135deg,#9bd9bd,#70b99b);
+.section-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 3px 0 0;
 }
 
-.service:nth-child(2) .service-top{
-  background:linear-gradient(135deg,#9dbbe9,#779bd1);
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
 }
 
-.service:nth-child(3) .service-top{
-  background:linear-gradient(135deg,#f2c98d,#e9a97a);
+.site-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.service:nth-child(4) .service-top{
-  background:linear-gradient(135deg,#8bd2bc,#64b99c);
+.site-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 19px 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  transition: .2s;
 }
 
-.service:nth-child(5) .service-top{
-  background:linear-gradient(135deg,#c4b7eb,#a393d3);
+.site-link:hover {
+  border-color: #9ed8c5;
+  background: #fbfffd;
+  transform: translateY(-2px);
 }
 
-.service:nth-child(6) .service-top{
-  background:linear-gradient(135deg,#9eabb9,#7d8e9e);
+.site-name {
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.service-body{
-  padding:15px 16px 8px;
-  flex:1;
+.site-description {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 3px;
 }
 
-.service-body h3{
-  font-size:14px;
-  margin:0 0 7px;
-  color:#596a60;
+.site-arrow {
+  color: #8ba99d;
+  font-size: 17px;
 }
 
-.service-body p{
-  font-size:11px;
-  color:#98a39b;
-  line-height:1.7;
-  margin:0;
+.news-list {
+  display: flex;
+  flex-direction: column;
 }
 
-.service-link{
-  padding:12px 16px;
-  color:#64aa8a;
-  font-size:12px;
-  font-weight:bold;
-  border-top:1px solid #f0f3f0;
+.news-item {
+  padding: 15px 4px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* マイメニュー */
-.my-menu{
-  background:linear-gradient(120deg,#d7f1e5,#f7e1e9);
-  color:#63776b;
-  padding:27px;
-  border-radius:20px;
-  margin-bottom:22px;
+.news-item:last-child {
+  border-bottom: none;
 }
 
-.my-menu h2{
-  margin:0;
-  font-size:22px;
+.news-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
 }
 
-.my-menu p{
-  font-size:12px;
-  line-height:1.8;
-  margin:8px 0 17px;
+.news-title {
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.my-menu a{
-  display:inline-block;
-  padding:11px 23px;
-  background:white;
-  color:#69a88b;
-  border-radius:30px;
-  text-align:center;
-  font-weight:bold;
-  font-size:12px;
-  transition:.2s;
+.news-category {
+  display: inline-block;
+  background: #edf7f2;
+  color: #5b9b83;
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: 10px;
+  margin-right: 8px;
 }
 
-.my-menu a:hover{
-  transform:translateY(-2px);
-  box-shadow:0 4px 12px #00000010;
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-/* 会社概要 */
-.company-table{
-  display:grid;
-  grid-template-columns:130px minmax(0,1fr);
-  font-size:13px;
+.info-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
 }
 
-.company-table div{
-  padding:13px 10px;
-  border-bottom:1px solid #edf1ed;
+.info-card h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
 }
 
-.company-label{
-  color:#93a097;
-  font-weight:bold;
+.info-card p {
+  font-size: 13px;
+  color: #687383;
+  margin: 0;
+  white-space: pre-line;
 }
 
-.company-value{color:#596b60}
-
-/* サポート */
-.support-box{
-  padding:20px;
-  background:#f8fbf8;
-  border-radius:17px;
+.company-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
 }
 
-.support-box p{
-  font-size:12px;
-  color:#829087;
+.company-table th,
+.company-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
 }
 
-.support-box a{
-  color:#62a988;
-  font-weight:bold;
-  font-size:12px;
+.company-table th {
+  width: 115px;
+  color: var(--muted);
+  font-weight: 500;
 }
 
-/* フッター */
-footer{
-  background:#edf6f0;
-  color:#819187;
-  padding:35px 15px;
-  text-align:center;
-  font-size:12px;
+footer {
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
 }
 
-footer .logo{
-  font-size:24px;
-  margin-bottom:8px;
+.footer-logo {
+  color: var(--text);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
 }
-
-footer p{margin:7px}
 
-/* 検索結果 */
-.search-highlight{
-  outline:3px solid #e9a9bf;
-  outline-offset:3px;
-  border-radius:10px;
+.loading {
+  color: var(--muted);
+  font-size: 13px;
 }
 
-/* スマートフォン */
-@media(max-width:850px){
-  .hero{
-    grid-template-columns:1fr 1fr;
+@media (max-width: 650px) {
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 18px;
   }
 
-  .hero-card:first-child{
-    grid-column:1/-1;
+  nav {
+    gap: 14px;
+    font-size: 12px;
   }
 
-  .service-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
+  main {
+    padding: 20px 15px 50px;
   }
 
-  .business-grid{
-    grid-template-columns:1fr;
-  }
-}
-
-@media(max-width:600px){
-  header{
-    padding:15px;
-    gap:13px;
+  .hero {
+    min-height: 250px;
+    padding: 35px 25px;
   }
 
-  .header-inner{width:100%}
-
-  .logo{font-size:24px}
-
-  .search{width:100%}
-
-  nav{
-    position:static;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:3px;
-    padding:8px;
+  .site-list,
+  .info-grid {
+    grid-template-columns: 1fr;
   }
 
-  nav a{
-    text-align:center;
-    padding:9px 3px;
-    font-size:11px;
+  .panel {
+    padding: 18px;
   }
 
-  .background{
-    padding:20px 12px 35px;
+  .company-table th {
+    width: 90px;
   }
-
-  .hero{
-    grid-template-columns:1fr;
-    gap:12px;
-  }
-
-  .hero-card:first-child{grid-column:auto}
-
-  .hero-card{min-height:145px}
-
-  .section{
-    padding:19px 15px;
-    border-radius:18px;
-  }
-
-  .heading{font-size:15px}
-
-  .news-item{
-    grid-template-columns:85px 45px minmax(0,1fr);
-    gap:6px;
-    padding:13px 2px;
-    font-size:11px;
-  }
-
-  .news-text{grid-column:1/-1}
-
-  .service-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:11px;
-  }
-
-  .service-top{
-    height:80px;
-    font-size:21px;
-  }
-
-  .service-body{padding:12px}
-
-  .service-body h3{font-size:12px}
-
-  .service-body p{font-size:10px}
-
-  .service-link{font-size:10px;padding:10px}
-
-  .company-table{
-    grid-template-columns:95px minmax(0,1fr);
-    font-size:12px;
-  }
-
-  .my-menu{padding:21px}
-}
-
-@media(max-width:380px){
-  .service-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -664,587 +332,353 @@ footer p{margin:7px}
 
 <header>
   <div class="header-inner">
-    <div class="logo-icon">✿</div>
-    <div>
-      <div class="logo">GATE<span>SQUARE</span></div>
-      <div class="header-sub">CORPORATE PORTAL SITE</div>
-    </div>
-  </div>
+    <a class="logo" href="./">
+      GATE SQUARE
+      <small>OFFICIAL PORTAL</small>
+    </a>
 
-  <div class="search">
-    <input id="searchInput" placeholder="サービス・お知らせを検索">
-    <button onclick="searchSite()">検索</button>
+    <nav>
+      <a href="#sites">サイト一覧</a>
+      <a href="#news">お知らせ</a>
+      <a href="#company">会社情報</a>
+      <a href="#business">事業内容</a>
+      <a href="#services">サービス</a>
+    </nav>
   </div>
 </header>
 
-<nav>
-  <a href="#news">お知らせ</a>
-  <a href="#business">事業案内</a>
-  <a href="#services">サービス</a>
-  <a href="#mymenu">マイメニュー</a>
-  <a href="#company">会社概要</a>
-  <a href="#support">サポート</a>
-  <a href="https://itzy2.github.io/gatemessage/">MESSAGE</a>
-  <a href="https://itzy2.github.io/admin.html">管理者</a>
-</nav>
+<main>
 
-<div class="background">
-<div class="layout">
-<main class="content">
+  <section class="hero">
+    <div class="hero-label">WELCOME TO GATE SQUARE</div>
+    <h1 id="hero-title">毎日を、もっと便利に。</h1>
+    <p id="hero-description">
+      GATE SQUAREの公式ポータルサイトです。
+      各種サービスや最新のお知らせをご確認いただけます。
+    </p>
+  </section>
 
-  <div class="hero">
-    <div class="hero-card">
-      <strong id="bannerTitle">GATE SQUARE</strong>
-      <p id="bannerSubtitle">企業ポータル・総合サービス</p>
-      <a id="bannerButton" href="#company">会社概要を見る</a>
+  <section class="section" id="sites">
+    <div class="section-heading">
+      <h2>サイト一覧</h2>
+      <p>各サービスはこちらからご利用いただけます。</p>
     </div>
 
-    <div class="hero-card">
-      <strong>MY MENU </strong>
-      <p>会員情報・マイページ</p>
-      <a href="https://itzy2.github.io/mymenu.html">マイメニューへ</a>
-    </div>
+    <div class="site-list">
+      <a class="site-link" href="https://itzy2.github.io/kabu/">
+        <span>
+          <span class="site-name">STOCKPOINT</span>
+          <span class="site-description">株式取引シミュレーション</span>
+        </span>
+        <span class="site-arrow">›</span>
+      </a>
 
-    <div class="hero-card">
-      <strong>GATE MESSAGE</strong>
-      <p>会員コミュニケーション</p>
-      <a href="https://itzy2.github.io/gatemessage/">利用する</a>
+      <a class="site-link" href="https://itzy2.github.io/test/">
+        <span>
+          <span class="site-name">ORBiS TEST</span>
+          <span class="site-description">オンライン試験システム</span>
+        </span>
+        <span class="site-arrow">›</span>
+      </a>
+
+      <a class="site-link" href="https://itzy2.github.io/tango/">
+        <span>
+          <span class="site-name">TANGO</span>
+          <span class="site-description">英単語学習サービス</span>
+        </span>
+        <span class="site-arrow">›</span>
+      </a>
+
+      <a class="site-link" href="https://itzy2.github.io/gatesquare_Official/">
+        <span>
+          <span class="site-name">GATE SQUARE 予約システム</span>
+          <span class="site-description">予約・スケジュール管理</span>
+        </span>
+        <span class="site-arrow">›</span>
+      </a>
+
+      <a class="site-link" href="https://itzy2.github.io/gatemessage/">
+        <span>
+          <span class="site-name">GATE MESSAGE</span>
+          <span class="site-description">メッセージ・チャットサービス</span>
+        </span>
+        <span class="site-arrow">›</span>
+      </a>
+
+      <a class="site-link" href="https://itzy2.github.io/mymenu.html">
+        <span>
+          <span class="site-name">MY MENU</span>
+          <span class="site-description">会員情報・アカウント管理</span>
+        </span>
+        <span class="site-arrow">›</span>
+      </a>
     </div>
-  </div>
+  </section>
 
   <section class="section" id="news">
-    <div class="heading red">
-      INFORMATION <small>お知らせ</small>
+    <div class="section-heading">
+      <h2>お知らせ</h2>
+      <p>GATE SQUAREからのお知らせ</p>
     </div>
-    <div id="newsList">
-      <p>お知らせを読み込んでいます...</p>
+    <div class="panel">
+      <div class="news-list" id="news-list">
+        <div class="loading">お知らせを読み込んでいます。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="company">
+    <div class="section-heading">
+      <h2>会社情報</h2>
+      <p>GATE SQUAREについて</p>
+    </div>
+
+    <div class="panel">
+      <table class="company-table">
+        <tbody>
+          <tr><th>会社名</th><td id="company-name">GATE SQUARE</td></tr>
+          <tr><th>代表</th><td id="company-representative">深海</td></tr>
+          <tr><th>所在地</th><td id="company-address">岐阜県瑞浪市</td></tr>
+          <tr><th>設立</th><td id="company-date">2024年11月2日</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="section" id="business">
-    <div class="heading">
-      BUSINESS <small>事業案内</small>
+    <div class="section-heading">
+      <h2>事業内容</h2>
+      <p>GATE SQUAREの取り組み</p>
     </div>
 
-    <div id="businessList" class="business-grid">
-      <div class="business-card">
-        <div class="business-icon">✧</div>
-        <h3>デジタルサービス事業</h3>
-        <p>オンラインサービス・会員向けシステムの企画と運営。</p>
-      </div>
-
-      <div class="business-card">
-        <div class="business-icon">♡</div>
-        <h3>学習・教育支援事業</h3>
-        <p>オルビステストなどの学習・試験システムの運営。</p>
-      </div>
-
-      <div class="business-card">
-        <div class="business-icon">☘</div>
-        <h3>会員向けサービス事業</h3>
-        <p>予約・コミュニケーション・各種会員サービスの提供。</p>
+    <div class="info-grid" id="business-list">
+      <div class="info-card">
+        <h3>デジタルサービスの企画・運営</h3>
+        <p>オンラインサービスや各種システムの企画・開発・運営を行っています。</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="services">
-    <div class="heading">
-      SERVICE <small>サービス一覧</small>
+    <div class="section-heading">
+      <h2>サービス</h2>
+      <p>提供中のサービス</p>
     </div>
 
-    <div class="service-grid">
-
-      <a class="service" href="https://itzy2.github.io/kabu/">
-        <div class="service-top">KABU</div>
-        <div class="service-body">
-          <h3>STOCKPOINT</h3>
-          <p>株式売買・ポイント管理ゲーム</p>
-        </div>
-        <div class="service-link">サービスを開く →</div>
-      </a>
-
-      <a class="service" href="https://itzy2.github.io/test/">
-        <div class="service-top">ORBiS</div>
-        <div class="service-body">
-          <h3>ORBiS TEST</h3>
-          <p>オンライン試験・成績確認</p>
-        </div>
-        <div class="service-link">サービスを開く →</div>
-      </a>
-
-      <a class="service" href="https://itzy2.github.io/tango/">
-        <div class="service-top">TANGO</div>
-        <div class="service-body">
-          <h3>単語学習</h3>
-          <p>単語学習・語彙力向上サービス</p>
-        </div>
-        <div class="service-link">サービスを開く →</div>
-      </a>
-
-      <a class="service" href="https://itzy2.github.io/gatesquare_Official/">
-        <div class="service-top">RESERVE</div>
-        <div class="service-body">
-          <h3>予約システム</h3>
-          <p>会員向け予約・スケジュール管理</p>
-        </div>
-        <div class="service-link">サービスを開く →</div>
-      </a>
-
-      <a class="service" href="https://itzy2.github.io/gatemessage/">
-        <div class="service-top">MESSAGE</div>
-        <div class="service-body">
-          <h3>GATE MESSAGE</h3>
-          <p>会員同士のメッセージ機能</p>
-        </div>
-        <div class="service-link">サービスを開く →</div>
-      </a>
-
-      <a class="service" href="https://itzy2.github.io/account-admin.html">
-        <div class="service-top">ADMIN</div>
-        <div class="service-body">
-          <h3>管理者ページ</h3>
-          <p>運営・会員・ニュース管理</p>
-        </div>
-        <div class="service-link">管理者ページを開く →</div>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="section" id="mymenu">
-    <div class="heading">
-      MY MENU <small>会員専用メニュー</small>
-    </div>
-
-    <div class="my-menu">
-      <h2>GATE SQUARE MEMBER ♡</h2>
-      <p>会員情報の確認やマイページの管理はこちらから行えます。</p>
-      <a href="https://itzy2.github.io/mymenu.html">マイメニューを開く →</a>
-    </div>
-  </section>
-
-  <section class="section" id="company">
-    <div class="heading">
-      COMPANY <small>会社概要</small>
-    </div>
-
-    <div class="company-table">
-      <div class="company-label">会社名</div>
-      <div class="company-value" id="companyName">GATE SQUARE</div>
-
-      <div class="company-label">代表者</div>
-      <div class="company-value" id="companyRepresentative">深海</div>
-
-      <div class="company-label">所在地</div>
-      <div class="company-value" id="companyAddress">岐阜県瑞浪市</div>
-
-      <div class="company-label">設立</div>
-      <div class="company-value" id="companyEstablished">2024年11月2日</div>
-    </div>
-  </section>
-
-  <section class="section" id="support">
-    <div class="heading">
-      SUPPORT <small>お問い合わせ</small>
-    </div>
-    <div class="support-box">
-      <p>サービスに関するご質問や不具合の報告は、運営窓口までご連絡ください。</p>
-      <a href="https://itzy2.github.io/gatemessage/">GATE MESSAGEから連絡する →</a>
+    <div class="info-grid" id="service-list">
+      <div class="info-card">
+        <h3>オンラインサービス</h3>
+        <p>学習・試験・情報管理など、日常で利用できるサービスを提供しています。</p>
+      </div>
     </div>
   </section>
 
 </main>
-</div>
-</div>
 
 <footer>
-  <div class="logo">GATE<span>SQUARE</span>JPN</div>
-  <p id="footerCompany">岐阜県瑞浪市 | 代表者 深海 | 設立 2024年11月2日</p>
+  <div class="footer-logo">GATE SQUARE</div>
+  <div>OFFICIAL PORTAL SITE</div>
   <p>© 2026 GATE SQUARE. All Rights Reserved.</p>
 </footer>
 
 <script>
-const SUPABASE_URL="https://hxrtpftlklgwesvanlpk.supabase.co";
-const SUPABASE_KEY="sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
+/* Supabase設定 */
+const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
 
-let db=null;
+/*
+  Supabaseの既存Publishable keyを設定してください。
+  以前のindex.htmlで使用していた公開キーをそのまま使用します。
+*/
+const SUPABASE_ANON_KEY = "ここに既存のSupabase公開キーを貼り付け";
 
-const DEFAULT_BANNER={
-  title:"GATE SQUARE",
-  subtitle:"企業ポータル・総合サービス",
-  button_text:"会社概要を見る",
-  button_url:"#company"
-};
+let supabaseClient = null;
 
-const DEFAULT_COMPANY={
-  company_name:"GATE SQUARE",
-  representative:"深海",
-  address:"岐阜県瑞浪市",
-  established:"2024年11月2日"
-};
-
-const DEFAULT_BUSINESSES=[
-  {
-    title:"デジタルサービス事業",
-    description:"オンラインサービス・会員向けシステムの企画と運営。"
-  },
-  {
-    title:"学習・教育支援事業",
-    description:"オルビステストなどの学習・試験システムの運営。"
-  },
-  {
-    title:"会員向けサービス事業",
-    description:"予約・コミュニケーション・各種会員サービスの提供。"
+try {
+  if (
+    window.supabase &&
+    SUPABASE_ANON_KEY !== "ここに既存のSupabase公開キーを貼り付け"
+  ) {
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
   }
-];
+} catch (error) {
+  console.error("Supabase接続エラー:", error);
+}
 
-const DEFAULT_SERVICES=[
-  {
-    title:"STOCKPOINT",
-    short_title:"KABU",
-    description:"株式売買・ポイント管理ゲーム",
-    url:"https://itzy2.github.io/kabu/"
-  },
-  {
-    title:"ORBiS TEST",
-    short_title:"ORBiS",
-    description:"オンライン試験・成績確認",
-    url:"https://itzy2.github.io/test/"
-  },
-  {
-    title:"単語学習",
-    short_title:"TANGO",
-    description:"単語学習・語彙力向上サービス",
-    url:"https://itzy2.github.io/tango/"
-  },
-  {
-    title:"予約システム",
-    short_title:"RESERVE",
-    description:"会員向け予約・スケジュール管理",
-    url:"https://itzy2.github.io/gatesquare_Official/"
-  },
-  {
-    title:"GATE MESSAGE",
-    short_title:"MESSAGE",
-    description:"会員同士のメッセージ機能",
-    url:"https://itzy2.github.io/gatemessage/"
-  },
-  {
-    title:"管理者ページ",
-    short_title:"ADMIN",
-    description:"運営・会員・ニュース管理",
-    url:"https://itzy2.github.io/account-admin.html"
+/* 安全な文字列表示 */
+function safeText(value, fallback = "") {
+  if (value === null || value === undefined || value === "") {
+    return fallback;
   }
-];
+  return String(value);
+}
 
-async function initialize(){
-  const newsBox=document.getElementById("newsList");
+/* 会社情報・トップページ情報 */
+function setText(id, value) {
+  const element = document.getElementById(id);
+  if (element && value !== undefined && value !== null && value !== "") {
+    element.textContent = value;
+  }
+}
 
-  try{
-    if(!window.supabase){
-      newsBox.textContent="データベース接続ライブラリを読み込めませんでした。";
+/* JSONの値を配列として扱う */
+function toArray(value) {
+  if (Array.isArray(value)) return value;
+  if (value && Array.isArray(value.items)) return value.items;
+  if (value && Array.isArray(value.data)) return value.data;
+  return [];
+}
+
+/* お知らせ表示 */
+function renderNews(items) {
+  const container = document.getElementById("news-list");
+  container.replaceChildren();
+
+  if (!items.length) {
+    const empty = document.createElement("div");
+    empty.className = "loading";
+    empty.textContent = "現在、お知らせはありません。";
+    container.appendChild(empty);
+    return;
+  }
+
+  items.forEach(item => {
+    if (item.is_published === false) return;
+
+    const article = document.createElement("article");
+    article.className = "news-item";
+
+    const meta = document.createElement("div");
+    meta.className = "news-meta";
+
+    const date = document.createElement("span");
+    date.textContent = safeText(item.date, "");
+
+    const category = document.createElement("span");
+    category.className = "news-category";
+    category.textContent = safeText(item.category, "お知らせ");
+
+    meta.append(date, document.createTextNode(" "), category);
+
+    const title = document.createElement("div");
+    title.className = "news-title";
+    title.textContent = safeText(item.title, "お知らせ");
+
+    article.append(meta, title);
+    container.appendChild(article);
+  });
+
+  if (!container.children.length) {
+    const empty = document.createElement("div");
+    empty.className = "loading";
+    empty.textContent = "現在、お知らせはありません。";
+    container.appendChild(empty);
+  }
+}
+
+/* 事業・サービス表示 */
+function renderCards(containerId, items, fallbackTitle, fallbackText) {
+  const container = document.getElementById(containerId);
+  container.replaceChildren();
+
+  const list = items.length ? items : [
+    { title: fallbackTitle, description: fallbackText }
+  ];
+
+  list.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "info-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = safeText(
+      item.title || item.name,
+      fallbackTitle
+    );
+
+    const description = document.createElement("p");
+    description.textContent = safeText(
+      item.description || item.content || item.text,
+      fallbackText
+    );
+
+    card.append(heading, description);
+    container.appendChild(card);
+  });
+}
+
+/* Supabaseデータ取得 */
+async function loadPortal() {
+  if (!supabaseClient) {
+    renderNews([]);
+    return;
+  }
+
+  try {
+    /* お知らせ */
+    const newsResult = await supabaseClient
+      .from("portal_news")
+      .select("*")
+      .eq("is_published", true)
+      .order("id", { ascending: false });
+
+    if (newsResult.error) {
+      console.error("ニュース取得エラー:", newsResult.error);
+      renderNews([]);
+    } else {
+      renderNews(newsResult.data || []);
+    }
+
+    /* ポータル編集データ */
+    const contentResult = await supabaseClient
+      .from("gs_portal_content")
+      .select("content_key, content_value");
+
+    if (contentResult.error) {
+      console.error("ポータル情報取得エラー:", contentResult.error);
       return;
     }
 
-    db=window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    await Promise.all([
-      loadNews(),
-      loadPortalContent()
-    ]);
-
-  }catch(error){
-    console.error("初期化エラー:",error);
-    newsBox.textContent="データの読み込みに失敗しました。";
-  }
-}
-
-/* お知らせ */
-async function loadNews(){
-  const box=document.getElementById("newsList");
-
-  const {data,error}=await db
-    .from("portal_news")
-    .select("*")
-    .eq("is_published",true)
-    .order("news_date",{ascending:false})
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error("ニュース取得エラー:",error);
-    box.textContent="現在お知らせを表示できません。管理者にお問い合わせください。";
-    return;
-  }
-
-  if(!data||data.length===0){
-    box.textContent="現在公開中のお知らせはありません。";
-    return;
-  }
-
-  box.replaceChildren();
-
-  data.forEach(n=>{
-    const item=document.createElement("div");
-    item.className="news-item";
-
-    const date=document.createElement("span");
-    date.className="news-date";
-    date.textContent=n.news_date||"";
-
-    const fresh=document.createElement("span");
-    fresh.className="news-new";
-    fresh.textContent=n.is_new?"NEW!":"";
-
-    const category=document.createElement("span");
-    const color=["blue","green","red"].includes(n.category_color)
-      ?n.category_color
-      :"blue";
-
-    category.className="news-category "+color;
-    category.textContent=n.category||"お知らせ";
-
-    const title=document.createElement("span");
-    title.className="news-text";
-    title.textContent=n.title||"";
-
-    item.append(date,fresh,category,title);
-    box.append(item);
-  });
-}
-
-/* ポータル編集内容 */
-async function loadPortalContent(){
-  const {data,error}=await db
-    .from("gs_portal_content")
-    .select("content_key,content_value");
-
-  if(error){
-    console.error("ポータル内容の取得に失敗:",error);
-    return;
-  }
-
-  const values={};
-
-  (data||[]).forEach(row=>{
-    values[row.content_key]=row.content_value;
-  });
-
-  /* バナー */
-  const banner=mergeObject(DEFAULT_BANNER,values.banner);
-
-  setText("bannerTitle",banner.title);
-  setText("bannerSubtitle",banner.subtitle);
-
-  const bannerButton=document.getElementById("bannerButton");
-
-  if(bannerButton){
-    bannerButton.textContent=banner.button_text||"会社概要を見る";
-    bannerButton.href=safeUrl(banner.button_url)||"#company";
-  }
-
-  /* 会社概要 */
-  const company=mergeObject(DEFAULT_COMPANY,values.company);
-
-  setText("companyName",company.company_name);
-  setText("companyRepresentative",company.representative);
-  setText("companyAddress",company.address);
-  setText("companyEstablished",company.established);
-
-  const footerCompany=document.getElementById("footerCompany");
-
-  if(footerCompany){
-    footerCompany.textContent=
-      (company.address||"")+
-      " | 代表者 "+
-      (company.representative||"")+
-      " | 設立 "+
-      (company.established||"");
-  }
-
-  /* 事業案内 */
-  const businesses=Array.isArray(values.businesses)
-    ?values.businesses
-    :DEFAULT_BUSINESSES;
-
-  renderBusinesses(businesses);
-
-  /* サービス一覧 */
-  const services=Array.isArray(values.services)
-    ?values.services
-    :DEFAULT_SERVICES;
-
-  renderServices(services);
-}
-
-/* 初期値の補完 */
-function mergeObject(defaults,value){
-  if(!value||typeof value!=="object"||Array.isArray(value)){
-    return {...defaults};
-  }
-
-  return {...defaults,...value};
-}
-
-function setText(id,value){
-  const element=document.getElementById(id);
-
-  if(element){
-    element.textContent=value??"";
-  }
-}
-
-/* 事業案内の表示 */
-function renderBusinesses(items){
-  const box=document.getElementById("businessList");
-
-  if(!box)return;
-
-  box.replaceChildren();
-
-  const icons=["✧","♡","☘"];
-
-  if(!Array.isArray(items)||items.length===0){
-    box.textContent="現在、事業案内はありません。";
-    return;
-  }
-
-  items.forEach((item,index)=>{
-    const card=document.createElement("div");
-    card.className="business-card";
-
-    const icon=document.createElement("div");
-    icon.className="business-icon";
-    icon.textContent=icons[index%icons.length];
-
-    const h=document.createElement("h3");
-    h.textContent=item.title||"";
-
-    const p=document.createElement("p");
-    p.textContent=item.description||"";
-
-    card.append(icon,h,p);
-    box.append(card);
-  });
-}
-
-/* サービス一覧の表示 */
-function renderServices(items){
-  const box=document.querySelector("#services .service-grid");
-
-  if(!box)return;
-
-  box.replaceChildren();
-
-  if(!Array.isArray(items)||items.length===0){
-    box.textContent="現在、サービスはありません。";
-    return;
-  }
-
-  items.forEach(item=>{
-    const link=document.createElement("a");
-    link.className="service";
-
-    const url=safeUrl(item.url);
-    link.href=url||"#services";
-
-    const top=document.createElement("div");
-    top.className="service-top";
-    top.textContent=item.short_title||item.title||"SERVICE";
-
-    const body=document.createElement("div");
-    body.className="service-body";
-
-    const h=document.createElement("h3");
-    h.textContent=item.title||"";
-
-    const p=document.createElement("p");
-    p.textContent=item.description||"";
-
-    body.append(h,p);
-
-    const foot=document.createElement("div");
-    foot.className="service-link";
-    foot.textContent=item.button_text||"サービスを開く →";
-
-    link.append(top,body,foot);
-    box.append(link);
-  });
-}
-
-/* 安全なURLのみ使用 */
-function safeUrl(value){
-  if(typeof value!=="string"||!value.trim()){
-    return null;
-  }
-
-  if(value.startsWith("#")){
-    return value;
-  }
-
-  try{
-    const u=new URL(value,location.href);
-
-    if(["http:","https:"].includes(u.protocol)){
-      return u.href;
-    }
-
-    return null;
-
-  }catch{
-    return null;
-  }
-}
-
-/* サイト内検索 */
-function searchSite(){
-  const input=document.getElementById("searchInput");
-  const q=input.value.trim().toLowerCase();
-
-  if(!q)return;
-
-  const elements=[
-    ...document.querySelectorAll(
-      ".service,.news-item,.business-card,nav a"
-    )
-  ];
-
-  const found=elements.find(el=>
-    el.innerText.toLowerCase().includes(q)
-  );
-
-  document.querySelectorAll(".search-highlight").forEach(el=>{
-    el.classList.remove("search-highlight");
-  });
-
-  if(found){
-    found.scrollIntoView({
-      behavior:"smooth",
-      block:"center"
+    const contents = {};
+    (contentResult.data || []).forEach(row => {
+      contents[row.content_key] = row.content_value || {};
     });
 
-    found.classList.add("search-highlight");
+    /* トップ情報 */
+    const hero = contents.hero || contents.top || contents.banner || {};
+    setText("hero-title", hero.hero_title || hero.title);
+    setText("hero-description", hero.hero_description || hero.description);
 
-    setTimeout(()=>{
-      found.classList.remove("search-highlight");
-    },2500);
+    /* 会社情報 */
+    const company = contents.company || {};
+    setText("company-name", company.name || company.company_name);
+    setText("company-representative", company.representative);
+    setText("company-address", company.address);
+    setText("company-date", company.established || company.establishment_date);
 
-  }else{
-    alert("該当する情報が見つかりませんでした。");
+    /* 事業内容 */
+    renderCards(
+      "business-list",
+      toArray(contents.businesses || contents.business),
+      "デジタルサービスの企画・運営",
+      "オンラインサービスや各種システムの企画・開発・運営を行っています。"
+    );
+
+    /* サービス */
+    renderCards(
+      "service-list",
+      toArray(contents.services),
+      "オンラインサービス",
+      "学習・試験・情報管理など、日常で利用できるサービスを提供しています。"
+    );
+
+  } catch (error) {
+    console.error("ポータル読み込みエラー:", error);
   }
 }
 
-/* Enterキーで検索 */
-document.getElementById("searchInput").addEventListener("keydown",event=>{
-  if(event.key==="Enter"){
-    searchSite();
-  }
-});
-
-/* 起動 */
-initialize();
+loadPortal();
 </script>
 
 </body>
