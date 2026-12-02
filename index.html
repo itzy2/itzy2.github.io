@@ -1,278 +1,662 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#078dcc">
+<meta name="theme-color" content="#f7fbf8">
 <title>GATE SQUARE | CORPORATE PORTAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --blue:#078dcc;
-  --green:#83c52e;
-  --cyan:#19b9ba;
-  --dark:#183b4e;
-  --text:#34444e;
+  --mint:#b8e6d2;
+  --mint-dark:#62b99a;
+  --pink:#f7c9d8;
+  --pink-dark:#e99bb5;
+  --lavender:#ded8f5;
+  --cream:#fffaf5;
+  --white:#ffffff;
+  --text:#53645d;
+  --muted:#89978f;
+  --border:#e8eee9;
+  --shadow:0 5px 20px rgba(83,120,101,.08);
 }
+
 *{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
 body{
   margin:0;
-  font-family:Meiryo,"Noto Sans JP",sans-serif;
+  font-family:"Meiryo","Noto Sans JP",sans-serif;
   color:var(--text);
-  background:#d7f5eb;
+  background:#f8fbf8;
+  line-height:1.7;
 }
-a{text-decoration:none;color:inherit}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
 button,input{font:inherit}
 
+button{cursor:pointer}
+
+/* ヘッダー */
 header{
-  background:white;
-  padding:20px 4%;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--border);
+  padding:17px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:20px;
   flex-wrap:wrap;
 }
-.logo{
-  font-size:32px;
-  font-weight:1000;
-  color:#263a43;
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
-.logo span{color:#078dcc}
+
+.logo-icon{
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--mint),var(--pink));
+  color:white;
+  font-size:23px;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:#52645b;
+  line-height:1.2;
+}
+
+.logo span{color:#75bda0}
+
+.header-sub{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#a0aaa3;
+}
+
 .search{
   display:flex;
-  width:min(550px,100%);
+  width:min(390px,100%);
+  background:#f6f9f6;
+  border:1px solid var(--border);
+  border-radius:30px;
+  overflow:hidden;
 }
+
 .search input{
   flex:1;
   min-width:0;
-  padding:12px;
-  border:1px solid #ccc;
+  padding:11px 17px;
+  border:0;
+  outline:none;
+  background:transparent;
+  color:var(--text);
 }
+
 .search button{
-  background:var(--blue);
-  color:white;
   border:0;
   padding:0 20px;
-  cursor:pointer;
+  background:var(--mint-dark);
+  color:white;
+  font-weight:bold;
+  transition:.2s;
 }
+
+.search button:hover{background:#4da786}
+
+/* ナビゲーション */
 nav{
   display:flex;
-  justify-content:space-around;
+  justify-content:center;
+  align-items:center;
   flex-wrap:wrap;
-  background:linear-gradient(90deg,#008bce,#00a9b5,#82c52e);
+  gap:7px;
+  padding:12px 3%;
+  background:white;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
+  border-bottom:1px solid var(--border);
 }
+
 nav a{
-  color:white;
-  padding:15px;
-  font-weight:bold;
+  padding:9px 17px;
+  border-radius:30px;
+  color:#75847b;
   font-size:13px;
+  font-weight:bold;
+  transition:.2s;
 }
-nav a:hover{background:#ffffff35}
 
+nav a:hover{
+  background:#eaf7f0;
+  color:#56a987;
+}
+
+/* 全体 */
 .background{
-  min-height:100vh;
-  padding:25px 15px;
-  background-color:#b5ead7;
-  background-image:
-  linear-gradient(60deg,transparent 49.5%,#ffffff30 50%,transparent 50.5%),
-  linear-gradient(120deg,transparent 49.5%,#ffffff30 50%,transparent 50.5%);
-  background-size:230px 200px;
+  padding:35px 18px 55px;
+  background:
+    radial-gradient(circle at 8% 10%,#fce9ef 0,transparent 23%),
+    radial-gradient(circle at 93% 28%,#e4f6ed 0,transparent 25%),
+    #f8fbf8;
 }
-.layout{
-  max-width:1450px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:220px minmax(0,1fr) 220px;
-  gap:18px;
-}
-.side,.section,.right-box{
-  background:white;
-  margin-bottom:18px;
-  box-shadow:0 2px 8px #315c5018;
-}
-.side-title{
-  background:#d9f0fb;
-  color:#087eb9;
-  padding:13px;
-  font-weight:bold;
-}
-.side a{
-  display:block;
-  padding:12px;
-  border-bottom:1px solid #eee;
-  font-size:13px;
-}
-.side a:hover{color:var(--blue);background:#f3faff}
 
+.layout{
+  width:100%;
+  max-width:1150px;
+  margin:auto;
+}
+
+.content{
+  min-width:0;
+}
+
+/* メインビジュアル */
 .hero{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-bottom:20px;
+  grid-template-columns:1.3fr 1fr 1fr;
+  gap:17px;
+  margin-bottom:27px;
 }
+
 .hero-card{
-  min-height:145px;
-  padding:20px;
-  color:white;
+  min-height:190px;
+  padding:25px;
+  border-radius:23px;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  background:linear-gradient(130deg,#008cc8,#22b9c1);
+  overflow:hidden;
+  position:relative;
+  box-shadow:var(--shadow);
 }
-.hero-card:nth-child(2){
-  background:linear-gradient(130deg,#e52d79,#fa709a);
-}
-.hero-card:nth-child(3){
-  background:linear-gradient(130deg,#0789ca,#78bd30);
-}
-.hero-card strong{font-size:23px}
-.hero-card p{font-size:12px}
-.hero-card a{
-  background:#ffffff30;
-  border:1px solid #ffffff80;
-  padding:8px;
-  text-align:center;
-  font-size:12px;
-}
-.section{padding:18px}
-.heading{
-  padding:12px 15px;
-  margin-bottom:15px;
-  color:white;
-  font-weight:bold;
-  background:linear-gradient(90deg,#078dcc,#04b5a5,#83c52e);
-}
-.heading.red{background:#df2639}
 
-.news-item{
-  display:grid;
-  grid-template-columns:100px 65px 100px minmax(0,1fr);
+.hero-card:first-child{
+  background:linear-gradient(135deg,#d6f1e4,#b8e6d2);
+  color:#527c69;
+}
+
+.hero-card:nth-child(2){
+  background:linear-gradient(135deg,#fbe1e9,#f7c9d8);
+  color:#956879;
+}
+
+.hero-card:nth-child(3){
+  background:linear-gradient(135deg,#e8e3fa,#d8d2f2);
+  color:#77709e;
+}
+
+.hero-card::after{
+  content:"";
+  position:absolute;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  background:#ffffff35;
+  right:-35px;
+  bottom:-45px;
+}
+
+.hero-card strong{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-card p{
+  font-size:12px;
+  margin:7px 0 18px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-card a{
+  display:inline-block;
+  width:fit-content;
+  padding:8px 17px;
+  background:#ffffffb8;
+  border-radius:25px;
+  font-size:12px;
+  font-weight:bold;
+  position:relative;
+  z-index:1;
+  transition:.2s;
+}
+
+.hero-card a:hover{
+  background:white;
+  transform:translateY(-2px);
+}
+
+/* セクション */
+.section{
+  background:white;
+  padding:25px;
+  margin-bottom:22px;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:85px;
+}
+
+.heading{
+  display:flex;
   align-items:center;
   gap:10px;
-  padding:13px 5px;
-  border-bottom:1px dotted #ccc;
-  font-size:13px;
+  color:#64766c;
+  font-size:17px;
+  font-weight:900;
+  margin-bottom:20px;
 }
-.news-date{color:#77848a;white-space:nowrap}
-.news-new{color:#e83c83;font-weight:bold}
-.news-category{
-  background:#b90000;
-  color:white;
-  padding:5px 8px;
-  border-radius:4px;
+
+.heading::before{
+  content:"";
+  width:7px;
+  height:25px;
+  border-radius:10px;
+  background:var(--mint-dark);
+}
+
+.heading.red::before{background:var(--pink-dark)}
+
+.heading small{
+  font-size:10px;
+  color:#a8b2ab;
+  font-weight:normal;
+  letter-spacing:1px;
+}
+
+/* お知らせ */
+.news-item{
+  display:grid;
+  grid-template-columns:105px 55px 100px minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  padding:15px 8px;
+  border-bottom:1px solid #f0f3f0;
+  font-size:13px;
+  transition:.2s;
+}
+
+.news-item:hover{background:#fbfdfb}
+
+.news-date{
+  color:#9aa69e;
+  white-space:nowrap;
+}
+
+.news-new{
+  color:#e68eae;
   font-size:11px;
+  font-weight:900;
+}
+
+.news-category{
+  background:#f9e4eb;
+  color:#c57d96;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:10px;
   text-align:center;
   white-space:nowrap;
 }
-.news-category.green{background:#83bd32}
-.news-category.blue{background:#078dcc}
-.news-text{line-height:1.6}
 
+.news-category.green{
+  background:#e4f5eb;
+  color:#5da987;
+}
+
+.news-category.blue{
+  background:#e6effb;
+  color:#7198c5;
+}
+
+.news-text{line-height:1.7}
+
+/* 事業案内 */
+.business-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+
+.business-card{
+  padding:20px;
+  background:#f8fbf8;
+  border:1px solid #edf2ed;
+  border-radius:17px;
+}
+
+.business-icon{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  background:#e4f5eb;
+  border-radius:14px;
+  color:#62ad8b;
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+.business-card:nth-child(2) .business-icon{
+  background:#fbe9ef;
+  color:#d48ca6;
+}
+
+.business-card:nth-child(3) .business-icon{
+  background:#eeebfb;
+  color:#9388c7;
+}
+
+.business-card h3{
+  font-size:14px;
+  margin:0 0 8px;
+}
+
+.business-card p{
+  font-size:12px;
+  color:var(--muted);
+  margin:0;
+  line-height:1.8;
+}
+
+/* サービス */
 .service-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
+  gap:16px;
 }
+
 .service{
-  border:1px solid #dce5e8;
-  transition:.2s;
+  display:flex;
+  flex-direction:column;
+  border:1px solid #edf1ed;
+  border-radius:18px;
+  overflow:hidden;
+  background:white;
+  transition:.25s;
 }
+
 .service:hover{
-  transform:translateY(-3px);
-  box-shadow:0 6px 18px #0002;
+  transform:translateY(-4px);
+  box-shadow:0 9px 24px rgba(75,115,91,.12);
+  border-color:#cde8d8;
 }
+
 .service-top{
-  height:85px;
+  height:100px;
   display:grid;
   place-items:center;
   color:white;
-  font-size:27px;
-  font-weight:1000;
-  background:linear-gradient(120deg,#078dcc,#00b4ba);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1px;
+  background:linear-gradient(135deg,#9bd9bd,#70b99b);
 }
-.service:nth-child(2) .service-top{background:linear-gradient(120deg,#2354a1,#3287ce)}
-.service:nth-child(3) .service-top{background:linear-gradient(120deg,#e8a52a,#e87936)}
-.service:nth-child(4) .service-top{background:linear-gradient(120deg,#00a88b,#78c338)}
-.service:nth-child(5) .service-top{background:linear-gradient(120deg,#7155b6,#a66ad1)}
-.service:nth-child(6) .service-top{background:linear-gradient(120deg,#344c63,#657d91)}
-.service-body{padding:13px}
-.service-body h3{font-size:15px;margin:0 0 8px}
-.service-body p{font-size:12px;color:#78858b;line-height:1.7}
+
+.service:nth-child(2) .service-top{
+  background:linear-gradient(135deg,#9dbbe9,#779bd1);
+}
+
+.service:nth-child(3) .service-top{
+  background:linear-gradient(135deg,#f2c98d,#e9a97a);
+}
+
+.service:nth-child(4) .service-top{
+  background:linear-gradient(135deg,#8bd2bc,#64b99c);
+}
+
+.service:nth-child(5) .service-top{
+  background:linear-gradient(135deg,#c4b7eb,#a393d3);
+}
+
+.service:nth-child(6) .service-top{
+  background:linear-gradient(135deg,#9eabb9,#7d8e9e);
+}
+
+.service-body{
+  padding:15px 16px 8px;
+  flex:1;
+}
+
+.service-body h3{
+  font-size:14px;
+  margin:0 0 7px;
+  color:#596a60;
+}
+
+.service-body p{
+  font-size:11px;
+  color:#98a39b;
+  line-height:1.7;
+  margin:0;
+}
+
 .service-link{
-  padding:11px;
-  border-top:1px solid #eee;
-  color:var(--blue);
+  padding:12px 16px;
+  color:#64aa8a;
+  font-size:12px;
+  font-weight:bold;
+  border-top:1px solid #f0f3f0;
+}
+
+/* マイメニュー */
+.my-menu{
+  background:linear-gradient(120deg,#d7f1e5,#f7e1e9);
+  color:#63776b;
+  padding:27px;
+  border-radius:20px;
+  margin-bottom:22px;
+}
+
+.my-menu h2{
+  margin:0;
+  font-size:22px;
+}
+
+.my-menu p{
+  font-size:12px;
+  line-height:1.8;
+  margin:8px 0 17px;
+}
+
+.my-menu a{
+  display:inline-block;
+  padding:11px 23px;
+  background:white;
+  color:#69a88b;
+  border-radius:30px;
+  text-align:center;
+  font-weight:bold;
+  font-size:12px;
+  transition:.2s;
+}
+
+.my-menu a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px #00000010;
+}
+
+/* 会社概要 */
+.company-table{
+  display:grid;
+  grid-template-columns:130px minmax(0,1fr);
+  font-size:13px;
+}
+
+.company-table div{
+  padding:13px 10px;
+  border-bottom:1px solid #edf1ed;
+}
+
+.company-label{
+  color:#93a097;
+  font-weight:bold;
+}
+
+.company-value{color:#596b60}
+
+/* サポート */
+.support-box{
+  padding:20px;
+  background:#f8fbf8;
+  border-radius:17px;
+}
+
+.support-box p{
+  font-size:12px;
+  color:#829087;
+}
+
+.support-box a{
+  color:#62a988;
   font-weight:bold;
   font-size:12px;
 }
-.my-menu{
-  background:linear-gradient(135deg,#087fbb,#13b5ad);
-  color:white;
-  padding:20px;
-  margin-bottom:18px;
-}
-.my-menu h2{margin:0}
-.my-menu p{font-size:12px;line-height:1.7}
-.my-menu a{
-  display:block;
-  padding:12px;
-  background:white;
-  color:#087eaf;
-  text-align:center;
-  font-weight:bold;
-}
-.right-box{padding:15px;font-size:13px;line-height:1.8}
-.right-title{
-  background:linear-gradient(90deg,#078dcc,#83c52e);
-  color:white;
-  padding:12px;
-  margin:-15px -15px 12px;
-  font-weight:bold;
-}
-.right-box a{
-  display:block;
-  padding:8px 0;
-  border-bottom:1px solid #eee;
-  color:#078dcc;
-}
+
+/* フッター */
 footer{
-  background:#173b4e;
-  color:white;
-  padding:30px;
+  background:#edf6f0;
+  color:#819187;
+  padding:35px 15px;
   text-align:center;
   font-size:12px;
 }
 
-@media(max-width:1050px){
-  .layout{grid-template-columns:190px minmax(0,1fr)}
-  .right-column{
+footer .logo{
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+footer p{margin:7px}
+
+/* 検索結果 */
+.search-highlight{
+  outline:3px solid #e9a9bf;
+  outline-offset:3px;
+  border-radius:10px;
+}
+
+/* スマートフォン */
+@media(max-width:850px){
+  .hero{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .hero-card:first-child{
     grid-column:1/-1;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:12px;
+  }
+
+  .service-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .business-grid{
+    grid-template-columns:1fr;
   }
 }
-@media(max-width:700px){
-  header{padding:12px}
-  .logo{font-size:25px}
-  nav{position:static;display:grid;grid-template-columns:repeat(3,1fr)}
-  nav a{text-align:center;padding:10px 3px;font-size:11px}
-  .layout{display:flex;flex-direction:column}
-  .left-column,.content,.right-column{width:100%}
-  .hero{grid-template-columns:1fr}
-  .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .right-column{display:grid;grid-template-columns:1fr 1fr}
-  .news-item{grid-template-columns:85px 55px minmax(0,1fr);gap:6px}
+
+@media(max-width:600px){
+  header{
+    padding:15px;
+    gap:13px;
+  }
+
+  .header-inner{width:100%}
+
+  .logo{font-size:24px}
+
+  .search{width:100%}
+
+  nav{
+    position:static;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:3px;
+    padding:8px;
+  }
+
+  nav a{
+    text-align:center;
+    padding:9px 3px;
+    font-size:11px;
+  }
+
+  .background{
+    padding:20px 12px 35px;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .hero-card:first-child{grid-column:auto}
+
+  .hero-card{min-height:145px}
+
+  .section{
+    padding:19px 15px;
+    border-radius:18px;
+  }
+
+  .heading{font-size:15px}
+
+  .news-item{
+    grid-template-columns:85px 45px minmax(0,1fr);
+    gap:6px;
+    padding:13px 2px;
+    font-size:11px;
+  }
+
   .news-text{grid-column:1/-1}
+
+  .service-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+  }
+
+  .service-top{
+    height:80px;
+    font-size:21px;
+  }
+
+  .service-body{padding:12px}
+
+  .service-body h3{font-size:12px}
+
+  .service-body p{font-size:10px}
+
+  .service-link{font-size:10px;padding:10px}
+
+  .company-table{
+    grid-template-columns:95px minmax(0,1fr);
+    font-size:12px;
+  }
+
+  .my-menu{padding:21px}
 }
-@media(max-width:420px){
-  .service-grid,.right-column{grid-template-columns:1fr}
+
+@media(max-width:380px){
+  .service-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -280,10 +664,14 @@ footer{
 <body>
 
 <header>
-  <div>
-    <div class="logo">GATE<span>SQUARE</span> ✦</div>
-    <small>CORPORATE PORTAL SITE</small>
+  <div class="header-inner">
+    <div class="logo-icon">✿</div>
+    <div>
+      <div class="logo">GATE<span>SQUARE</span></div>
+      <div class="header-sub">CORPORATE PORTAL SITE</div>
+    </div>
   </div>
+
   <div class="search">
     <input id="searchInput" placeholder="サービス・お知らせを検索">
     <button onclick="searchSite()">検索</button>
@@ -291,7 +679,7 @@ footer{
 </header>
 
 <nav>
-  <a href="#news">インフォメーション</a>
+  <a href="#news">お知らせ</a>
   <a href="#business">事業案内</a>
   <a href="#services">サービス</a>
   <a href="#mymenu">マイメニュー</a>
@@ -303,28 +691,6 @@ footer{
 
 <div class="background">
 <div class="layout">
-
-<aside class="left-column">
-  <div class="side">
-    <div class="side-title">システム・サービス</div>
-    <a href="https://itzy2.github.io/kabu/">KABU 株式ゲーム</a>
-    <a href="https://itzy2.github.io/test/">ORBiS TEST</a>
-    <a href="https://itzy2.github.io/tango/">TANGO 単語学習</a>
-    <a href="https://itzy2.github.io/gatesquare_Official/">予約システム</a>
-    <a href="https://itzy2.github.io/gatemessage/">GATE MESSAGE</a>
-    <a href="https://itzy2.github.io/admin.html">管理者ページ</a>
-  </div>
-
-  <div class="side">
-    <div class="side-title">ポータルメニュー</div>
-    <a href="#news">最新ニュース</a>
-    <a href="#business">事業案内</a>
-    <a href="#services">サービス一覧</a>
-    <a href="#mymenu">会員メニュー</a>
-    <a href="#company">会社概要</a>
-  </div>
-</aside>
-
 <main class="content">
 
   <div class="hero">
@@ -333,11 +699,13 @@ footer{
       <p id="bannerSubtitle">企業ポータル・総合サービス</p>
       <a id="bannerButton" href="#company">会社概要を見る</a>
     </div>
+
     <div class="hero-card">
-      <strong>MY MENU</strong>
-      <p>会員情報・契約・料金管理</p>
+      <strong>MY MENU ♡</strong>
+      <p>会員情報・マイページ</p>
       <a href="https://itzy2.github.io/mymenu.html">マイメニューへ</a>
     </div>
+
     <div class="hero-card">
       <strong>GATE MESSAGE</strong>
       <p>会員コミュニケーション</p>
@@ -346,26 +714,45 @@ footer{
   </div>
 
   <section class="section" id="news">
-    <div class="heading red">INFORMATION / お知らせ</div>
+    <div class="heading red">
+      INFORMATION <small>お知らせ</small>
+    </div>
     <div id="newsList">
       <p>お知らせを読み込んでいます...</p>
     </div>
   </section>
 
   <section class="section" id="business">
-    <div class="heading">BUSINESS / 事業案内</div>
-    <div id="businessList">
-      <h3>デジタルサービス事業</h3>
-      <p>オンラインサービス・会員向けシステムの企画と運営。</p>
-      <h3>学習・教育支援事業</h3>
-      <p>オルビステストなどの学習・試験システムの運営。</p>
-      <h3>会員向けサービス事業</h3>
-      <p>予約・コミュニケーション・各種会員サービスの提供。</p>
+    <div class="heading">
+      BUSINESS <small>事業案内</small>
+    </div>
+
+    <div id="businessList" class="business-grid">
+      <div class="business-card">
+        <div class="business-icon">✧</div>
+        <h3>デジタルサービス事業</h3>
+        <p>オンラインサービス・会員向けシステムの企画と運営。</p>
+      </div>
+
+      <div class="business-card">
+        <div class="business-icon">♡</div>
+        <h3>学習・教育支援事業</h3>
+        <p>オルビステストなどの学習・試験システムの運営。</p>
+      </div>
+
+      <div class="business-card">
+        <div class="business-icon">☘</div>
+        <h3>会員向けサービス事業</h3>
+        <p>予約・コミュニケーション・各種会員サービスの提供。</p>
+      </div>
     </div>
   </section>
 
   <section class="section" id="services">
-    <div class="heading">SERVICE / サービス一覧</div>
+    <div class="heading">
+      SERVICE <small>サービス一覧</small>
+    </div>
+
     <div class="service-grid">
 
       <a class="service" href="https://itzy2.github.io/kabu/">
@@ -413,7 +800,7 @@ footer{
         <div class="service-link">サービスを開く →</div>
       </a>
 
-      <a class="service" href="https://itzy2.github.io/test/admin.html">
+      <a class="service" href="https://itzy2.github.io/account-admin.html">
         <div class="service-top">ADMIN</div>
         <div class="service-body">
           <h3>管理者ページ</h3>
@@ -426,52 +813,53 @@ footer{
   </section>
 
   <section class="section" id="mymenu">
-    <div class="heading">MY MENU / 会員専用メニュー</div>
+    <div class="heading">
+      MY MENU <small>会員専用メニュー</small>
+    </div>
+
     <div class="my-menu">
-      <h2>GATE SQUARE MEMBER</h2>
-      <p>会員情報・契約プラン・オプション・料金明細・印刷などを管理できます。</p>
+      <h2>GATE SQUARE MEMBER ♡</h2>
+      <p>会員情報の確認やマイページの管理はこちらから行えます。</p>
       <a href="https://itzy2.github.io/mymenu.html">マイメニューを開く →</a>
     </div>
   </section>
 
   <section class="section" id="company">
-    <div class="heading">COMPANY / 会社概要</div>
-    <p><b>会社名：</b><span id="companyName">GATE SQUARE</span></p>
-    <p><b>代表者：</b><span id="companyRepresentative">深海</span></p>
-    <p><b>所在地：</b><span id="companyAddress">岐阜県瑞浪市</span></p>
-    <p><b>設立：</b><span id="companyEstablished">2024年11月2日</span></p>
+    <div class="heading">
+      COMPANY <small>会社概要</small>
+    </div>
+
+    <div class="company-table">
+      <div class="company-label">会社名</div>
+      <div class="company-value" id="companyName">GATE SQUARE</div>
+
+      <div class="company-label">代表者</div>
+      <div class="company-value" id="companyRepresentative">深海</div>
+
+      <div class="company-label">所在地</div>
+      <div class="company-value" id="companyAddress">岐阜県瑞浪市</div>
+
+      <div class="company-label">設立</div>
+      <div class="company-value" id="companyEstablished">2024年11月2日</div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="heading">
+      SUPPORT <small>お問い合わせ</small>
+    </div>
+    <div class="support-box">
+      <p>サービスに関するご質問や不具合の報告は、運営窓口までご連絡ください。</p>
+      <a href="https://itzy2.github.io/gatemessage/">GATE MESSAGEから連絡する →</a>
+    </div>
   </section>
 
 </main>
-
-<aside class="right-column">
-
-  <div class="my-menu">
-    <h2>MY MENU</h2>
-    <p>会員情報・契約・料金確認</p>
-    <a href="https://itzy2.github.io/mymenu.html">マイメニュー →</a>
-  </div>
-
-  <div class="right-box">
-    <div class="right-title">INFORMATION</div>
-    <a href="#news">最新のお知らせ</a>
-    <a href="#business">事業案内</a>
-    <a href="#services">サービス一覧</a>
-  </div>
-
-  <div class="right-box" id="support">
-    <div class="right-title">SUPPORT</div>
-    <p>サービスに関するご質問や不具合の報告は運営窓口までお願いします。</p>
-    <a href="https://itzy2.github.io/gatemessage/">GATE MESSAGEから連絡 →</a>
-  </div>
-
-</aside>
-
 </div>
 </div>
 
 <footer>
-  <div class="logo" style="color:white">GATE<span>SQUARE</span></div>
+  <div class="logo">GATE<span>SQUARE</span> ✿</div>
   <p id="footerCompany">岐阜県瑞浪市 | 代表者 深海 | 設立 2024年11月2日</p>
   <p>© 2026 GATE SQUARE. All Rights Reserved.</p>
 </footer>
@@ -575,7 +963,7 @@ async function initialize(){
   }
 }
 
-/* お知らせを読み込む */
+/* お知らせ */
 async function loadNews(){
   const box=document.getElementById("newsList");
 
@@ -628,7 +1016,7 @@ async function loadNews(){
   });
 }
 
-/* ポータルの編集内容を読み込む */
+/* ポータル編集内容 */
 async function loadPortalContent(){
   const {data,error}=await db
     .from("gs_portal_content")
@@ -646,15 +1034,8 @@ async function loadPortalContent(){
   });
 
   /* バナー */
-  const banner=mergeObject(
-    DEFAULT_BANNER,
-    values.banner
-  );
+  const banner=mergeObject(DEFAULT_BANNER,values.banner);
 
-  /*
-    banner.title / banner.subtitle は
-    管理者ページのバナー編集欄から取得する。
-  */
   setText("bannerTitle",banner.title);
   setText("bannerSubtitle",banner.subtitle);
 
@@ -666,17 +1047,13 @@ async function loadPortalContent(){
   }
 
   /* 会社概要 */
-  const company=mergeObject(
-    DEFAULT_COMPANY,
-    values.company
-  );
+  const company=mergeObject(DEFAULT_COMPANY,values.company);
 
   setText("companyName",company.company_name);
   setText("companyRepresentative",company.representative);
   setText("companyAddress",company.address);
   setText("companyEstablished",company.established);
 
-  /* フッターの会社情報も連動 */
   const footerCompany=document.getElementById("footerCompany");
 
   if(footerCompany){
@@ -703,7 +1080,7 @@ async function loadPortalContent(){
   renderServices(services);
 }
 
-/* オブジェクトの初期値を補完 */
+/* 初期値の補完 */
 function mergeObject(defaults,value){
   if(!value||typeof value!=="object"||Array.isArray(value)){
     return {...defaults};
@@ -712,7 +1089,6 @@ function mergeObject(defaults,value){
   return {...defaults,...value};
 }
 
-/* 指定したIDの文字を変更 */
 function setText(id,value){
   const element=document.getElementById(id);
 
@@ -721,7 +1097,7 @@ function setText(id,value){
   }
 }
 
-/* 事業案内を表示 */
+/* 事業案内の表示 */
 function renderBusinesses(items){
   const box=document.getElementById("businessList");
 
@@ -729,23 +1105,33 @@ function renderBusinesses(items){
 
   box.replaceChildren();
 
+  const icons=["✧","♡","☘"];
+
   if(!Array.isArray(items)||items.length===0){
     box.textContent="現在、事業案内はありません。";
     return;
   }
 
-  items.forEach(item=>{
+  items.forEach((item,index)=>{
+    const card=document.createElement("div");
+    card.className="business-card";
+
+    const icon=document.createElement("div");
+    icon.className="business-icon";
+    icon.textContent=icons[index%icons.length];
+
     const h=document.createElement("h3");
     h.textContent=item.title||"";
 
     const p=document.createElement("p");
     p.textContent=item.description||"";
 
-    box.append(h,p);
+    card.append(icon,h,p);
+    box.append(card);
   });
 }
 
-/* サービス一覧を表示 */
+/* サービス一覧の表示 */
 function renderServices(items){
   const box=document.querySelector("#services .service-grid");
 
@@ -763,12 +1149,7 @@ function renderServices(items){
     link.className="service";
 
     const url=safeUrl(item.url);
-
-    if(url){
-      link.href=url;
-    }else{
-      link.href="#services";
-    }
+    link.href=url||"#services";
 
     const top=document.createElement("div");
     top.className="service-top";
@@ -787,7 +1168,6 @@ function renderServices(items){
 
     const foot=document.createElement("div");
     foot.className="service-link";
-
     foot.textContent=item.button_text||"サービスを開く →";
 
     link.append(top,body,foot);
@@ -795,7 +1175,7 @@ function renderServices(items){
   });
 }
 
-/* 安全なURLだけを使用 */
+/* 安全なURLのみ使用 */
 function safeUrl(value){
   if(typeof value!=="string"||!value.trim()){
     return null;
@@ -827,12 +1207,18 @@ function searchSite(){
   if(!q)return;
 
   const elements=[
-    ...document.querySelectorAll(".service,.news-item,.side a")
+    ...document.querySelectorAll(
+      ".service,.news-item,.business-card,nav a"
+    )
   ];
 
   const found=elements.find(el=>
     el.innerText.toLowerCase().includes(q)
   );
+
+  document.querySelectorAll(".search-highlight").forEach(el=>{
+    el.classList.remove("search-highlight");
+  });
 
   if(found){
     found.scrollIntoView({
@@ -840,27 +1226,28 @@ function searchSite(){
       block:"center"
     });
 
-    found.style.outline="3px solid #078dcc";
+    found.classList.add("search-highlight");
 
     setTimeout(()=>{
-      found.style.outline="";
-    },2000);
+      found.classList.remove("search-highlight");
+    },2500);
 
   }else{
     alert("該当する情報が見つかりませんでした。");
   }
 }
 
-/* Enterキーでも検索 */
+/* Enterキーで検索 */
 document.getElementById("searchInput").addEventListener("keydown",event=>{
   if(event.key==="Enter"){
     searchSite();
   }
 });
 
-/* ページ起動 */
+/* 起動 */
 initialize();
 </script>
 
 </body>
 </html>
+```
