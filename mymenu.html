@@ -3,848 +3,673 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>マイメニュー | GATE SQUARE</title>
-
+<title>GATE SQUARE 公式マイメニュー</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --navy: #003b71;
-  --blue: #0066a6;
-  --light-blue: #eaf3fa;
-  --text: #263746;
-  --muted: #687987;
-  --line: #dce4eb;
-  --bg: #f4f7fa;
-  --white: #ffffff;
+*{box-sizing:border-box}
+:root{
+  --green:#07866d;
+  --navy:#123c80;
+  --text:#222;
+  --muted:#777;
+  --line:#e8e8e8;
+  --bg:#f7f8fa;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",
+  "Yu Gothic",Meiryo,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* 共通ヘッダー */
+header{
+  height:66px;
+  background:#fff;
+  border-bottom:1px solid #e5e5e5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.menu-button{
+  border:0;background:none;color:var(--green);
+  font-size:13px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;
+  gap:2px;
+}
+.menu-button .hamburger{font-size:27px;line-height:22px}
+.logo{
+  font-size:21px;font-weight:900;letter-spacing:-1px;
+  color:#111;text-align:center;
+}
+.logo-mark{
+  display:inline-block;background:#07866d;color:white;
+  padding:2px 5px;margin-right:5px;font-size:16px;
+}
+.header-right{width:45px;text-align:right;color:var(--green);font-size:22px}
+
+/* 最初の案内画面 */
+#welcome{
+  min-height:100vh;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+.welcome-inner{
+  width:100%;max-width:420px;text-align:center;
+}
+.welcome-logo{
+  font-size:30px;font-weight:900;letter-spacing:-1px;
+  margin-bottom:45px;color:#111;
+}
+.welcome-mark{
+  display:inline-block;background:var(--green);color:white;
+  padding:5px 8px;margin-right:7px;
+}
+.welcome-symbol{
+  width:110px;height:110px;border-radius:50%;
+  margin:0 auto 28px;
+  background:linear-gradient(135deg,#24c3bd,#235ce5);
+  color:white;display:flex;align-items:center;
+  justify-content:center;font-size:45px;font-weight:900;
+}
+.welcome-inner h1{font-size:24px;margin:0 0 12px}
+.welcome-inner p{font-size:14px;color:#777;line-height:1.8}
+.start-button{
+  margin-top:28px;width:100%;height:55px;
+  border:0;border-radius:30px;
+  color:#fff;background:var(--green);
+  font-weight:800;font-size:17px;
+  box-shadow:0 5px 15px #07866d33;
+}
+.start-button:hover{opacity:.85}
+
+/* ログイン */
+#loginPage{
+  min-height:100vh;background:#fff;
+  padding:30px 20px;
+}
+.login-box{max-width:420px;margin:35px auto}
+.login-box h1{text-align:center;font-size:23px;margin-bottom:8px}
+.login-box .sub{text-align:center;color:#777;font-size:13px;margin-bottom:30px}
+.field{margin:18px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field input{
+  width:100%;height:48px;border:1px solid #ddd;
+  border-radius:8px;padding:0 13px;background:#fff;
+}
+.primary-button{
+  width:100%;height:50px;border:0;border-radius:8px;
+  background:var(--green);color:white;font-weight:700;
+}
+.back-button{
+  width:100%;height:45px;border:1px solid #ddd;
+  background:#fff;border-radius:8px;margin-top:12px;
+}
+.message{font-size:13px;color:#d33;margin-top:15px;line-height:1.6}
+
+/* メイン */
+#mainPage{max-width:720px;margin:0 auto;background:#fff;min-height:100vh}
+.profile-hero{
+  height:405px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#23c4b9 0%,#30a9e8 43%,#1749db 100%);
+  clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);
+  color:#fff;text-align:center;padding-top:78px;
+}
+.profile-hero:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    145deg,transparent 0,transparent 42px,
+    #ffffff17 43px,#ffffff17 68px
+  );
+}
+.profile-content{position:relative;z-index:1}
+.avatar{
+  width:112px;height:112px;border-radius:50%;
+  margin:0 auto 14px;background:#fff;color:#168d7b;
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;border:5px solid #ffffffaa;
+}
+.member-name{
+  font-size:22px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;flex-wrap:wrap;
+}
+.edit-name{
+  border:1px solid #fff;background:#ffffff18;color:white;
+  border-radius:5px;padding:4px 9px;font-size:12px;
+}
+.member-label{
+  display:inline-block;background:#fff;color:#2455a3;
+  border-radius:30px;padding:11px 25px;
+  margin-top:22px;font-size:14px;font-weight:700;
+}
+.member-label span{color:#333;margin-right:8px}
+
+/* メインコンテンツ */
+.content{padding:25px 20px 45px}
+.section-title{
+  font-size:23px;font-weight:800;margin:15px 0 20px;
+}
+.notice-list{border-top:1px solid var(--line)}
+.notice-item{
+  padding:17px 0;border-bottom:1px solid var(--line);
+  position:relative;
+}
+.notice-date{font-size:13px;color:#888;margin-bottom:6px}
+.notice-text{font-size:15px;color:var(--green);font-weight:700}
+.notice-dot{
+  position:absolute;right:0;top:25px;
+  width:9px;height:9px;border-radius:50%;background:#ed617b;
+}
+.service-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-top:15px;
+}
+.service-card{
+  border:1px solid #e7e7e7;border-radius:12px;
+  padding:17px 13px;text-decoration:none;color:#222;
+  background:#fff;min-height:88px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 2px 7px #00000008;
+}
+.service-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:#e8f6f2;color:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;font-weight:800;flex-shrink:0;
+}
+.service-card strong{font-size:13px}
+.service-card small{display:block;color:#888;font-size:10px;margin-top:4px}
+.info-card{
+  border:1px solid var(--line);border-radius:12px;
+  padding:18px;margin-top:14px;background:#fff;
+}
+.info-row{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:12px 0;border-bottom:1px solid #eee;font-size:13px;
+}
+.info-row:last-child{border-bottom:0}
+.info-row span:first-child{color:#777}
+.info-row span:last-child{text-align:right;overflow-wrap:anywhere}
+.action-button{
+  width:100%;height:46px;border:1px solid #ddd;
+  border-radius:8px;background:#fff;margin-top:10px;
+  font-weight:700;font-size:13px;
+}
+.action-button.green{background:var(--green);color:white;border-color:var(--green)}
+footer{
+  border-top:1px solid var(--line);padding:25px 15px;
+  text-align:center;color:#888;font-size:11px;line-height:1.9;
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, "Noto Sans JP", Meiryo, sans-serif;
-  line-height: 1.7;
+/* サイドメニュー */
+.drawer-bg{
+  position:fixed;inset:0;background:#0007;z-index:40;
 }
-
-button, input { font: inherit; }
-
-header {
-  background: white;
-  border-bottom: 1px solid var(--line);
+.drawer{
+  position:fixed;top:0;bottom:0;left:0;width:min(300px,85vw);
+  background:#fff;z-index:41;padding:22px;
+  transform:translateX(-105%);transition:.25s;
 }
-
-.header-inner {
-  max-width: 1160px;
-  margin: auto;
-  padding: 17px 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.drawer.open{transform:translateX(0)}
+.drawer-head{font-size:20px;font-weight:900;margin:12px 0 28px}
+.drawer a,.drawer button{
+  display:block;width:100%;padding:16px 5px;
+  border:0;border-bottom:1px solid #eee;
+  text-align:left;text-decoration:none;color:#333;background:#fff;
+  font-size:14px;
 }
+.drawer .close-drawer{color:var(--green);font-weight:700}
 
-.logo {
-  color: var(--navy);
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 1px;
+/* 名前・パスワード */
+.modal-bg{
+  position:fixed;inset:0;background:#0008;z-index:60;
+  display:flex;align-items:center;justify-content:center;padding:20px;
 }
-
-.logo span { color: var(--blue); }
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font-size: 13px;
+.modal{
+  background:white;border-radius:14px;padding:23px;
+  width:100%;max-width:400px;
 }
-
-button {
-  border: 0;
-  border-radius: 4px;
-  padding: 10px 18px;
-  cursor: pointer;
-  font-weight: 700;
+.modal h3{margin:0 0 18px}
+.modal input{
+  width:100%;height:45px;border:1px solid #ddd;
+  border-radius:7px;padding:0 10px;margin:7px 0 13px;
 }
+.modal-actions{display:flex;gap:9px}
+.modal-actions button{flex:1;height:43px;border-radius:7px;border:0}
+.modal-cancel{background:#eee}
+.modal-save{background:var(--green);color:white}
 
-.primary {
-  background: var(--navy);
-  color: white;
-}
-
-.secondary {
-  background: white;
-  color: var(--navy);
-  border: 1px solid var(--navy);
-}
-
-main {
-  max-width: 1120px;
-  margin: auto;
-  padding: 28px 20px 65px;
-}
-
-.login {
-  max-width: 430px;
-  margin: 75px auto;
-  padding: 32px;
-  background: white;
-  border: 1px solid var(--line);
-}
-
-.login h1 {
-  font-size: 24px;
-  color: var(--navy);
-}
-
-label {
-  display: block;
-  font-size: 13px;
-  margin-top: 15px;
-}
-
-input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5df;
-  border-radius: 3px;
-  margin-top: 6px;
-}
-
-.login button {
-  width: 100%;
-  margin-top: 22px;
-}
-
-.hero {
-  background: var(--navy);
-  color: white;
-  padding: 35px 38px;
-  margin-bottom: 25px;
-}
-
-.hero small {
-  letter-spacing: 2px;
-  opacity: .8;
-}
-
-.hero h1 {
-  font-size: 30px;
-  margin: 10px 0;
-}
-
-.hero p {
-  margin: 0;
-  opacity: .9;
-}
-
-.welcome {
-  margin-top: 25px;
-  font-size: 19px;
-  font-weight: 700;
-}
-
-.breadcrumb {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 15px;
-}
-
-.content-grid {
-  display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 22px;
-}
-
-.side-menu {
-  background: white;
-  border: 1px solid var(--line);
-  height: max-content;
-}
-
-.side-title {
-  padding: 15px;
-  background: #f0f4f7;
-  color: var(--navy);
-  font-weight: 700;
-  border-bottom: 1px solid var(--line);
-}
-
-.side-menu a {
-  display: block;
-  padding: 14px 16px;
-  text-decoration: none;
-  color: var(--text);
-  border-bottom: 1px solid #edf0f3;
-  font-size: 14px;
-}
-
-.side-menu a:hover {
-  background: var(--light-blue);
-  color: var(--navy);
-}
-
-.panel {
-  background: white;
-  border: 1px solid var(--line);
-  margin-bottom: 20px;
-}
-
-.panel-title {
-  padding: 15px 20px;
-  border-bottom: 1px solid var(--line);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.panel-body { padding: 22px; }
-
-.info-row {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  border-bottom: 1px solid #edf0f3;
-  padding: 13px 5px;
-  font-size: 14px;
-}
-
-.info-row:last-child { border-bottom: 0; }
-
-.info-label { color: var(--muted); }
-
-.service {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 5px;
-  border-bottom: 1px solid #edf0f3;
-}
-
-.service:last-child { border-bottom: 0; }
-
-.service strong { color: var(--navy); }
-
-.service small {
-  display: block;
-  color: var(--muted);
-}
-
-.status {
-  display: inline-block;
-  background: #e7f4ed;
-  color: #167447;
-  padding: 3px 10px;
-  font-size: 12px;
-  border-radius: 3px;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.message {
-  color: var(--blue);
-  font-size: 13px;
-  margin-top: 12px;
-  white-space: pre-wrap;
-}
-
-.password-area {
-  max-width: 450px;
-}
-
-.notice {
-  background: #f3f7fa;
-  border-left: 3px solid var(--blue);
-  padding: 13px 16px;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 18px;
-}
-
-footer {
-  background: white;
-  border-top: 1px solid var(--line);
-  text-align: center;
-  padding: 25px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* 印刷専用 */
-
-#printSheet { display: none; }
-
-@page {
-  size: A4 portrait;
-  margin: 15mm;
-}
-
-@media print {
-  body {
-    background: white !important;
-    color: #222 !important;
+/* 印刷 */
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:15mm}
+  body{background:#fff!important}
+  body *{visibility:hidden!important}
+  #printArea,#printArea *{visibility:visible!important}
+  #printArea{
+    display:block!important;position:absolute;left:0;top:0;
+    width:100%;color:#222;background:#fff;
+    font-family:"Yu Gothic",Meiryo,sans-serif;
   }
-
-  body * { visibility: hidden !important; }
-
-  #printSheet,
-  #printSheet * {
-    visibility: visible !important;
+  .print-head{
+    border-bottom:3px solid #07866d;padding-bottom:15px;
+    margin-bottom:25px;
   }
-
-  #printSheet {
-    display: block !important;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    font-family: Arial, "Noto Sans JP", Meiryo, sans-serif;
-    font-size: 10pt;
-    line-height: 1.5;
-    color: #222;
+  .print-company{font-size:25px;font-weight:900}
+  .print-title{font-size:20px;margin-top:24px;text-align:center}
+  .print-table{width:100%;border-collapse:collapse;margin-top:25px}
+  .print-table th,.print-table td{
+    border:1px solid #ccc;padding:13px;text-align:left;font-size:13px;
   }
-
-  .print-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    border-bottom: 2px solid #243f59;
-    padding-bottom: 12px;
-    margin-bottom: 22px;
-  }
-
-  .print-logo {
-    font-size: 20pt;
-    font-weight: 800;
-    color: #173b5c;
-  }
-
-  .print-title {
-    font-size: 17pt;
-    font-weight: 700;
-    text-align: right;
-  }
-
-  .print-date {
-    text-align: right;
-    font-size: 9pt;
-    color: #555;
-  }
-
-  .print-section {
-    font-weight: 700;
-    border-bottom: 1px solid #777;
-    padding-bottom: 5px;
-    margin: 19px 0 8px;
-  }
-
-  .print-row {
-    display: grid;
-    grid-template-columns: 145px 1fr;
-    padding: 8px 5px;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .print-label { color: #555; }
-
-  .print-footer {
-    margin-top: 35px;
-    padding-top: 10px;
-    border-top: 1px solid #aaa;
-    text-align: center;
-    font-size: 8pt;
-    color: #555;
-  }
+  .print-table th{width:32%;background:#f4f7f6}
+  .print-note{font-size:11px;color:#777;margin-top:35px;line-height:1.8}
 }
-
-@media(max-width:760px) {
-  .content-grid { grid-template-columns: 1fr; }
-  .hero { padding: 25px 20px; }
-  .hero h1 { font-size: 25px; }
-  .info-row { grid-template-columns: 1fr; gap: 4px; }
-  .header-inner { padding: 13px; }
-  .header-right { gap: 7px; }
-  .logo { font-size: 19px; }
+@media(max-width:420px){
+  .logo{font-size:18px}
+  .profile-hero{height:380px;padding-top:65px}
+  .content{padding-left:17px;padding-right:17px}
+  .service-grid{gap:9px}
+  .service-card{padding:13px 9px}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="logo">GATE <span>SQUARE</span></div>
-    <div class="header-right">
-      <span id="headerName">未ログイン</span>
-      <button class="secondary" id="logoutButton"
-        onclick="logout()" style="display:none">
-        ログアウト
-      </button>
+<!-- 最初の案内画面 -->
+<section id="welcome">
+  <div class="welcome-inner">
+    <div class="welcome-logo"><span class="welcome-mark">GS</span>GATE SQUARE</div>
+    <div class="welcome-symbol">GS</div>
+    <h1>GATE SQUARE公式<br>マイメニューへようこそ</h1>
+    <p>会員情報や各種サービスを<br>こちらからご利用いただけます。</p>
+    <button class="start-button" onclick="showLogin()">スタート</button>
+  </div>
+</section>
+
+<!-- ログイン画面 -->
+<section id="loginPage" class="hidden">
+  <header>
+    <button class="menu-button" onclick="showWelcome()">‹<small>戻る</small></button>
+    <div class="logo"><span class="logo-mark">GS</span>GATE SQUARE</div>
+    <div class="header-right">●</div>
+  </header>
+  <div class="login-box">
+    <h1>ログイン</h1>
+    <div class="sub">GATE SQUARE公式マイメニュー</div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">メールアドレス</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="メールアドレス">
+      </div>
+      <div class="field">
+        <label for="password">パスワード</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="パスワード">
+      </div>
+      <button class="primary-button" id="loginButton" type="submit">ログイン</button>
+      <div id="loginMessage" class="message"></div>
+    </form>
+    <button class="back-button" onclick="showWelcome()">最初の画面へ戻る</button>
+  </div>
+</section>
+
+<!-- ログイン後のメイン画面 -->
+<section id="mainPage" class="hidden">
+  <header>
+    <button class="menu-button" onclick="openDrawer()">
+      <span class="hamburger">☰</span><small>MENU</small>
+    </button>
+    <div class="logo"><span class="logo-mark">GS</span>GATE SQUARE</div>
+    <div class="header-right">♧</div>
+  </header>
+
+  <div class="profile-hero">
+    <div class="profile-content">
+      <div class="avatar">♙</div>
+      <div class="member-name">
+        <span id="heroName">会員</span>
+        <button class="edit-name" onclick="openNameModal()">変更</button>
+      </div>
+      <div class="member-label"><span>GATE SQUARE</span>会員メニュー</div>
     </div>
   </div>
-</header>
 
-<div id="loginArea" class="login">
-  <h1>MY MENU</h1>
-  <p style="color:#687987;font-size:13px">
-    GATE SQUARE 会員専用ページ
-  </p>
-
-  <label>メールアドレス</label>
-  <input id="email" type="email" autocomplete="username">
-
-  <label>パスワード</label>
-  <input id="password" type="password"
-    autocomplete="current-password">
-
-  <button class="primary" onclick="login()">ログイン</button>
-  <div id="loginMessage" class="message"></div>
-</div>
-
-<main id="app" style="display:none">
-
-  <div class="breadcrumb">
-    GATE SQUARE ＞ 会員ページ ＞ マイメニュー
-  </div>
-
-  <div class="hero">
-    <small>GATE SQUARE MEMBER SERVICE</small>
-    <h1>マイメニュー</h1>
-    <p>会員情報・ご利用サービス・アカウント設定</p>
-    <div class="welcome" id="welcome">
-      こんにちは！
-    </div>
-  </div>
-
-  <div class="content-grid">
-
-    <aside class="side-menu">
-      <div class="side-title">会員メニュー</div>
-      <a href="#account">会員情報</a>
-      <a href="#services">ご利用サービス</a>
-      <a href="#print">会員情報の印刷</a>
-      <a href="#security">セキュリティ設定</a>
-      <a href="#support">お問い合わせ</a>
-    </aside>
-
-    <div>
-
-      <section class="panel" id="account">
-        <div class="panel-title">会員情報</div>
-        <div class="panel-body">
-
-          <div class="info-row">
-            <div class="info-label">会員氏名</div>
-            <strong id="memberName">---</strong>
-          </div>
-
-          <div class="info-row">
-            <div class="info-label">メールアドレス</div>
-            <strong id="memberEmail">---</strong>
-          </div>
-
-          <div class="info-row">
-            <div class="info-label">会員ID</div>
-            <span id="memberId"
-              style="overflow-wrap:anywhere">---</span>
-          </div>
-
-          <div class="info-row">
-            <div class="info-label">会員状態</div>
-            <span><span class="status">有効</span></span>
-          </div>
-
-          <div class="info-row">
-            <div class="info-label">登録日</div>
-            <span id="memberCreated">---</span>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="panel" id="services">
-        <div class="panel-title">ご利用サービス</div>
-        <div class="panel-body">
-
-          <div class="service">
-            <div>
-              <strong>ORBiS TEST</strong>
-              <small>オンラインテスト・学習サービス</small>
-            </div>
-            <span class="status">利用可能</span>
-          </div>
-
-          <div class="service">
-            <div>
-              <strong>STOCK POINT</strong>
-              <small>株式売買シミュレーションサービス</small>
-            </div>
-            <span class="status">利用可能</span>
-          </div>
-
-          <div class="service">
-            <div>
-              <strong>TANGO</strong>
-              <small>単語学習サービス</small>
-            </div>
-            <span class="status">利用可能</span>
-          </div>
-
-          <div class="service">
-            <div>
-              <strong>GATE MESSAGE</strong>
-              <small>会員向けメッセージサービス</small>
-            </div>
-            <span class="status">利用可能</span>
-          </div>
-
-          <div class="service">
-            <div>
-              <strong>GATE SQUARE RESERVE</strong>
-              <small>会員向け予約サービス</small>
-            </div>
-            <span class="status">利用可能</span>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="panel" id="print">
-        <div class="panel-title">会員情報の印刷</div>
-        <div class="panel-body">
-          <div class="notice">
-            現在の会員登録情報を、A4サイズ1枚のシンプルな
-            会員情報確認書として印刷できます。
-          </div>
-          <button class="primary" onclick="printMember()">
-            会員情報を印刷
-          </button>
-        </div>
-      </section>
-
-      <section class="panel" id="security">
-        <div class="panel-title">セキュリティ設定</div>
-        <div class="panel-body password-area">
-
-          <label>新しいパスワード</label>
-          <input id="newPassword" type="password"
-            minlength="8" autocomplete="new-password">
-
-          <button class="primary" onclick="changePassword()">
-            パスワードを変更
-          </button>
-
-          <div id="securityMessage" class="message"></div>
-        </div>
-      </section>
-
-      <section class="panel" id="support">
-        <div class="panel-title">お問い合わせ</div>
-        <div class="panel-body">
-          <strong>GATE SQUARE 運営窓口</strong>
-          <p style="font-size:13px;color:#687987">
-            サービスに関するご質問や不具合については、
-            GATE MESSAGEからお問い合わせください。
-          </p>
-          <a href="https://itzy2.github.io/gatemessage/"
-            style="color:#0066a6;font-weight:bold">
-            GATE MESSAGEを開く →
-          </a>
-        </div>
-      </section>
-
-      <div id="message" class="message"></div>
-
-    </div>
-  </div>
-</main>
-
-<!-- A4印刷専用 -->
-
-<div id="printSheet">
-
-  <div class="print-header">
-    <div class="print-logo">GATE SQUARE</div>
-    <div>
-      <div class="print-title">会員情報確認書</div>
-      <div class="print-date">
-        発行日：<span id="printDate"></span>
+  <main class="content">
+    <h2 class="section-title">お知らせ</h2>
+    <div class="notice-list" id="noticeList">
+      <div class="notice-item">
+        <div class="notice-date">GATE SQUAREからのお知らせ</div>
+        <div class="notice-text">現在、新しいお知らせはありません。</div>
       </div>
     </div>
+
+    <h2 class="section-title" style="margin-top:34px">サービスメニュー</h2>
+    <div class="service-grid">
+      <a class="service-card" href="https://itzy2.github.io/test/">
+        <span class="service-icon">試</span>
+        <span><strong>ORBiS TEST</strong><small>オルビステスト</small></span>
+      </a>
+      <a class="service-card" href="https://itzy2.github.io/kabu/">
+        <span class="service-icon">株</span>
+        <span><strong>STOCK POINT</strong><small>株式取引サービス</small></span>
+      </a>
+      <a class="service-card" href="https://itzy2.github.io/tango/">
+        <span class="service-icon">英</span>
+        <span><strong>TANGO</strong><small>英単語学習</small></span>
+      </a>
+      <a class="service-card" href="https://itzy2.github.io/gatesquare_Official/">
+        <span class="service-icon">予</span>
+        <span><strong>GATE SQUARE予約</strong><small>予約・確認</small></span>
+      </a>
+    </div>
+
+    <h2 class="section-title" style="margin-top:35px">会員情報</h2>
+    <div class="info-card">
+      <div class="info-row"><span>会員名</span><span id="infoName">---</span></div>
+      <div class="info-row"><span>会員ID</span><span id="infoId">---</span></div>
+      <div class="info-row"><span>メールアドレス</span><span id="infoEmail">---</span></div>
+      <div class="info-row"><span>登録日</span><span id="infoCreated">---</span></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:35px">アカウント設定</h2>
+    <button class="action-button" onclick="openNameModal()">会員名を変更する</button>
+    <button class="action-button" onclick="openPasswordModal()">パスワードを変更する</button>
+    <button class="action-button" onclick="printMember()">会員情報を印刷する</button>
+    <button class="action-button" onclick="refreshProfile()">情報を更新する</button>
+    <button class="action-button" onclick="logout()">ログアウト</button>
+  </main>
+
+  <footer>
+    <strong>株式会社ゲートスクエア</strong><br>
+    GATE SQUARE OFFICIAL MY MENU<br>
+    © GATE SQUARE
+  </footer>
+</section>
+
+<!-- サイドメニュー -->
+<div id="drawerBg" class="drawer-bg hidden" onclick="closeDrawer()"></div>
+<nav id="drawer" class="drawer">
+  <div class="drawer-head">GATE SQUARE</div>
+  <a href="#top" onclick="closeDrawer()">トップ</a>
+  <a href="#noticeList" onclick="closeDrawer()">お知らせ</a>
+  <a href="https://itzy2.github.io/test/">ORBiS TEST</a>
+  <a href="https://itzy2.github.io/kabu/">STOCK POINT</a>
+  <a href="https://itzy2.github.io/tango/">TANGO</a>
+  <a href="https://itzy2.github.io/gatesquare_Official/">GATE SQUARE予約</a>
+  <button onclick="openNameModal();closeDrawer()">会員名の変更</button>
+  <button onclick="openPasswordModal();closeDrawer()">パスワード変更</button>
+  <button onclick="printMember();closeDrawer()">会員情報を印刷</button>
+  <button onclick="logout()">ログアウト</button>
+  <button class="close-drawer" onclick="closeDrawer()">閉じる ×</button>
+</nav>
+
+<!-- 会員名変更 -->
+<div id="nameModal" class="modal-bg hidden">
+  <div class="modal">
+    <h3>会員名の変更</h3>
+    <label>新しい会員名</label>
+    <input id="newName" maxlength="40" placeholder="会員名を入力">
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeModal('nameModal')">キャンセル</button>
+      <button class="modal-save" onclick="saveName()">保存する</button>
+    </div>
+    <div id="nameMessage" class="message"></div>
   </div>
-
-  <div class="print-section">会員情報</div>
-
-  <div class="print-row">
-    <div class="print-label">会員氏名</div>
-    <strong id="printName"></strong>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">メールアドレス</div>
-    <span id="printEmail"></span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">会員ID</div>
-    <span id="printId"></span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">会員状態</div>
-    <span>有効</span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">登録日</div>
-    <span id="printCreated"></span>
-  </div>
-
-  <div class="print-section">ご利用サービス</div>
-
-  <div class="print-row">
-    <div class="print-label">学習・試験</div>
-    <span>ORBiS TEST</span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">シミュレーション</div>
-    <span>STOCK POINT</span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">単語学習</div>
-    <span>TANGO</span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">メッセージ</div>
-    <span>GATE MESSAGE</span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">予約サービス</div>
-    <span>GATE SQUARE RESERVE</span>
-  </div>
-
-  <div class="print-section">発行元</div>
-
-  <div class="print-row">
-    <div class="print-label">会社名</div>
-    <span>GATE SQUARE</span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">所在地</div>
-    <span>岐阜県瑞浪市</span>
-  </div>
-
-  <div class="print-row">
-    <div class="print-label">代表者</div>
-    <span>深海</span>
-  </div>
-
-  <div class="print-footer">
-    GATE SQUARE ｜ MEMBER SERVICE<br>
-    本書は発行日時点の会員登録情報に基づく確認書類です。
-  </div>
-
 </div>
 
-<footer>
-  © 2026 GATE SQUARE. All Rights Reserved.
-</footer>
+<!-- パスワード変更 -->
+<div id="passwordModal" class="modal-bg hidden">
+  <div class="modal">
+    <h3>パスワード変更</h3>
+    <label>新しいパスワード</label>
+    <input id="newPassword" type="password" minlength="6" placeholder="6文字以上">
+    <label>新しいパスワード（確認）</label>
+    <input id="confirmPassword" type="password" minlength="6" placeholder="もう一度入力">
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeModal('passwordModal')">キャンセル</button>
+      <button class="modal-save" onclick="savePassword()">変更する</button>
+    </div>
+    <div id="passwordMessage" class="message"></div>
+  </div>
+</div>
+
+<!-- 印刷専用 -->
+<div id="printArea">
+  <div class="print-head">
+    <div class="print-company">GATE SQUARE</div>
+    <div style="font-size:12px;color:#777">株式会社ゲートスクエア</div>
+  </div>
+  <div class="print-title">会員情報確認書</div>
+  <table class="print-table">
+    <tr><th>会員名</th><td id="printName"></td></tr>
+    <tr><th>会員ID</th><td id="printId"></td></tr>
+    <tr><th>メールアドレス</th><td id="printEmail"></td></tr>
+    <tr><th>登録日</th><td id="printCreated"></td></tr>
+    <tr><th>利用サービス</th><td>ORBiS TEST / STOCK POINT / TANGO / GATE SQUARE予約</td></tr>
+  </table>
+  <div class="print-note">
+    本書はGATE SQUARE公式マイメニューに登録された会員情報を表示したものです。<br>
+    株式会社ゲートスクエア
+  </div>
+</div>
 
 <script>
-const SUPABASE_URL =
-  "https://hxrtpftlklgwesvanlpk.supabase.co";
+const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
-const SUPABASE_KEY =
-  "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
-
-const db = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_PUBLISHABLE_KEY
 );
 
 let currentUser = null;
-let currentName = "会員";
+let currentProfile = null;
 
-function dateText(value) {
-  if (!value) return "登録情報なし";
-
-  const d = new Date(value);
-
-  if (Number.isNaN(d.getTime())) {
-    return "登録情報なし";
-  }
-
-  return d.toLocaleDateString("ja-JP");
+function showPage(id){
+  ["welcome","loginPage","mainPage"].forEach(page=>{
+    document.getElementById(page).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
+function showWelcome(){showPage("welcome")}
+function showLogin(){showPage("loginPage")}
 
-function showLogin() {
-  document.getElementById("loginArea").style.display = "block";
-  document.getElementById("app").style.display = "none";
-  document.getElementById("logoutButton").style.display = "none";
-  document.getElementById("headerName").textContent = "未ログイン";
-}
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=document.getElementById("loginButton");
+  const message=document.getElementById("loginMessage");
+  button.disabled=true;
+  button.textContent="ログイン中...";
+  message.textContent="";
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
 
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const out = document.getElementById("loginMessage");
-
-  if (!email || !password) {
-    out.textContent = "メールアドレスとパスワードを入力してください。";
-    return;
-  }
-
-  out.textContent = "ログインしています...";
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
+  const {data,error}=await supabaseClient.auth.signInWithPassword({
+    email,password
   });
 
-  if (error) {
-    out.textContent = "ログインできません：" + error.message;
+  button.disabled=false;
+  button.textContent="ログイン";
+
+  if(error){
+    message.textContent="ログインできませんでした："+error.message;
     return;
   }
+  currentUser=data.user;
+  await loadProfile();
+});
 
-  await initializeUser(data.user);
-}
+async function loadProfile(){
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(authError || !user){
+    showLogin();
+    return;
+  }
+  currentUser=user;
 
-async function initializeUser(user) {
-  currentUser = user;
-
-  document.getElementById("loginArea").style.display = "none";
-  document.getElementById("app").style.display = "block";
-  document.getElementById("logoutButton").style.display = "inline-block";
-
-  document.getElementById("memberEmail").textContent =
-    user.email || "未登録";
-
-  document.getElementById("memberId").textContent =
-    user.id || "未登録";
-
-  document.getElementById("memberCreated").textContent =
-    dateText(user.created_at);
-
-  let name = user.user_metadata?.display_name ||
-             user.user_metadata?.full_name ||
-             "";
-
-  const { data: profile, error } = await db
+  const {data,error}=await supabaseClient
     .from("profiles")
     .select("display_name")
-    .eq("id", user.id)
+    .eq("id",user.id)
     .maybeSingle();
 
-  if (!error && profile?.display_name) {
-    name = profile.display_name;
+  if(error){
+    console.error("プロフィール取得エラー",error);
   }
-
-  currentName = name || user.email || "会員";
-
-  document.getElementById("memberName").textContent = currentName;
-  document.getElementById("welcome").textContent =
-    "こんにちは！" + currentName + "さん";
-
-  document.getElementById("headerName").textContent =
-    currentName + " 様";
+  currentProfile=data || {};
+  renderProfile();
+  showPage("mainPage");
 }
 
-async function logout() {
-  const { error } = await db.auth.signOut();
+function renderProfile(){
+  if(!currentUser)return;
 
-  if (error) {
-    alert("ログアウトできません：" + error.message);
-    return;
-  }
+  const name=
+    currentProfile?.display_name ||
+    currentUser.user_metadata?.full_name ||
+    currentUser.user_metadata?.name ||
+    currentUser.email?.split("@")[0] ||
+    "会員";
 
-  currentUser = null;
-  currentName = "会員";
-  showLogin();
+  const created=currentUser.created_at
+    ? new Date(currentUser.created_at).toLocaleDateString("ja-JP")
+    : "—";
+
+  document.getElementById("heroName").textContent=name+" さん";
+  document.getElementById("infoName").textContent=name;
+  document.getElementById("infoId").textContent=currentUser.id;
+  document.getElementById("infoEmail").textContent=currentUser.email || "—";
+  document.getElementById("infoCreated").textContent=created;
+
+  document.getElementById("printName").textContent=name;
+  document.getElementById("printId").textContent=currentUser.id;
+  document.getElementById("printEmail").textContent=currentUser.email || "—";
+  document.getElementById("printCreated").textContent=created;
 }
 
-async function changePassword() {
-  const password = document.getElementById("newPassword").value;
-  const out = document.getElementById("securityMessage");
-
-  if (password.length < 8) {
-    out.textContent = "パスワードは8文字以上にしてください。";
+function openNameModal(){
+  if(!currentUser)return;
+  document.getElementById("newName").value=
+    currentProfile?.display_name || "";
+  document.getElementById("nameMessage").textContent="";
+  document.getElementById("nameModal").classList.remove("hidden");
+}
+async function saveName(){
+  const name=document.getElementById("newName").value.trim();
+  const message=document.getElementById("nameMessage");
+  if(!name){
+    message.textContent="会員名を入力してください。";
     return;
   }
+  const {error}=await supabaseClient
+    .from("profiles")
+    .update({display_name:name})
+    .eq("id",currentUser.id);
 
-  const { error } = await db.auth.updateUser({
-    password: password
-  });
-
-  if (error) {
-    out.textContent = "変更できません：" + error.message;
+  if(error){
+    message.textContent="変更できませんでした："+error.message;
     return;
   }
-
-  document.getElementById("newPassword").value = "";
-  out.textContent = "パスワードを変更しました。";
+  currentProfile={...(currentProfile||{}),display_name:name};
+  renderProfile();
+  closeModal("nameModal");
+  alert("会員名を変更しました。");
 }
 
-function printMember() {
-  if (!currentUser) {
-    alert("ログインしてください。");
+function openPasswordModal(){
+  document.getElementById("newPassword").value="";
+  document.getElementById("confirmPassword").value="";
+  document.getElementById("passwordMessage").textContent="";
+  document.getElementById("passwordModal").classList.remove("hidden");
+}
+async function savePassword(){
+  const password=document.getElementById("newPassword").value;
+  const confirm=document.getElementById("confirmPassword").value;
+  const message=document.getElementById("passwordMessage");
+
+  if(password.length<6){
+    message.textContent="パスワードは6文字以上にしてください。";
+    return;
+  }
+  if(password!==confirm){
+    message.textContent="パスワードが一致しません。";
     return;
   }
 
-  document.getElementById("printName").textContent =
-    currentName;
+  const {error}=await supabaseClient.auth.updateUser({password});
+  if(error){
+    message.textContent="変更できませんでした："+error.message;
+    return;
+  }
+  closeModal("passwordModal");
+  alert("パスワードを変更しました。");
+}
 
-  document.getElementById("printEmail").textContent =
-    currentUser.email || "未登録";
-
-  document.getElementById("printId").textContent =
-    currentUser.id || "未登録";
-
-  document.getElementById("printCreated").textContent =
-    dateText(currentUser.created_at);
-
-  document.getElementById("printDate").textContent =
-    new Date().toLocaleDateString("ja-JP");
-
+function closeModal(id){
+  document.getElementById(id).classList.add("hidden");
+}
+function printMember(){
+  if(!currentUser)return;
+  renderProfile();
   window.print();
 }
-
-async function initialize() {
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    document.getElementById("loginMessage").textContent =
-      error.message;
+async function refreshProfile(){
+  await loadProfile();
+}
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){
+    alert("ログアウトできませんでした："+error.message);
     return;
   }
-
-  if (data.session?.user) {
-    await initializeUser(data.session.user);
-  } else {
-    showLogin();
-  }
-
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT" || !session) {
-      currentUser = null;
-      currentName = "会員";
-      showLogin();
-    }
-  });
+  currentUser=null;
+  currentProfile=null;
+  showWelcome();
 }
 
-initialize();
-</script>
+function openDrawer(){
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("drawerBg").classList.remove("hidden");
+}
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("drawerBg").classList.add("hidden");
+}
 
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(session?.user){
+    currentUser=session.user;
+    if(event==="SIGNED_IN" || event==="INITIAL_SESSION"){
+      setTimeout(()=>loadProfile(),0);
+    }
+  }else if(event==="SIGNED_OUT"){
+    currentUser=null;
+    currentProfile=null;
+    showWelcome();
+  }
+});
+
+(async()=>{
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(session?.user){
+    currentUser=session.user;
+    await loadProfile();
+  }else{
+    showWelcome();
+  }
+})();
+</script>
 </body>
 </html>
