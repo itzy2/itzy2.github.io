@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -30,12 +29,12 @@ button,input{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,calc(100% - 40px));margin:auto}
 .header{
-  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
   backdrop-filter:blur(15px);border-bottom:1px solid var(--line)
 }
 .header-inner{
   min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px
+  justify-content:space-between;gap:20px;flex-wrap:wrap
 }
 .logo{font-size:21px;font-weight:900;letter-spacing:1.5px;line-height:1.2}
 .logo small{
@@ -89,7 +88,7 @@ main{padding-bottom:70px}
   padding:22px 25px;box-shadow:0 4px 18px rgba(90,70,100,.035)
 }
 .money-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:8px}
-.money-card{border:1px solid var(--line);border-radius:17px;padding:17px;background:white}
+.money-card{border:1px solid var(--line);border-radius:17px;padding:17px;background:white;min-width:0}
 .money-card.fund{background:linear-gradient(135deg,#e3f7ee,#f0edff)}
 .money-card.savings{background:linear-gradient(135deg,#edf5ff,#fff)}
 .money-label{font-size:11px;color:var(--sub);font-weight:700}
@@ -105,11 +104,11 @@ main{padding-bottom:70px}
 .money-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:end}
 .money-field{display:flex;flex-direction:column;gap:5px;min-width:180px;flex:1}
 .money-field label{font-size:11px;color:var(--sub);font-weight:700}
-.money-field input{
+.money-field input,.auth-input{
   height:44px;border:1px solid var(--line);border-radius:12px;
   padding:0 12px;outline:none;background:#fff;color:var(--text);width:100%
 }
-.money-field input:focus{border-color:#9bcfb7;box-shadow:0 0 0 3px rgba(103,170,141,.1)}
+.money-field input:focus,.auth-input:focus{border-color:#9bcfb7;box-shadow:0 0 0 3px rgba(103,170,141,.1)}
 .money-button{
   min-height:44px;border:0;border-radius:13px;padding:9px 19px;
   background:#67aa8d;color:white;font-size:12px;font-weight:800
@@ -140,6 +139,16 @@ main{padding-bottom:70px}
 .admin-stat strong{display:block;font-size:18px;margin-top:4px;overflow-wrap:anywhere}
 .admin-loan-row{font-size:11px;padding:10px 0;border-bottom:1px solid var(--line)}
 .admin-loan-row:last-child{border-bottom:0}
+.auth-panel{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;padding:15px 17px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px
+}
+.auth-panel p{margin:0;font-size:11px;color:var(--sub)}
+.auth-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1}
+.auth-form .auth-input{max-width:220px}
+.auth-user{font-size:12px;font-weight:800}
+.auth-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 .quick-card{
   background:white;border:1px solid var(--line);border-radius:18px;
@@ -224,7 +233,7 @@ main{padding-bottom:70px}
 .top-button.visible{display:block}
 @media(max-width:760px){
   .container{width:calc(100% - 30px)}
-  .header-inner{min-height:68px;flex-wrap:wrap;padding:10px 0}
+  .header-inner{min-height:68px;padding:10px 0}
   .menu-button{display:block}
   .nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:5px 0 10px}
   .nav.open{display:flex}
@@ -245,6 +254,8 @@ main{padding-bottom:70px}
   .money-button{width:100%}
   .money-field{min-width:100%}
   .admin-stats{grid-template-columns:1fr}
+  .auth-form{width:100%}
+  .auth-form .auth-input{max-width:none;flex:1;min-width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -254,6 +265,7 @@ main{padding-bottom:70px}
 </head>
 
 <body>
+
 <header class="header">
   <div class="container header-inner">
     <a class="logo" href="./">GATE SQUARE<small>OFFICIAL PORTAL</small></a>
@@ -270,6 +282,7 @@ main{padding-bottom:70px}
 </header>
 
 <main class="container">
+
   <section class="hero">
     <div class="hero-content">
       <div class="hero-label">WELCOME TO GATE SQUARE</div>
@@ -282,6 +295,7 @@ main{padding-bottom:70px}
     </div>
   </section>
 
+  <!-- 貯金・貸付 -->
   <section class="section" id="money-center">
     <div class="section-head">
       <div>
@@ -292,6 +306,25 @@ main{padding-bottom:70px}
     </div>
 
     <div class="money-panel">
+
+      <!-- ログイン -->
+      <div class="auth-panel">
+        <div>
+          <div class="auth-user" id="auth-status">ログインしていません</div>
+          <p id="auth-description">STOCK POINTと同じアカウントでログインしてください。</p>
+        </div>
+
+        <form class="auth-form" id="login-form">
+          <input class="auth-input" id="login-email" type="email" placeholder="メールアドレス" autocomplete="username" required>
+          <input class="auth-input" id="login-password" type="password" placeholder="パスワード" autocomplete="current-password" required>
+          <button class="money-button" id="login-button" type="submit">ログイン</button>
+        </form>
+
+        <div class="auth-actions" id="logout-area" hidden>
+          <button class="money-button secondary" id="logout-button" type="button">ログアウト</button>
+        </div>
+      </div>
+
       <div class="money-grid">
         <div class="money-card fund">
           <div class="money-label">GATE SQUARE 元本</div>
@@ -299,17 +332,19 @@ main{padding-bottom:70px}
           <span class="money-unit">ポイント</span>
           <div class="money-note">初期資金</div>
         </div>
+
         <div class="money-card">
           <div class="money-label">GATE SQUARE 積立額（1％）</div>
-          <div class="money-value" id="accumulated-fund">読み込み中</div>
+          <div class="money-value" id="accumulated-fund">ログイン後に表示</div>
           <span class="money-unit">ポイント</span>
           <div class="money-note">利用者の資産からの積立累計</div>
         </div>
+
         <div class="money-card savings">
           <div class="money-label">GATE SQUARE 総資金</div>
-          <div class="money-value" id="total-fund">読み込み中</div>
+          <div class="money-value" id="total-fund">ログイン後に表示</div>
           <span class="money-unit">ポイント</span>
-          <div class="money-note">元本＋積立額－貸付中の金額</div>
+          <div class="money-note">元本＋積立額＋利息収入－貸付中の金額</div>
         </div>
       </div>
 
@@ -335,12 +370,14 @@ main{padding-bottom:70px}
           <span class="money-unit">ポイント</span>
           <div class="money-note">個人別に管理される貯金</div>
         </div>
+
         <div class="money-card">
           <div class="money-label">あなたの借入残高</div>
           <div class="money-value" id="my-debt-value">ログイン後に表示</div>
           <span class="money-unit">ポイント</span>
           <div class="money-note">利息を含む現在の返済必要額</div>
         </div>
+
         <div class="money-card">
           <div class="money-label">あなたの借入可能額</div>
           <div class="money-value" id="my-borrowable-value">ログイン後に表示</div>
@@ -367,47 +404,79 @@ main{padding-bottom:70px}
         <div id="my-loans-list" class="loan-empty">ログイン後に借入状況を表示します。</div>
       </div>
 
+      <!-- 管理者専用 -->
       <div class="admin-panel" id="admin-panel">
         <h3>管理者専用：GATE SQUARE資金・貸付管理</h3>
+
         <div class="admin-stats">
-          <div class="admin-stat"><span>元本</span><strong id="admin-original">-</strong></div>
-          <div class="admin-stat"><span>積立累計</span><strong id="admin-accumulated">-</strong></div>
-          <div class="admin-stat"><span>貸付中合計</span><strong id="admin-outstanding">-</strong></div>
+          <div class="admin-stat">
+            <span>元本</span>
+            <strong id="admin-original">-</strong>
+          </div>
+          <div class="admin-stat">
+            <span>積立累計</span>
+            <strong id="admin-accumulated">-</strong>
+          </div>
+          <div class="admin-stat">
+            <span>貸付中合計</span>
+            <strong id="admin-outstanding">-</strong>
+          </div>
         </div>
+
         <div class="money-loans">
           <h3>全利用者の借入状況</h3>
           <div id="admin-loans-list" class="loan-empty">管理情報を読み込んでいます。</div>
         </div>
       </div>
+
     </div>
   </section>
 
+  <!-- クイックアクセス -->
   <section class="section" aria-label="クイックアクセス">
     <div class="section-head">
-      <div><h2 class="section-title">クイックアクセス</h2><p class="section-description">よく利用するサービスへすぐに移動できます。</p></div>
+      <div>
+        <h2 class="section-title">クイックアクセス</h2>
+        <p class="section-description">よく利用するサービスへすぐに移動できます。</p>
+      </div>
     </div>
+
     <div class="quick-grid">
       <a class="quick-card" href="https://itzy2.github.io/kabu/">
-        <span class="quick-symbol mint">SP</span><strong>STOCK POINT</strong><small>株式ゲーム</small>
+        <span class="quick-symbol mint">SP</span>
+        <strong>STOCK POINT</strong>
+        <small>株式ゲーム</small>
       </a>
+
       <a class="quick-card" href="https://itzy2.github.io/test/">
-        <span class="quick-symbol pink">OT</span><strong>ORBiS TEST</strong><small>オンライン試験</small>
+        <span class="quick-symbol pink">OT</span>
+        <strong>ORBiS TEST</strong>
+        <small>オンライン試験</small>
       </a>
+
       <a class="quick-card" href="https://itzy2.github.io/gatesquare_Official/">
-        <span class="quick-symbol blue">GS</span><strong>予約システム</strong><small>予約・確認</small>
+        <span class="quick-symbol blue">GS</span>
+        <strong>予約システム</strong>
+        <small>予約・確認</small>
       </a>
     </div>
   </section>
 
+  <!-- サイト一覧 -->
   <section class="section" id="sites">
     <div class="section-head">
-      <div><h2 class="section-title">サイト一覧</h2><p class="section-description">利用したいサービスを選択してください。</p></div>
+      <div>
+        <h2 class="section-title">サイト一覧</h2>
+        <p class="section-description">利用したいサービスを選択してください。</p>
+      </div>
       <span class="section-en">OUR SERVICES</span>
     </div>
+
     <div class="site-tools">
       <div class="search-wrap">
         <input class="search-input" id="site-search" type="search" placeholder="サイト名・サービス名で検索..." aria-label="サイトを検索">
       </div>
+
       <div class="category-buttons" aria-label="カテゴリ絞り込み">
         <button class="category-button active" data-category="all">すべて</button>
         <button class="category-button" data-category="learning">学習</button>
@@ -415,412 +484,817 @@ main{padding-bottom:70px}
         <button class="category-button" data-category="member">会員</button>
       </div>
     </div>
+
     <div class="site-grid" id="site-grid">
+
       <a class="site-card" href="https://itzy2.github.io/kabu/" data-category="game" data-search="stockpoint ストックポイント 株式 株 投資 ゲーム">
-        <span class="site-mark mint">SP</span><span class="site-info"><span class="site-name">STOCK POINT</span><span class="site-description">株式取引シミュレーション・ポイントゲーム</span></span><span class="site-arrow">›</span>
+        <span class="site-mark mint">SP</span>
+        <span class="site-info">
+          <span class="site-name">STOCK POINT</span>
+          <span class="site-description">株式取引シミュレーション・ポイントゲーム</span>
+        </span>
+        <span class="site-arrow">›</span>
       </a>
+
       <a class="site-card" href="https://itzy2.github.io/test/" data-category="learning" data-search="orbis test オルビステスト 試験 テスト CBT">
-        <span class="site-mark pink">OT</span><span class="site-info"><span class="site-name">ORBiS TEST</span><span class="site-description">オンライン試験・成績確認</span></span><span class="site-arrow">›</span>
+        <span class="site-mark pink">OT</span>
+        <span class="site-info">
+          <span class="site-name">ORBiS TEST</span>
+          <span class="site-description">オンライン試験・成績確認</span>
+        </span>
+        <span class="site-arrow">›</span>
       </a>
+
       <a class="site-card" href="https://itzy2.github.io/tango/" data-category="learning" data-search="tango タンゴ 英単語 英語 学習">
-        <span class="site-mark purple">TG</span><span class="site-info"><span class="site-name">TANGO</span><span class="site-description">英単語の書き・読み学習</span></span><span class="site-arrow">›</span>
+        <span class="site-mark purple">TG</span>
+        <span class="site-info">
+          <span class="site-name">TANGO</span>
+          <span class="site-description">英単語の書き・読み学習</span>
+        </span>
+        <span class="site-arrow">›</span>
       </a>
+
       <a class="site-card" href="https://itzy2.github.io/gatesquare_Official/" data-category="member" data-search="gate square 予約 予約システム スケジュール">
-        <span class="site-mark blue">GS</span><span class="site-info"><span class="site-name">GATE SQUARE 予約システム</span><span class="site-description">予約・スケジュール管理</span></span><span class="site-arrow">›</span>
+        <span class="site-mark blue">GS</span>
+        <span class="site-info">
+          <span class="site-name">GATE SQUARE 予約システム</span>
+          <span class="site-description">予約・スケジュール管理</span>
+        </span>
+        <span class="site-arrow">›</span>
       </a>
+
       <a class="site-card" href="https://itzy2.github.io/mymenu.html" data-category="member" data-search="my menu マイメニュー 会員 アカウント 情報">
-        <span class="site-mark gray">MY</span><span class="site-info"><span class="site-name">MY MENU</span><span class="site-description">会員情報・アカウント管理</span></span><span class="site-arrow">›</span>
+        <span class="site-mark gray">MY</span>
+        <span class="site-info">
+          <span class="site-name">MY MENU</span>
+          <span class="site-description">会員情報・契約サービスの確認</span>
+        </span>
+        <span class="site-arrow">›</span>
       </a>
+
     </div>
-    <div class="no-results" id="no-results">該当するサイトが見つかりませんでした。</div>
+
+    <div class="no-results" id="no-results">該当するサイトがありません。</div>
   </section>
 
+  <!-- お知らせ -->
   <section class="section" id="news">
     <div class="section-head">
-      <div><h2 class="section-title">お知らせ</h2><p class="section-description">GATE SQUAREからの最新情報</p></div>
+      <div>
+        <h2 class="section-title">お知らせ</h2>
+        <p class="section-description">GATE SQUAREからのお知らせです。</p>
+      </div>
       <span class="section-en">NEWS</span>
     </div>
-    <div class="panel"><div id="news-list"><div class="empty">お知らせを読み込んでいます。</div></div></div>
+
+    <div class="panel" id="news-list">
+      <div class="news-item">
+        <div class="news-date">2026.12.03</div>
+        <div>
+          <span class="news-category">お知らせ</span>
+          <span class="news-title">公式ポータルサイトをご利用いただけます。</span>
+        </div>
+      </div>
+      <div class="news-item">
+        <div class="news-date">2026.11.20</div>
+        <div>
+          <span class="news-category">更新情報</span>
+          <span class="news-title">GATE SQUAREポータルサイトをリニューアルしました。</span>
+          <span class="news-new">NEW</span>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <!-- 会社情報 -->
   <section class="section" id="company">
     <div class="section-head">
-      <div><h2 class="section-title">会社情報</h2><p class="section-description">GATE SQUAREについて</p></div>
+      <div>
+        <h2 class="section-title">会社情報</h2>
+        <p class="section-description">GATE SQUAREについて</p>
+      </div>
       <span class="section-en">COMPANY</span>
     </div>
+
     <div class="company-grid">
       <div class="company-card">
-        <h3>基本情報</h3>
+        <h3>会社概要</h3>
         <table class="company-table">
-          <tr><th>会社名</th><td id="company-name">GATE SQUARE</td></tr>
-          <tr><th>代表</th><td id="company-representative">深海</td></tr>
-          <tr><th>所在地</th><td id="company-address">岐阜県瑞浪市</td></tr>
-          <tr><th>設立</th><td id="company-date">2024年11月2日</td></tr>
+          <tr><th>会社名</th><td>株式会社ゲートスクエア</td></tr>
+          <tr><th>代表</th><td>深海</td></tr>
+          <tr><th>所在地</th><td>岐阜県瑞浪市</td></tr>
+          <tr><th>設立</th><td>2024年11月2日</td></tr>
+          <tr><th>事業形態</th><td>サービス運営・情報提供</td></tr>
         </table>
       </div>
+
       <div class="company-card">
-        <h3>GATE SQUAREについて</h3>
-        <p class="company-message" id="company-message">GATE SQUAREは、さまざまなデジタルサービスを企画・運営しています。使いやすさと利便性を大切に、日々の生活や学習に役立つサービスを提供します。</p>
+        <h3>企業理念</h3>
+        <p class="company-message">GATE SQUAREは、日常生活や学習、会員サービスをより便利にすることを目指しています。
+
+利用者にとって分かりやすく、使いやすいサービスの提供を目指して運営しています。</p>
       </div>
     </div>
   </section>
 
+  <!-- 事業内容 -->
   <section class="section" id="business">
     <div class="section-head">
-      <div><h2 class="section-title">事業内容</h2><p class="section-description">GATE SQUAREの取り組みをご紹介します。</p></div>
+      <div>
+        <h2 class="section-title">事業内容</h2>
+        <p class="section-description">各種サービスの企画・運営</p>
+      </div>
       <span class="section-en">BUSINESS</span>
     </div>
-    <div class="info-grid" id="business-list">
-      <article class="info-card"><h3>デジタルサービスの企画・運営</h3><p>オンラインサービスや各種システムの企画・開発・運営を行っています。</p></article>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>オンラインサービス事業</h3>
+        <p>各種Webサービス、会員向けサービス、情報提供サイトの企画・運営を行います。</p>
+      </div>
+      <div class="info-card">
+        <h3>学習支援事業</h3>
+        <p>オンライン試験、英単語学習など、学習を支援するサービスを提供します。</p>
+      </div>
+      <div class="info-card">
+        <h3>シミュレーション事業</h3>
+        <p>株式取引を題材としたシミュレーション・ポイントゲームを運営します。</p>
+      </div>
+      <div class="info-card">
+        <h3>会員・予約サービス事業</h3>
+        <p>会員情報管理、契約サービス、予約管理などの機能を提供します。</p>
+      </div>
     </div>
   </section>
 
+  <!-- サービス -->
   <section class="section" id="services">
     <div class="section-head">
-      <div><h2 class="section-title">サービス紹介</h2><p class="section-description">各種サービスのご案内</p></div>
+      <div>
+        <h2 class="section-title">サービス</h2>
+        <p class="section-description">GATE SQUAREが提供するサービス</p>
+      </div>
       <span class="section-en">SERVICES</span>
     </div>
-    <div class="info-grid" id="service-list">
-      <article class="info-card"><h3>オンラインサービス</h3><p>学習・試験・情報管理など、さまざまなサービスを提供しています。</p></article>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>オルビステスト</h3>
+        <p>オンラインで受験できる試験サービスです。</p>
+      </div>
+      <div class="info-card">
+        <h3>ストックポイント</h3>
+        <p>株式取引を題材にしたポイントシミュレーションサービスです。</p>
+      </div>
+      <div class="info-card">
+        <h3>GATE SQUARE予約システム</h3>
+        <p>予約やスケジュールの確認に利用できるサービスです。</p>
+      </div>
+      <div class="info-card">
+        <h3>MY MENU</h3>
+        <p>会員情報や契約中のサービスを確認できるページです。</p>
+      </div>
     </div>
   </section>
+
 </main>
 
 <footer class="footer">
   <div class="footer-logo">GATE SQUARE</div>
-  <div class="footer-en">OFFICIAL PORTAL SITE</div>
+  <div class="footer-en">OFFICIAL PORTAL</div>
+
   <div class="footer-links">
-    <a href="#sites">サイト一覧</a><a href="#money-center">貯金・貸付</a>
-    <a href="#news">お知らせ</a><a href="#company">会社情報</a>
-    <a href="#business">事業内容</a><a href="#services">サービス</a>
+    <a href="#sites">サイト一覧</a>
+    <a href="#money-center">貯金・貸付</a>
+    <a href="#news">お知らせ</a>
+    <a href="#company">会社情報</a>
+    <a href="#business">事業内容</a>
   </div>
+
   <div class="footer-copy">© 2026 GATE SQUARE. All Rights Reserved.</div>
 </footer>
-<button class="top-button" id="top-button" aria-label="ページ上部へ戻る">↑</button>
+
+<button class="top-button" id="top-button" aria-label="ページ上部へ">↑</button>
 
 <script>
-/* ==========================================
-   Supabase設定
-========================================== */
+/* =====================================================
+   GATE SQUARE OFFICIAL PORTAL
+   Supabaseログイン・積立表示・貯金・貸付・返済
+   index.html単体動作版
+===================================================== */
+
+/* Supabase設定 */
 const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const SUPABASE_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
-/* 借入条件 */
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* 基本設定 */
 const ORIGINAL_CAPITAL = 2000000;
-const LOAN_MAX_AMOUNT = 1000000;
-const LOAN_MIN_AMOUNT = 1000;
-const NORMAL_INTEREST_RATE = 0.10;
-const OVERDUE_INTEREST_RATE = 0.15;
-const LOAN_TERM_DAYS = 7;
+const MAX_LOAN = 1000000;
+const MIN_LOAN = 1000;
 
-/* ==========================================
-   共通処理
-========================================== */
-function byId(id){return document.getElementById(id)}
+/* 状態 */
+let currentUser = null;
+let currentMoneyData = null;
+let refreshRunning = false;
+
+/* HTML要素 */
+const $ = id => document.getElementById(id);
+
+/* 数値表示 */
 function formatPoints(value){
-  const n=Number(value||0);
-  return Number.isFinite(n)?Math.floor(n).toLocaleString("ja-JP"):"0";
-}
-function showMoneyMessage(message,isError=false){
-  byId("money-message").textContent=message;
-  byId("money-message").style.color=isError?"#c56d82":"var(--sub)";
-}
-function safeJson(data){
-  if(typeof data==="string"){try{return JSON.parse(data)}catch{return {}}}
-  return data||{};
-}
-function setText(id,value){
-  const el=byId(id);
-  if(el&&value!==undefined&&value!==null&&value!=="")el.textContent=value;
+  const number = Number(value);
+  if(!Number.isFinite(number)) return "0";
+  return Math.floor(number).toLocaleString("ja-JP");
 }
 
-/* ==========================================
-   サイト検索・カテゴリ
-========================================== */
-const searchInput=byId("site-search");
-const siteCards=[...document.querySelectorAll(".site-card")];
-const categoryButtons=[...document.querySelectorAll(".category-button")];
-let selectedCategory="all";
+function setText(id,value){
+  const element = $(id);
+  if(element) element.textContent = value;
+}
+
+function showMoneyMessage(message,isError=false){
+  const element = $("money-message");
+  if(!element) return;
+  element.textContent = message;
+  element.style.color = isError ? "#c36c7b" : "#858596";
+}
+
+/* エラー表示 */
+function errorMessage(error){
+  if(!error) return "不明なエラーが発生しました。";
+  return error.message || String(error);
+}
+
+/* ログイン状態の画面更新 */
+function updateAuthUI(user){
+  currentUser = user || null;
+
+  const loginForm = $("login-form");
+  const logoutArea = $("logout-area");
+
+  if(user){
+    if(loginForm) loginForm.hidden = true;
+    if(logoutArea) logoutArea.hidden = false;
+
+    setText("auth-status","ログイン中：" + (user.email || "ユーザー"));
+    setText("auth-description","GATE SQUAREの貯金・貸付サービスを利用できます。");
+  }else{
+    if(loginForm) loginForm.hidden = false;
+    if(logoutArea) logoutArea.hidden = true;
+
+    setText("auth-status","ログインしていません");
+    setText("auth-description","STOCK POINTと同じアカウントでログインしてください。");
+
+    setText("accumulated-fund","ログイン後に表示");
+    setText("total-fund","ログイン後に表示");
+    setText("my-savings-value","ログイン後に表示");
+    setText("my-debt-value","ログイン後に表示");
+    setText("my-borrowable-value","ログイン後に表示");
+
+    $("my-loans-list").textContent = "ログイン後に借入状況を表示します。";
+    $("admin-panel").classList.remove("show");
+  }
+}
+
+/* ログイン */
+$("login-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const email = $("login-email").value.trim();
+  const password = $("login-password").value;
+
+  if(!email || !password){
+    showMoneyMessage("メールアドレスとパスワードを入力してください。",true);
+    return;
+  }
+
+  const button = $("login-button");
+  button.disabled = true;
+  button.textContent = "ログイン中...";
+
+  try{
+    const {data,error} = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if(error) throw error;
+
+    updateAuthUI(data.user);
+    showMoneyMessage("ログインしました。残高を取得しています。");
+    await loadMoneyStatus();
+
+  }catch(error){
+    showMoneyMessage("ログインできませんでした。\n" + errorMessage(error),true);
+  }finally{
+    button.disabled = false;
+    button.textContent = "ログイン";
+  }
+});
+
+/* ログアウト */
+$("logout-button").addEventListener("click",async()=>{
+  const button = $("logout-button");
+  button.disabled = true;
+
+  try{
+    const {error} = await db.auth.signOut();
+    if(error) throw error;
+
+    currentMoneyData = null;
+    updateAuthUI(null);
+    showMoneyMessage("ログアウトしました。");
+
+  }catch(error){
+    showMoneyMessage("ログアウトに失敗しました。\n" + errorMessage(error),true);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+/* 現在のログイン状態を確認 */
+async function initializeAuth(){
+  try{
+    const {data,error} = await db.auth.getSession();
+    if(error) throw error;
+
+    const user = data.session?.user || null;
+    updateAuthUI(user);
+
+    if(user){
+      await loadMoneyStatus();
+    }
+  }catch(error){
+    showMoneyMessage("ログイン状態を確認できません。\n" + errorMessage(error),true);
+  }
+}
+
+/* ログイン状態の変化を監視 */
+db.auth.onAuthStateChange((event,session)=>{
+  const user = session?.user || null;
+  updateAuthUI(user);
+
+  if(user && event !== "INITIAL_SESSION"){
+    setTimeout(()=>loadMoneyStatus(),0);
+  }
+});
+
+/* 貸付中の金額を計算 */
+function calculateOutstanding(loans){
+  if(!Array.isArray(loans)) return 0;
+
+  return loans.reduce((total,loan)=>{
+    if(loan.status === "active"){
+      return total + Number(
+        loan.repayment_amount ??
+        loan.principal_amount ??
+        0
+      );
+    }
+    return total;
+  },0);
+}
+
+/* 積立額を取得 */
+async function getAccumulatedFund(data){
+  const value =
+    data?.accumulated_fund ??
+    data?.gatesquare_treasury_balance ??
+    data?.treasury_balance;
+
+  if(value !== undefined && value !== null){
+    return Number(value);
+  }
+
+  /*
+    RPCに積立額が含まれていない場合だけ、
+    stock_point_treasuryのid=1を読み取る。
+    RLSなどで取得できない場合はnullを返す。
+  */
+  const {data:treasury,error} = await db
+    .from("stock_point_treasury")
+    .select("balance")
+    .eq("id",1)
+    .maybeSingle();
+
+  if(error){
+    console.warn("積立額の直接取得に失敗:",error.message);
+    return null;
+  }
+
+  return Number(treasury?.balance ?? 0);
+}
+
+/* 貸付・貯金情報を取得 */
+async function loadMoneyStatus(){
+  if(refreshRunning) return;
+  if(!currentUser){
+    showMoneyMessage("先にログインしてください。",true);
+    return;
+  }
+
+  refreshRunning = true;
+  $("money-refresh-button").disabled = true;
+
+  try{
+    /*
+      既存RPCを利用。
+      RPC側でログインユーザーを判定する。
+    */
+    const {data,error} = await db.rpc("get_portal_money_status");
+
+    if(error) throw error;
+    if(!data) throw new Error("資金情報が取得できませんでした。");
+
+    currentMoneyData = data;
+
+    await renderMoneyStatus(data);
+
+    showMoneyMessage("残高情報を更新しました。");
+
+  }catch(error){
+    console.error(error);
+    showMoneyMessage(
+      "資金情報を取得できませんでした。\n" +
+      errorMessage(error),
+      true
+    );
+  }finally{
+    refreshRunning = false;
+    $("money-refresh-button").disabled = false;
+  }
+}
+
+/* 資金情報を画面に反映 */
+async function renderMoneyStatus(data){
+  const loans = Array.isArray(data.loans) ? data.loans : [];
+
+  const accumulated = await getAccumulatedFund(data);
+  const savings = Number(data.savings_balance ?? 0);
+  const outstanding = Number(
+    data.outstanding_loans ??
+    calculateOutstanding(loans)
+  );
+
+  const original = Number(
+    data.original_capital ?? ORIGINAL_CAPITAL
+  );
+
+  const interestIncome = Number(data.interest_income ?? 0);
+
+  /*
+    RPCからtotal_fundが返っていればそれを優先。
+    なければ元本＋積立＋利息－貸付中で計算する。
+  */
+  let totalFund;
+
+  if(data.total_fund !== undefined && data.total_fund !== null){
+    totalFund = Number(data.total_fund);
+  }else if(accumulated !== null){
+    totalFund = original + accumulated + interestIncome - outstanding;
+  }else{
+    totalFund = null;
+  }
+
+  setText("original-capital",formatPoints(original));
+
+  setText(
+    "accumulated-fund",
+    accumulated === null ? "取得できません" : formatPoints(accumulated)
+  );
+
+  setText(
+    "total-fund",
+    totalFund === null ? "取得できません" : formatPoints(totalFund)
+  );
+
+  setText("my-savings-value",formatPoints(savings));
+
+  const myDebt = Number(
+    data.my_repayment_total ??
+    calculateOutstanding(loans)
+  );
+
+  setText("my-debt-value",formatPoints(myDebt));
+
+  const borrowable = Number(
+    data.borrowable_amount ??
+    Math.max(0,MAX_LOAN - loans.reduce((sum,loan)=>{
+      if(loan.status === "active"){
+        return sum + Number(loan.principal_amount || 0);
+      }
+      return sum;
+    },0))
+  );
+
+  setText("my-borrowable-value",formatPoints(borrowable));
+
+  renderMyLoans(loans);
+
+  /* 管理者表示 */
+  const isAdmin = data.is_admin === true;
+
+  if(isAdmin){
+    $("admin-panel").classList.add("show");
+
+    setText("admin-original",formatPoints(original));
+    setText(
+      "admin-accumulated",
+      accumulated === null ? "取得できません" : formatPoints(accumulated)
+    );
+    setText("admin-outstanding",formatPoints(outstanding));
+
+    renderAdminLoans(data.all_loans || []);
+  }else{
+    $("admin-panel").classList.remove("show");
+  }
+}
+
+/* 自分の借入履歴 */
+function renderMyLoans(loans){
+  const area = $("my-loans-list");
+  area.innerHTML = "";
+
+  if(!loans.length){
+    area.textContent = "現在、借入はありません。";
+    area.className = "loan-empty";
+    return;
+  }
+
+  area.className = "";
+
+  loans.forEach(loan=>{
+    const row = document.createElement("div");
+    row.className = "loan-row";
+
+    const left = document.createElement("div");
+
+    const title = document.createElement("strong");
+    title.textContent =
+      formatPoints(loan.principal_amount) + " pt の借入";
+
+    const detail = document.createElement("div");
+    detail.className = "loan-detail";
+
+    const repayment = Number(
+      loan.repayment_amount ??
+      Number(loan.principal_amount || 0) + Number(loan.interest_amount || 0)
+    );
+
+    detail.textContent =
+      "返済必要額：" + formatPoints(repayment) +
+      " pt ／ 期限：" +
+      (loan.due_at ? new Date(loan.due_at).toLocaleDateString("ja-JP") : "未設定");
+
+    left.append(title,detail);
+
+    const right = document.createElement("div");
+
+    const status = document.createElement("span");
+    status.textContent = loan.status === "active" ? "返済待ち" : "返済済み";
+    status.style.fontWeight = "800";
+    status.style.color = loan.status === "active" ? "#c18a57" : "#67aa8d";
+
+    right.append(status);
+
+    if(loan.status === "active"){
+      const repayButton = document.createElement("button");
+      repayButton.type = "button";
+      repayButton.className = "money-button secondary";
+      repayButton.textContent = "返済する";
+      repayButton.style.marginLeft = "8px";
+
+      repayButton.addEventListener("click",()=>{
+        repayLoan(loan.id,repayment,repayButton);
+      });
+
+      right.append(repayButton);
+    }
+
+    row.append(left,right);
+    area.append(row);
+  });
+}
+
+/* 返済 */
+async function repayLoan(loanId,amount,button){
+  if(!currentUser){
+    showMoneyMessage("ログインしてください。",true);
+    return;
+  }
+
+  const confirmed = confirm(
+    "この借入を返済しますか？\n\n" +
+    "返済額：" + formatPoints(amount) + "ポイント\n\n" +
+    "返済後は取り消せません。"
+  );
+
+  if(!confirmed) return;
+
+  button.disabled = true;
+  button.textContent = "返済処理中...";
+
+  try{
+    const {data,error} = await db.rpc("repay_portal_loan",{
+      p_loan_id:loanId
+    });
+
+    if(error) throw error;
+
+    showMoneyMessage(
+      data?.message || "返済が完了しました。"
+    );
+
+    await loadMoneyStatus();
+
+  }catch(error){
+    showMoneyMessage(
+      "返済に失敗しました。\n" + errorMessage(error),
+      true
+    );
+
+    button.disabled = false;
+    button.textContent = "返済する";
+  }
+}
+
+/* 借入申請 */
+$("loan-request-button").addEventListener("click",async()=>{
+  if(!currentUser){
+    showMoneyMessage("借入にはログインが必要です。",true);
+    return;
+  }
+
+  const amount = Number($("loan-amount").value);
+
+  if(!Number.isInteger(amount)){
+    showMoneyMessage("借入額は整数で入力してください。",true);
+    return;
+  }
+
+  if(amount < MIN_LOAN || amount > MAX_LOAN){
+    showMoneyMessage(
+      "借入額は1,000～1,000,000ポイントで入力してください。",
+      true
+    );
+    return;
+  }
+
+  const confirmed = confirm(
+    "借入を申請しますか？\n\n" +
+    "借入希望額：" + formatPoints(amount) + "ポイント\n\n" +
+    "通常利息：10％\n" +
+    "返済期限：借入から7日間\n" +
+    "期限超過後：15％\n\n" +
+    "内容を確認して申請してください。"
+  );
+
+  if(!confirmed) return;
+
+  const button = $("loan-request-button");
+  button.disabled = true;
+  button.textContent = "申請中...";
+
+  try{
+    const {data,error} = await db.rpc("request_portal_loan",{
+      p_amount:amount
+    });
+
+    if(error) throw error;
+
+    $("loan-amount").value = "";
+
+    showMoneyMessage(
+      data?.message || "借入申請が完了しました。"
+    );
+
+    await loadMoneyStatus();
+
+  }catch(error){
+    showMoneyMessage(
+      "借入申請に失敗しました。\n" + errorMessage(error),
+      true
+    );
+  }finally{
+    button.disabled = false;
+    button.textContent = "この資金から借りる";
+  }
+});
+
+/* 管理者の全利用者借入一覧 */
+function renderAdminLoans(loans){
+  const area = $("admin-loans-list");
+  area.innerHTML = "";
+
+  if(!Array.isArray(loans) || loans.length === 0){
+    area.textContent = "現在、借入情報はありません。";
+    area.className = "loan-empty";
+    return;
+  }
+
+  area.className = "";
+
+  loans.forEach(loan=>{
+    const row = document.createElement("div");
+    row.className = "admin-loan-row";
+
+    const name = document.createElement("strong");
+    name.textContent = loan.display_name || loan.email || "利用者";
+
+    const detail = document.createElement("div");
+    detail.className = "loan-detail";
+
+    detail.textContent =
+      "借入：" + formatPoints(loan.principal_amount) + " pt" +
+      " ／ 返済額：" + formatPoints(loan.repayment_amount) + " pt" +
+      " ／ 状態：" + (loan.status === "active" ? "返済待ち" : "返済済み") +
+      " ／ 期限：" +
+      (loan.due_at ? new Date(loan.due_at).toLocaleDateString("ja-JP") : "未設定");
+
+    row.append(name,detail);
+    area.append(row);
+  });
+}
+
+/* 残高更新 */
+$("money-refresh-button").addEventListener("click",loadMoneyStatus);
+
+/* サイト検索・カテゴリ */
+let selectedCategory = "all";
 
 function filterSites(){
-  const keyword=searchInput.value.trim().toLowerCase();
-  let count=0;
-  siteCards.forEach(card=>{
-    const text=(card.dataset.search+" "+card.innerText).toLowerCase();
-    const visible=(!keyword||text.includes(keyword))&&
-      (selectedCategory==="all"||card.dataset.category===selectedCategory);
-    card.hidden=!visible;
-    if(visible)count++;
+  const keyword = $("site-search").value.trim().toLowerCase();
+  const cards = document.querySelectorAll(".site-card");
+  let visibleCount = 0;
+
+  cards.forEach(card=>{
+    const category = card.dataset.category;
+    const searchText = (
+      card.dataset.search + " " + card.textContent
+    ).toLowerCase();
+
+    const categoryMatch =
+      selectedCategory === "all" ||
+      category === selectedCategory;
+
+    const keywordMatch =
+      !keyword || searchText.includes(keyword);
+
+    const visible = categoryMatch && keywordMatch;
+
+    card.hidden = !visible;
+    if(visible) visibleCount++;
   });
-  byId("no-results").classList.toggle("show",count===0);
+
+  $("no-results").classList.toggle("show",visibleCount === 0);
 }
-searchInput.addEventListener("input",filterSites);
-categoryButtons.forEach(button=>{
+
+$("site-search").addEventListener("input",filterSites);
+
+document.querySelectorAll(".category-button").forEach(button=>{
   button.addEventListener("click",()=>{
-    selectedCategory=button.dataset.category;
-    categoryButtons.forEach(b=>b.classList.toggle("active",b===button));
+    document.querySelectorAll(".category-button").forEach(item=>{
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
     filterSites();
   });
 });
 
-/* ==========================================
-   メニュー・ページ上部
-========================================== */
-const menuButton=byId("menu-button");
-const nav=byId("main-nav");
-menuButton.addEventListener("click",()=>{
-  const opened=nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded",String(opened));
+/* スマホメニュー */
+$("menu-button").addEventListener("click",()=>{
+  const nav = $("main-nav");
+  const opened = nav.classList.toggle("open");
+
+  $("menu-button").setAttribute("aria-expanded",String(opened));
 });
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-  nav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded","false");
-}));
+
+document.querySelectorAll("#main-nav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    $("main-nav").classList.remove("open");
+    $("menu-button").setAttribute("aria-expanded","false");
+  });
+});
+
+/* ページ上部へ */
 window.addEventListener("scroll",()=>{
-  byId("top-button").classList.toggle("visible",window.scrollY>400);
-},{passive:true});
-byId("top-button").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-
-/* ==========================================
-   お知らせ・ポータル情報
-========================================== */
-function renderNews(items){
-  const container=byId("news-list");
-  container.replaceChildren();
-  const published=(items||[]).filter(item=>item.is_published!==false);
-  if(!published.length){
-    const empty=document.createElement("div");
-    empty.className="empty";empty.textContent="現在、お知らせはありません。";
-    container.appendChild(empty);return;
-  }
-  published.forEach(item=>{
-    const row=document.createElement("article");row.className="news-item";
-    const date=document.createElement("div");date.className="news-date";date.textContent=item.date||"";
-    const content=document.createElement("div");
-    const category=document.createElement("span");category.className="news-category";category.textContent=item.category||"お知らせ";
-    const title=document.createElement("span");title.className="news-title";title.textContent=item.title||"お知らせ";
-    content.append(category,title);
-    if(item.is_new){
-      const fresh=document.createElement("span");fresh.className="news-new";fresh.textContent="NEW";content.appendChild(fresh);
-    }
-    row.append(date,content);container.appendChild(row);
-  });
-}
-function getArray(value){
-  if(Array.isArray(value))return value;
-  if(value&&Array.isArray(value.items))return value.items;
-  if(value&&Array.isArray(value.data))return value.data;
-  return [];
-}
-function renderCards(containerId,items,defaultTitle,defaultDescription){
-  const container=byId(containerId);container.replaceChildren();
-  const data=items.length?items:[{title:defaultTitle,description:defaultDescription}];
-  data.forEach(item=>{
-    const card=document.createElement("article");card.className="info-card";
-    const h=document.createElement("h3");h.textContent=item.title||item.name||defaultTitle;
-    const p=document.createElement("p");p.textContent=item.description||item.content||item.text||defaultDescription;
-    card.append(h,p);container.appendChild(card);
-  });
-}
-async function loadPortal(){
-  try{
-    const [newsResult,contentResult]=await Promise.all([
-      db.from("portal_news").select("*").eq("is_published",true).order("id",{ascending:false}),
-      db.from("gs_portal_content").select("content_key,content_value")
-    ]);
-    if(newsResult.error){console.error(newsResult.error);renderNews([])}
-    else renderNews(newsResult.data||[]);
-    if(contentResult.error){console.error(contentResult.error);return}
-    const contents={};
-    (contentResult.data||[]).forEach(row=>contents[row.content_key]=row.content_value||{});
-    const banner=contents.banner||contents.hero||contents.top||{};
-    setText("hero-title",banner.title||banner.hero_title);
-    setText("hero-description",banner.description||banner.subtitle||banner.hero_description);
-    const company=contents.company||{};
-    setText("company-name",company.name||company.company_name);
-    setText("company-representative",company.representative);
-    setText("company-address",company.address);
-    setText("company-date",company.established||company.establishment_date);
-    setText("company-message",company.description||company.message);
-    renderCards("business-list",getArray(contents.businesses||contents.business),
-      "デジタルサービスの企画・運営","オンラインサービスや各種システムの企画・開発・運営を行っています。");
-    renderCards("service-list",getArray(contents.services),
-      "オンラインサービス","学習・試験・情報管理など、さまざまなサービスを提供しています。");
-  }catch(error){console.error("ポータル読み込みエラー:",error);renderNews([])}
-}
-
-/* ==========================================
-   借入状況の表示
-   RPC get_portal_money_status が返すデータを利用
-========================================== */
-function renderMyLoans(loans){
-  const target=byId("my-loans-list");target.replaceChildren();
-  if(!Array.isArray(loans)||loans.length===0){
-    target.className="loan-empty";target.textContent="現在、借入履歴はありません。";return;
-  }
-  target.className="";
-  loans.forEach(loan=>{
-    const row=document.createElement("div");row.className="loan-row";
-    const info=document.createElement("div");
-    const title=document.createElement("strong");
-    const status=loan.status==="repaid"?"返済済み":"返済待ち";
-    title.textContent=status+"　"+formatPoints(loan.repayment_amount)+"ポイント";
-    const detail=document.createElement("div");detail.className="loan-detail";
-    const due=loan.due_at?new Date(loan.due_at).toLocaleString("ja-JP"):"未設定";
-    const rate=Number(loan.applied_interest_rate||0);
-    detail.textContent="借入額："+formatPoints(loan.principal_amount)+
-      " pt ／ 利率："+(rate*100)+"％ ／ 返済期限："+due;
-    info.append(title,detail);row.appendChild(info);
-    if(loan.status!=="repaid"){
-      const repay=document.createElement("button");
-      repay.type="button";repay.className="money-button secondary";
-      repay.textContent="返済する";
-      repay.addEventListener("click",()=>repayLoan(loan.id));
-      row.appendChild(repay);
-    }
-    target.appendChild(row);
-  });
-}
-function renderAdminLoans(items){
-  const target=byId("admin-loans-list");target.replaceChildren();
-  if(!Array.isArray(items)||items.length===0){
-    target.className="loan-empty";target.textContent="現在、貸付中の借入はありません。";return;
-  }
-  target.className="";
-  items.forEach(item=>{
-    const row=document.createElement("div");row.className="admin-loan-row";
-    const name=item.display_name||item.user_id||"利用者";
-    const due=item.due_at?new Date(item.due_at).toLocaleDateString("ja-JP"):"期限不明";
-    row.textContent=name+" ／ 借入額 "+formatPoints(item.principal_amount)+
-      " pt ／ 返済額 "+formatPoints(item.repayment_amount)+" pt ／ 期限 "+due;
-    target.appendChild(row);
-  });
-}
-
-/* ==========================================
-   残高更新
-========================================== */
-async function refreshMoneyCenter(){
-  const {data:sessionData,error:sessionError}=await db.auth.getSession();
-  if(sessionError||!sessionData?.session){
-    setText("my-savings-value","ログインしてください");
-    setText("my-debt-value","ログインしてください");
-    setText("my-borrowable-value","ログインしてください");
-    setText("accumulated-fund","ログイン後に表示");
-    setText("total-fund","ログイン後に表示");
-    renderMyLoans([]);
-    byId("admin-panel").classList.remove("show");
-    showMoneyMessage("STOCK POINTと同じアカウントでログインすると、貯金残高と借入状況を確認できます。");
-    return;
-  }
-
-  showMoneyMessage("資金・貯金・借入情報を読み込んでいます…");
-  const {data,error}=await db.rpc("get_portal_money_status");
-  if(error){
-    console.error("資金情報取得エラー:",error);
-    showMoneyMessage("情報を取得できません。Supabase側の get_portal_money_status を確認してください。",true);
-    return;
-  }
-
-  const result=safeJson(data);
-  const original=Number(result.original_capital??ORIGINAL_CAPITAL);
-  const accumulated=Number(result.accumulated_fund??0);
-  const outstanding=Number(result.outstanding_loans??0);
-  const total=Number(result.total_fund??(original+accumulated-outstanding));
-
-  setText("original-capital",formatPoints(original));
-  setText("accumulated-fund",formatPoints(accumulated));
-  setText("total-fund",formatPoints(total));
-  setText("my-savings-value",formatPoints(result.savings_balance));
-  setText("my-debt-value",formatPoints(result.my_repayment_total));
-  setText("my-borrowable-value",formatPoints(result.borrowable_amount));
-
-  renderMyLoans(result.loans||[]);
-
-  if(result.is_admin===true){
-    byId("admin-panel").classList.add("show");
-    setText("admin-original",formatPoints(original)+" pt");
-    setText("admin-accumulated",formatPoints(accumulated)+" pt");
-    setText("admin-outstanding",formatPoints(outstanding)+" pt");
-    renderAdminLoans(result.all_loans||[]);
-  }else{
-    byId("admin-panel").classList.remove("show");
-  }
-
-  showMoneyMessage("資金情報を更新しました。");
-}
-
-/* ==========================================
-   借入申請
-   利息10％、7日後は15％
-========================================== */
-async function requestLoan(){
-  const amount=Number(byId("loan-amount").value);
-  if(!Number.isInteger(amount)||amount<LOAN_MIN_AMOUNT||
-     amount>LOAN_MAX_AMOUNT||amount%1000!==0){
-    showMoneyMessage("借入額は1,000～1,000,000ポイントの範囲で、1,000ポイント単位で入力してください。",true);
-    return;
-  }
-
-  const interest=Math.round(amount*NORMAL_INTEREST_RATE);
-  const repayment=amount+interest;
-  const message=
-    "借入額："+formatPoints(amount)+"ポイント\n"+
-    "通常利息10％："+formatPoints(interest)+"ポイント\n"+
-    "7日以内の返済額："+formatPoints(repayment)+"ポイント\n"+
-    "7日経過後は利息15％、返済額："+formatPoints(amount+Math.round(amount*OVERDUE_INTEREST_RATE))+"ポイントになります。\n\n"+
-    "この条件で借入しますか？";
-
-  if(!confirm(message))return;
-
-  const button=byId("loan-request-button");
-  button.disabled=true;showMoneyMessage("借入を処理しています…");
-
-  try{
-    const {data,error}=await db.rpc("request_portal_loan",{p_amount:amount});
-    if(error)throw error;
-    const result=safeJson(data);
-    if(result.success===false)throw new Error(result.message||"借入できませんでした。");
-    byId("loan-amount").value="";
-    showMoneyMessage(result.message||"借入申請が完了しました。");
-    await refreshMoneyCenter();
-  }catch(error){
-    console.error("借入エラー:",error);
-    showMoneyMessage(error.message||"借入に失敗しました。ログイン状態と貸付可能資金を確認してください。",true);
-  }finally{button.disabled=false}
-}
-
-/* ==========================================
-   返済
-========================================== */
-async function repayLoan(loanId){
-  if(!confirm("この借入を返済しますか？\n返済額は通常ポイントから差し引かれます。期限を過ぎている場合は15％の利息が適用されます。"))return;
-  showMoneyMessage("返済を処理しています…");
-  try{
-    const {data,error}=await db.rpc("repay_portal_loan",{p_loan_id:loanId});
-    if(error)throw error;
-    const result=safeJson(data);
-    if(result.success===false)throw new Error(result.message||"返済できませんでした。");
-    showMoneyMessage(result.message||"返済が完了しました。");
-    await refreshMoneyCenter();
-  }catch(error){
-    console.error("返済エラー:",error);
-    showMoneyMessage(error.message||"返済に失敗しました。ポイント残高をご確認ください。",true);
-  }
-}
-
-byId("loan-request-button").addEventListener("click",requestLoan);
-byId("money-refresh-button").addEventListener("click",refreshMoneyCenter);
-
-/* ログイン・ログアウト時に更新 */
-db.auth.onAuthStateChange(()=>{
-  setTimeout(refreshMoneyCenter,0);
+  $("top-button").classList.toggle("visible",window.scrollY > 350);
 });
 
-/* 初期表示 */
-loadPortal();
-refreshMoneyCenter();
+$("top-button").addEventListener("click",()=>{
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* 初期化 */
+initializeAuth();
 </script>
+
 </body>
 </html>
