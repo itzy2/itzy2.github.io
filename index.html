@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffafd">
 <title>GATE SQUARE | 公式ポータル</title>
-<meta name="description" content="GATE SQUAREの公式ポータルサイト。各種サービス、お知らせ、会社情報をご案内します。">
+<meta name="description" content="GATE SQUAREの公式ポータルサイト。">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
   --bg:#fffafd;
-  --white:#ffffff;
+  --white:#fff;
   --text:#414252;
   --sub:#858596;
   --line:#f0eaf1;
@@ -26,619 +26,315 @@
   --radius:22px;
 }
 
-* { box-sizing:border-box; }
-
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:100px;
-}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
   font-family:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
-  line-height:1.75;
+  line-height:1.75
 }
-
-a { color:inherit;text-decoration:none; }
-button,input { font:inherit; }
-
-button { cursor:pointer; }
-
-.container {
-  width:min(1160px,calc(100% - 40px));
-  margin:auto;
-}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
 
 /* ヘッダー */
-.header {
-  position:sticky;
-  top:0;
-  z-index:50;
+.header{
+  position:sticky;top:0;z-index:50;
   background:rgba(255,255,255,.94);
   backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--line)
 }
-
-.header-inner {
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+.header-inner{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px
 }
-
-.logo {
-  font-size:21px;
-  font-weight:900;
-  letter-spacing:1.5px;
-  line-height:1.2;
+.logo{font-size:21px;font-weight:900;letter-spacing:1.5px;line-height:1.2}
+.logo small{
+  display:block;font-size:9px;color:var(--sub);
+  letter-spacing:3px;margin-top:5px
 }
-
-.logo small {
-  display:block;
-  font-size:9px;
-  color:var(--sub);
-  letter-spacing:3px;
-  margin-top:5px;
+.nav{
+  display:flex;align-items:center;gap:22px;
+  font-size:12px;font-weight:700;color:#777789
 }
-
-.nav {
-  display:flex;
-  align-items:center;
-  gap:22px;
-  font-size:12px;
-  font-weight:700;
-  color:#777789;
-}
-
-.nav a:hover { color:var(--green); }
-
-.menu-button {
-  display:none;
-  border:1px solid var(--line);
-  background:white;
-  border-radius:12px;
-  padding:8px 13px;
-  color:var(--text);
+.nav a:hover{color:var(--green)}
+.menu-button{
+  display:none;border:1px solid var(--line);background:white;
+  border-radius:12px;padding:8px 13px;color:var(--text)
 }
 
 /* メイン */
-main { padding-bottom:70px; }
-
-/* メインビジュアル */
-.hero {
-  margin-top:28px;
-  min-height:350px;
-  border-radius:30px;
+main{padding-bottom:70px}
+.hero{
+  margin-top:28px;min-height:350px;border-radius:30px;
   padding:55px;
   background:linear-gradient(125deg,#e3f8ed,#f0edff 58%,#ffedf3);
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;display:flex;align-items:center;
+  box-shadow:var(--shadow)
 }
-
-.hero::before {
-  content:"";
-  position:absolute;
-  width:300px;
-  height:300px;
-  right:5%;
-  top:15px;
-  border-radius:50%;
-  background:rgba(255,255,255,.35);
+.hero::before{
+  content:"";position:absolute;width:300px;height:300px;
+  right:5%;top:15px;border-radius:50%;
+  background:rgba(255,255,255,.35)
 }
-
-.hero::after {
-  content:"";
-  position:absolute;
-  width:180px;
-  height:180px;
-  right:20%;
-  bottom:-100px;
-  border-radius:50%;
-  background:rgba(255,255,255,.35);
+.hero::after{
+  content:"";position:absolute;width:180px;height:180px;
+  right:20%;bottom:-100px;border-radius:50%;
+  background:rgba(255,255,255,.35)
 }
-
-.hero-content {
-  position:relative;
-  z-index:1;
-  max-width:650px;
+.hero-content{position:relative;z-index:1;max-width:650px}
+.hero-label{
+  color:#609b82;font-size:11px;font-weight:900;letter-spacing:4px
 }
-
-.hero-label {
-  color:#609b82;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:4px;
+.hero h1{
+  font-size:clamp(30px,5vw,48px);line-height:1.4;
+  margin:14px 0;letter-spacing:1px
 }
-
-.hero h1 {
-  font-size:clamp(30px,5vw,48px);
-  line-height:1.4;
-  margin:14px 0;
-  letter-spacing:1px;
+.hero p{color:#747487;font-size:14px;margin:0;max-width:570px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.primary-button,.secondary-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:45px;padding:10px 22px;border-radius:30px;
+  font-size:12px;font-weight:800;transition:.2s
 }
-
-.hero p {
-  color:#747487;
-  font-size:14px;
-  margin:0;
-  max-width:570px;
+.primary-button{
+  background:#fff;color:#57977b;
+  box-shadow:0 4px 15px rgba(90,120,100,.09)
 }
-
-.hero-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:25px;
-}
-
-.primary-button,.secondary-button {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:45px;
-  padding:10px 22px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:800;
-  transition:.2s;
-}
-
-.primary-button {
-  background:#fff;
-  color:#57977b;
-  box-shadow:0 4px 15px rgba(90,120,100,.09);
-}
-
-.secondary-button {
+.secondary-button{
   background:rgba(255,255,255,.45);
-  border:1px solid rgba(255,255,255,.8);
-  color:#66677b;
+  border:1px solid rgba(255,255,255,.8);color:#66677b
 }
-
-.primary-button:hover,.secondary-button:hover {
-  transform:translateY(-2px);
-}
+.primary-button:hover,.secondary-button:hover{transform:translateY(-2px)}
 
 /* 共通セクション */
-.section { margin-top:54px; }
-
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:15px;
-  margin-bottom:20px;
+.section{margin-top:54px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin-bottom:20px
 }
+.section-title{font-size:22px;font-weight:900;margin:0}
+.section-description{font-size:11px;color:var(--sub);margin:3px 0 0}
+.section-en{font-size:10px;color:#aaa2b3;letter-spacing:2px}
 
-.section-title {
-  font-size:22px;
-  font-weight:900;
-  margin:0;
+/* 貯金・貸付 */
+.money-panel{
+  background:white;border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px 25px;
+  box-shadow:0 4px 18px rgba(90,70,100,.035)
 }
-
-.section-description {
-  font-size:11px;
-  color:var(--sub);
-  margin:3px 0 0;
+.money-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;margin-top:8px
 }
-
-.section-en {
-  font-size:10px;
-  color:#aaa2b3;
-  letter-spacing:2px;
+.money-card{
+  border:1px solid var(--line);border-radius:17px;
+  padding:17px;background:white
 }
+.money-card.fund{background:linear-gradient(135deg,#e3f7ee,#f0edff)}
+.money-label{font-size:11px;color:var(--sub);font-weight:700}
+.money-value{
+  font-size:clamp(20px,3vw,27px);font-weight:900;
+  margin-top:6px;color:#414252;overflow-wrap:anywhere
+}
+.money-unit{font-size:11px;color:var(--sub);font-weight:600}
+.money-note{font-size:10px;color:var(--sub);margin-top:5px}
+.money-actions{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-top:16px;align-items:end
+}
+.money-field{
+  display:flex;flex-direction:column;gap:5px;
+  min-width:180px;flex:1
+}
+.money-field label{font-size:11px;color:var(--sub);font-weight:700}
+.money-field input{
+  height:44px;border:1px solid var(--line);border-radius:12px;
+  padding:0 12px;outline:none;background:#fff;color:var(--text)
+}
+.money-field input:focus{
+  border-color:#9bcfb7;box-shadow:0 0 0 3px rgba(103,170,141,.1)
+}
+.money-button{
+  min-height:44px;border:0;border-radius:13px;
+  padding:9px 19px;background:#67aa8d;color:white;
+  font-size:12px;font-weight:800
+}
+.money-button.secondary{
+  background:#edf5ff;color:#6e91bd;border:1px solid #dceafa
+}
+.money-button:disabled{opacity:.5;cursor:not-allowed}
+.money-message{
+  font-size:11px;color:var(--sub);margin-top:12px;white-space:pre-line
+}
+.money-loans{margin-top:17px;border-top:1px solid var(--line);padding-top:14px}
+.money-loans h3{font-size:13px;margin:0 0 8px}
+.loan-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:9px 0;border-bottom:1px solid var(--line);
+  font-size:11px;flex-wrap:wrap
+}
+.loan-row:last-child{border-bottom:0}
+.loan-empty{font-size:11px;color:var(--sub);padding:8px 0}
 
 /* クイック案内 */
-.quick-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.quick-card{
+  background:white;border:1px solid var(--line);border-radius:18px;
+  padding:18px 12px;text-align:center;transition:.2s
 }
-
-.quick-card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:18px 12px;
-  text-align:center;
-  transition:.2s;
+.quick-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.quick-symbol{
+  width:43px;height:43px;border-radius:15px;
+  display:grid;place-items:center;margin:0 auto 9px;
+  font-size:14px;font-weight:900
 }
-
-.quick-card:hover {
-  transform:translateY(-3px);
-  box-shadow:var(--shadow);
-}
-
-.quick-symbol {
-  width:43px;
-  height:43px;
-  border-radius:15px;
-  display:grid;
-  place-items:center;
-  margin:0 auto 9px;
-  font-size:14px;
-  font-weight:900;
-}
-
-.quick-card strong {
-  display:block;
-  font-size:12px;
-}
-
-.quick-card small {
-  display:block;
-  font-size:10px;
-  color:var(--sub);
-  margin-top:3px;
-}
+.quick-card strong{display:block;font-size:12px}
+.quick-card small{display:block;font-size:10px;color:var(--sub);margin-top:3px}
 
 /* サイト一覧 */
-.site-tools {
-  display:flex;
-  gap:12px;
-  margin-bottom:17px;
-  flex-wrap:wrap;
+.site-tools{display:flex;gap:12px;margin-bottom:17px;flex-wrap:wrap}
+.search-wrap{flex:1;min-width:220px;position:relative}
+.search-input{
+  width:100%;height:48px;padding:0 17px;
+  border:1px solid var(--line);background:white;
+  border-radius:15px;outline:none;color:var(--text);font-size:13px
 }
-
-.search-wrap {
-  flex:1;
-  min-width:220px;
-  position:relative;
+.search-input:focus{
+  border-color:#9bcfb7;box-shadow:0 0 0 3px rgba(103,170,141,.1)
 }
-
-.search-input {
-  width:100%;
-  height:48px;
-  padding:0 17px;
-  border:1px solid var(--line);
-  background:white;
-  border-radius:15px;
-  outline:none;
-  color:var(--text);
-  font-size:13px;
+.category-buttons{display:flex;gap:7px;flex-wrap:wrap}
+.category-button{
+  border:1px solid var(--line);background:white;color:#777789;
+  border-radius:30px;padding:9px 15px;font-size:11px;font-weight:700
 }
-
-.search-input:focus {
-  border-color:#9bcfb7;
-  box-shadow:0 0 0 3px rgba(103,170,141,.1);
+.category-button.active{
+  background:var(--mint);border-color:#d0ebdf;color:#528c73
 }
-
-.category-buttons {
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
+.site-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px
 }
-
-.category-button {
-  border:1px solid var(--line);
-  background:white;
-  color:#777789;
-  border-radius:30px;
-  padding:9px 15px;
-  font-size:11px;
-  font-weight:700;
+.site-card{
+  display:flex;align-items:center;gap:15px;min-height:105px;
+  padding:19px;background:white;border:1px solid var(--line);
+  border-radius:20px;box-shadow:0 4px 15px rgba(90,70,100,.035);
+  transition:.2s
 }
-
-.category-button.active {
-  background:var(--mint);
-  border-color:#d0ebdf;
-  color:#528c73;
+.site-card:hover{
+  transform:translateY(-3px);border-color:#c9e8d8;box-shadow:var(--shadow)
 }
-
-.site-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
+.site-card[hidden]{display:none}
+.site-mark{
+  width:49px;height:49px;border-radius:16px;
+  display:grid;place-items:center;flex-shrink:0;
+  font-size:13px;font-weight:900
 }
-
-.site-card {
-  display:flex;
-  align-items:center;
-  gap:15px;
-  min-height:105px;
-  padding:19px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:20px;
-  box-shadow:0 4px 15px rgba(90,70,100,.035);
-  transition:.2s;
+.mint{background:var(--mint);color:#58977c}
+.pink{background:var(--pink);color:#c98299}
+.purple{background:var(--purple);color:#8176b5}
+.blue{background:var(--blue);color:#6e91bd}
+.yellow{background:var(--yellow);color:#ad9251}
+.gray{background:#f0f1f5;color:#777d8d}
+.site-info{flex:1;min-width:0}
+.site-name{display:block;font-size:14px;font-weight:900}
+.site-description{display:block;font-size:10px;color:var(--sub);margin-top:3px}
+.site-arrow{font-size:22px;color:#a5b8ac}
+.no-results{
+  display:none;background:white;border:1px solid var(--line);
+  border-radius:17px;padding:25px;text-align:center;
+  color:var(--sub);font-size:12px
 }
-
-.site-card:hover {
-  transform:translateY(-3px);
-  border-color:#c9e8d8;
-  box-shadow:var(--shadow);
-}
-
-.site-card[hidden] { display:none; }
-
-.site-mark {
-  width:49px;
-  height:49px;
-  border-radius:16px;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  font-size:13px;
-  font-weight:900;
-}
-
-.mint { background:var(--mint);color:#58977c; }
-.pink { background:var(--pink);color:#c98299; }
-.purple { background:var(--purple);color:#8176b5; }
-.blue { background:var(--blue);color:#6e91bd; }
-.yellow { background:var(--yellow);color:#ad9251; }
-.gray { background:#f0f1f5;color:#777d8d; }
-
-.site-info { flex:1;min-width:0; }
-
-.site-name {
-  display:block;
-  font-size:14px;
-  font-weight:900;
-}
-
-.site-description {
-  display:block;
-  font-size:10px;
-  color:var(--sub);
-  margin-top:3px;
-}
-
-.site-arrow {
-  font-size:22px;
-  color:#a5b8ac;
-}
-
-.no-results {
-  display:none;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:25px;
-  text-align:center;
-  color:var(--sub);
-  font-size:12px;
-}
-
-.no-results.show { display:block; }
+.no-results.show{display:block}
 
 /* お知らせ */
-.panel {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:22px 25px;
-  box-shadow:0 4px 18px rgba(90,70,100,.035);
+.panel{
+  background:white;border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px 25px;
+  box-shadow:0 4px 18px rgba(90,70,100,.035)
 }
-
-.news-item {
-  display:grid;
-  grid-template-columns:105px 1fr;
-  gap:15px;
-  padding:15px 0;
-  border-bottom:1px solid var(--line);
+.news-item{
+  display:grid;grid-template-columns:105px 1fr;gap:15px;
+  padding:15px 0;border-bottom:1px solid var(--line)
 }
-
-.news-item:last-child { border-bottom:0; }
-
-.news-date {
-  color:var(--sub);
-  font-size:11px;
+.news-item:last-child{border-bottom:0}
+.news-date{color:var(--sub);font-size:11px}
+.news-category{
+  display:inline-block;background:var(--mint);color:#60967d;
+  padding:2px 9px;border-radius:20px;font-size:10px;margin-right:8px
 }
-
-.news-category {
-  display:inline-block;
-  background:var(--mint);
-  color:#60967d;
-  padding:2px 9px;
-  border-radius:20px;
-  font-size:10px;
-  margin-right:8px;
-}
-
-.news-title {
-  font-size:13px;
-  font-weight:700;
-}
-
-.news-new {
-  color:#d77f98;
-  font-size:9px;
-  font-weight:900;
-  margin-left:7px;
-}
-
-.empty {
-  text-align:center;
-  padding:23px;
-  color:var(--sub);
-  font-size:12px;
-}
+.news-title{font-size:13px;font-weight:700}
+.news-new{color:#d77f98;font-size:9px;font-weight:900;margin-left:7px}
+.empty{text-align:center;padding:23px;color:var(--sub);font-size:12px}
 
 /* 会社情報 */
-.company-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
+.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.company-card,.info-card{
+  background:white;border:1px solid var(--line);
+  border-radius:20px;padding:23px;
+  box-shadow:0 4px 18px rgba(90,70,100,.035)
 }
-
-.company-card,.info-card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:23px;
-  box-shadow:0 4px 18px rgba(90,70,100,.035);
+.company-card h3,.info-card h3{font-size:14px;margin:0 0 12px}
+.company-table{width:100%;border-collapse:collapse;font-size:12px}
+.company-table th,.company-table td{
+  text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)
 }
-
-.company-card h3,.info-card h3 {
-  font-size:14px;
-  margin:0 0 12px;
-}
-
-.company-table {
-  width:100%;
-  border-collapse:collapse;
-  font-size:12px;
-}
-
-.company-table th,.company-table td {
-  text-align:left;
-  padding:10px 5px;
-  border-bottom:1px solid var(--line);
-}
-
-.company-table tr:last-child th,
-.company-table tr:last-child td { border-bottom:0; }
-
-.company-table th {
-  width:95px;
-  color:var(--sub);
-  font-weight:500;
-}
-
-.company-message {
-  color:var(--sub);
-  font-size:12px;
-  white-space:pre-line;
-}
-
-.info-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-
-.info-card p {
-  color:var(--sub);
-  font-size:12px;
-  margin:0;
-  white-space:pre-line;
-}
+.company-table tr:last-child th,.company-table tr:last-child td{border-bottom:0}
+.company-table th{width:95px;color:var(--sub);font-weight:500}
+.company-message{color:var(--sub);font-size:12px;white-space:pre-line}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.info-card p{color:var(--sub);font-size:12px;margin:0;white-space:pre-line}
 
 /* フッター */
-.footer {
-  background:white;
-  border-top:1px solid var(--line);
-  padding:35px 20px;
-  text-align:center;
+.footer{
+  background:white;border-top:1px solid var(--line);
+  padding:35px 20px;text-align:center
 }
-
-.footer-logo {
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:2px;
+.footer-logo{font-size:19px;font-weight:900;letter-spacing:2px}
+.footer-en{color:var(--sub);font-size:9px;letter-spacing:3px}
+.footer-links{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:18px;margin:17px 0;font-size:11px;color:#858596
 }
-
-.footer-en {
-  color:var(--sub);
-  font-size:9px;
-  letter-spacing:3px;
+.footer-links a:hover{color:var(--green)}
+.footer-copy{color:var(--sub);font-size:10px}
+.top-button{
+  position:fixed;right:20px;bottom:20px;width:45px;height:45px;
+  border:1px solid var(--line);border-radius:50%;background:white;
+  color:#6c9b83;box-shadow:var(--shadow);font-size:19px;
+  display:none;z-index:30
 }
+.top-button.visible{display:block}
 
-.footer-links {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:18px;
-  margin:17px 0;
-  font-size:11px;
-  color:#858596;
-}
-
-.footer-links a:hover { color:var(--green); }
-
-.footer-copy {
-  color:var(--sub);
-  font-size:10px;
-}
-
-/* ページ上部へ */
-.top-button {
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  width:45px;
-  height:45px;
-  border:1px solid var(--line);
-  border-radius:50%;
-  background:white;
-  color:#6c9b83;
-  box-shadow:var(--shadow);
-  font-size:19px;
-  display:none;
-  z-index:30;
-}
-
-.top-button.visible { display:block; }
-
-@media(max-width:760px) {
-  .container { width:calc(100% - 30px); }
-
-  .header-inner {
-    min-height:68px;
-    flex-wrap:wrap;
-    padding:10px 0;
+@media(max-width:760px){
+  .container{width:calc(100% - 30px)}
+  .header-inner{min-height:68px;flex-wrap:wrap;padding:10px 0}
+  .menu-button{display:block}
+  .nav{
+    display:none;width:100%;flex-direction:column;
+    align-items:stretch;gap:0;padding:5px 0 10px
   }
-
-  .menu-button { display:block; }
-
-  .nav {
-    display:none;
-    width:100%;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:5px 0 10px;
-  }
-
-  .nav.open { display:flex; }
-
-  .nav a {
-    padding:11px 5px;
-    border-top:1px solid var(--line);
-  }
-
-  .hero {
-    margin-top:18px;
-    min-height:300px;
-    padding:35px 25px;
-    border-radius:24px;
-  }
-
-  .hero::before { right:-120px; }
-
-  .section { margin-top:42px; }
-
-  .section-title { font-size:19px; }
-
-  .quick-grid { grid-template-columns:repeat(2,1fr); }
-
-  .site-grid,.company-grid,.info-grid {
-    grid-template-columns:1fr;
-  }
-
-  .site-card { min-height:91px;padding:16px; }
-
-  .news-item {
-    grid-template-columns:1fr;
-    gap:3px;
-  }
-
-  .panel { padding:16px 18px; }
-
-  .section-en { display:none; }
+  .nav.open{display:flex}
+  .nav a{padding:11px 5px;border-top:1px solid var(--line)}
+  .hero{margin-top:18px;min-height:300px;padding:35px 25px;border-radius:24px}
+  .hero::before{right:-120px}
+  .section{margin-top:42px}
+  .section-title{font-size:19px}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .site-grid,.company-grid,.info-grid{grid-template-columns:1fr}
+  .site-card{min-height:91px;padding:16px}
+  .news-item{grid-template-columns:1fr;gap:3px}
+  .panel{padding:16px 18px}
+  .section-en{display:none}
+  .money-grid{grid-template-columns:1fr}
+  .money-panel{padding:17px}
+  .money-actions{align-items:stretch}
+  .money-button{width:100%}
+  .money-field{min-width:100%}
 }
-
-@media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
-  *,*::before,*::after { transition:none!important; }
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
 }
 </style>
 </head>
@@ -651,13 +347,11 @@ main { padding-bottom:70px; }
       GATE SQUARE
       <small>OFFICIAL PORTAL</small>
     </a>
-
-    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav">
-      メニュー
-    </button>
-
+    <button class="menu-button" id="menu-button"
+      aria-expanded="false" aria-controls="main-nav">メニュー</button>
     <nav class="nav" id="main-nav">
       <a href="#sites">サイト一覧</a>
+      <a href="#money-center">貯金・貸付</a>
       <a href="#news">お知らせ</a>
       <a href="#company">会社情報</a>
       <a href="#business">事業内容</a>
@@ -679,6 +373,68 @@ main { padding-bottom:70px; }
       <div class="hero-actions">
         <a class="primary-button" href="#sites">サービスを利用する　›</a>
         <a class="secondary-button" href="#news">最新のお知らせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 貯金・貸付サービス -->
+  <section class="section" id="money-center">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">貯金・貸付サービス</h2>
+        <p class="section-description">
+          STOCK POINTの貯金状況と貸付可能資金を確認できます。
+        </p>
+      </div>
+      <span class="section-en">SAVINGS &amp; LOAN</span>
+    </div>
+
+    <div class="money-panel">
+      <div class="money-grid">
+        <div class="money-card fund">
+          <div class="money-label">貸付可能資金（GATE SQUARE）</div>
+          <div class="money-value" id="loan-fund-value">2,000,000</div>
+          <span class="money-unit">ポイント</span>
+          <div class="money-note">利用者への貸付に使用する資金</div>
+        </div>
+
+        <div class="money-card">
+          <div class="money-label">自動貯金率</div>
+          <div class="money-value">1<span class="money-unit">%</span></div>
+          <div class="money-note">自動貯金ルールの表示</div>
+        </div>
+
+        <div class="money-card">
+          <div class="money-label">あなたの貯金残高</div>
+          <div class="money-value" id="my-savings-value">ログイン後に表示</div>
+          <span class="money-unit">ポイント</span>
+          <div class="money-note">通常ポイントとは別に管理される貯金</div>
+        </div>
+      </div>
+
+      <div class="money-actions">
+        <div class="money-field">
+          <label for="loan-amount">借入希望額（1,000～100,000ポイント）</label>
+          <input id="loan-amount" type="number" min="1000"
+            max="100000" step="1000" placeholder="例：50000">
+        </div>
+        <button class="money-button" id="loan-request-button" type="button">
+          この資金から借りる
+        </button>
+        <button class="money-button secondary" id="money-refresh-button" type="button">
+          残高を更新
+        </button>
+      </div>
+
+      <div class="money-message" id="money-message" role="status">
+        STOCK POINTと同じアカウントでログインしてください。
+      </div>
+
+      <div class="money-loans">
+        <h3>あなたの借入状況</h3>
+        <div id="my-loans-list" class="loan-empty">
+          ログイン後に借入状況を表示します。
+        </div>
       </div>
     </div>
   </section>
@@ -726,15 +482,9 @@ main { padding-bottom:70px; }
 
     <div class="site-tools">
       <div class="search-wrap">
-        <input
-          class="search-input"
-          id="site-search"
-          type="search"
-          placeholder="サイト名・サービス名で検索..."
-          aria-label="サイトを検索"
-        >
+        <input class="search-input" id="site-search" type="search"
+          placeholder="サイト名・サービス名で検索..." aria-label="サイトを検索">
       </div>
-
       <div class="category-buttons" aria-label="カテゴリ絞り込み">
         <button class="category-button active" data-category="all">すべて</button>
         <button class="category-button" data-category="learning">学習</button>
@@ -745,9 +495,8 @@ main { padding-bottom:70px; }
     </div>
 
     <div class="site-grid" id="site-grid">
-
       <a class="site-card" href="https://itzy2.github.io/kabu/"
-         data-category="game" data-search="stockpoint ストックポイント 株式 株 投資 ゲーム">
+        data-category="game" data-search="stockpoint ストックポイント 株式 株 投資 ゲーム">
         <span class="site-mark mint">SP</span>
         <span class="site-info">
           <span class="site-name">STOCKPOINT</span>
@@ -757,7 +506,7 @@ main { padding-bottom:70px; }
       </a>
 
       <a class="site-card" href="https://itzy2.github.io/test/"
-         data-category="learning" data-search="orbis test オルビステスト 試験 テスト CBT">
+        data-category="learning" data-search="orbis test オルビステスト 試験 テスト CBT">
         <span class="site-mark pink">OT</span>
         <span class="site-info">
           <span class="site-name">ORBiS TEST</span>
@@ -767,7 +516,7 @@ main { padding-bottom:70px; }
       </a>
 
       <a class="site-card" href="https://itzy2.github.io/tango/"
-         data-category="learning" data-search="tango タンゴ 英単語 英語 学習">
+        data-category="learning" data-search="tango タンゴ 英単語 英語 学習">
         <span class="site-mark purple">TG</span>
         <span class="site-info">
           <span class="site-name">TANGO</span>
@@ -777,7 +526,7 @@ main { padding-bottom:70px; }
       </a>
 
       <a class="site-card" href="https://itzy2.github.io/gatesquare_Official/"
-         data-category="member" data-search="gate square 予約 予約システム スケジュール">
+        data-category="member" data-search="gate square 予約 予約システム スケジュール">
         <span class="site-mark blue">GS</span>
         <span class="site-info">
           <span class="site-name">GATE SQUARE 予約システム</span>
@@ -787,7 +536,7 @@ main { padding-bottom:70px; }
       </a>
 
       <a class="site-card" href="https://itzy2.github.io/gatemessage/"
-         data-category="communication" data-search="gate message メッセージ チャット 交流">
+        data-category="communication" data-search="gate message メッセージ チャット 交流">
         <span class="site-mark yellow">GM</span>
         <span class="site-info">
           <span class="site-name">GATE MESSAGE</span>
@@ -797,7 +546,7 @@ main { padding-bottom:70px; }
       </a>
 
       <a class="site-card" href="https://itzy2.github.io/mymenu.html"
-         data-category="member" data-search="my menu マイメニュー 会員 アカウント 情報">
+        data-category="member" data-search="my menu マイメニュー 会員 アカウント 情報">
         <span class="site-mark gray">MY</span>
         <span class="site-info">
           <span class="site-name">MY MENU</span>
@@ -805,7 +554,6 @@ main { padding-bottom:70px; }
         </span>
         <span class="site-arrow">›</span>
       </a>
-
     </div>
 
     <div class="no-results" id="no-results">
@@ -821,7 +569,6 @@ main { padding-bottom:70px; }
       </div>
       <span class="section-en">NEWS</span>
     </div>
-
     <div class="panel">
       <div id="news-list">
         <div class="empty">お知らせを読み込んでいます。</div>
@@ -867,7 +614,6 @@ main { padding-bottom:70px; }
       </div>
       <span class="section-en">BUSINESS</span>
     </div>
-
     <div class="info-grid" id="business-list">
       <article class="info-card">
         <h3>デジタルサービスの企画・運営</h3>
@@ -884,7 +630,6 @@ main { padding-bottom:70px; }
       </div>
       <span class="section-en">SERVICES</span>
     </div>
-
     <div class="info-grid" id="service-list">
       <article class="info-card">
         <h3>オンラインサービス</h3>
@@ -898,24 +643,23 @@ main { padding-bottom:70px; }
 <footer class="footer">
   <div class="footer-logo">GATE SQUARE</div>
   <div class="footer-en">OFFICIAL PORTAL SITE</div>
-
   <div class="footer-links">
     <a href="#sites">サイト一覧</a>
+    <a href="#money-center">貯金・貸付</a>
     <a href="#news">お知らせ</a>
     <a href="#company">会社情報</a>
     <a href="#business">事業内容</a>
     <a href="#services">サービス</a>
   </div>
-
   <div class="footer-copy">© 2026 GATE SQUARE. All Rights Reserved.</div>
 </footer>
 
 <button class="top-button" id="top-button" aria-label="ページ上部へ戻る">↑</button>
 
 <script>
-/* --------------------------------
+/* ==========================================
    Supabase設定
--------------------------------- */
+========================================== */
 const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
@@ -924,9 +668,9 @@ const db = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-/* --------------------------------
+/* ==========================================
    サイト検索・カテゴリ
--------------------------------- */
+========================================== */
 const searchInput = document.getElementById("site-search");
 const siteCards = [...document.querySelectorAll(".site-card")];
 const categoryButtons = [...document.querySelectorAll(".category-button")];
@@ -971,9 +715,9 @@ categoryButtons.forEach(button => {
   });
 });
 
-/* --------------------------------
+/* ==========================================
    スマートフォンメニュー
--------------------------------- */
+========================================== */
 const menuButton = document.getElementById("menu-button");
 const nav = document.getElementById("main-nav");
 
@@ -989,9 +733,9 @@ nav.querySelectorAll("a").forEach(link => {
   });
 });
 
-/* --------------------------------
-   ページ上部へ戻るボタン
--------------------------------- */
+/* ==========================================
+   ページ上部へ戻る
+========================================== */
 const topButton = document.getElementById("top-button");
 
 window.addEventListener("scroll", () => {
@@ -1002,18 +746,13 @@ topButton.addEventListener("click", () => {
   window.scrollTo({ top:0, behavior:"smooth" });
 });
 
-/* --------------------------------
+/* ==========================================
    共通表示処理
--------------------------------- */
+========================================== */
 function setText(id, value) {
   const element = document.getElementById(id);
 
-  if (
-    element &&
-    value !== undefined &&
-    value !== null &&
-    value !== ""
-  ) {
+  if (element && value !== undefined && value !== null && value !== "") {
     element.textContent = value;
   }
 }
@@ -1025,9 +764,9 @@ function getArray(value) {
   return [];
 }
 
-/* --------------------------------
+/* ==========================================
    お知らせ
--------------------------------- */
+========================================== */
 function renderNews(items) {
   const container = document.getElementById("news-list");
   container.replaceChildren();
@@ -1075,9 +814,9 @@ function renderNews(items) {
   });
 }
 
-/* --------------------------------
+/* ==========================================
    事業・サービス情報
--------------------------------- */
+========================================== */
 function renderCards(containerId, items, defaultTitle, defaultDescription) {
   const container = document.getElementById(containerId);
   container.replaceChildren();
@@ -1103,9 +842,9 @@ function renderCards(containerId, items, defaultTitle, defaultDescription) {
   });
 }
 
-/* --------------------------------
+/* ==========================================
    Supabaseからポータル情報を取得
--------------------------------- */
+========================================== */
 async function loadPortal() {
   try {
     const [newsResult, contentResult] = await Promise.all([
@@ -1136,47 +875,29 @@ async function loadPortal() {
       contents[row.content_key] = row.content_value || {};
     });
 
-    /* バナー・トップ */
     const banner =
-      contents.banner ||
-      contents.hero ||
-      contents.top ||
-      {};
+      contents.banner || contents.hero || contents.top || {};
 
-    setText(
-      "hero-title",
-      banner.title || banner.hero_title
-    );
-
+    setText("hero-title", banner.title || banner.hero_title);
     setText(
       "hero-description",
-      banner.description ||
-      banner.subtitle ||
-      banner.hero_description
+      banner.description || banner.subtitle || banner.hero_description
     );
 
-    /* 会社情報 */
     const company = contents.company || {};
 
-    setText(
-      "company-name",
-      company.name || company.company_name
-    );
-
+    setText("company-name", company.name || company.company_name);
     setText("company-representative", company.representative);
     setText("company-address", company.address);
-
     setText(
       "company-date",
       company.established || company.establishment_date
     );
-
     setText(
       "company-message",
       company.description || company.message
     );
 
-    /* 事業内容 */
     renderCards(
       "business-list",
       getArray(contents.businesses || contents.business),
@@ -1184,7 +905,6 @@ async function loadPortal() {
       "オンラインサービスや各種システムの企画・開発・運営を行っています。"
     );
 
-    /* サービス */
     renderCards(
       "service-list",
       getArray(contents.services),
@@ -1198,8 +918,224 @@ async function loadPortal() {
   }
 }
 
-loadPortal();
-</script>
+/* ==========================================
+   貯金・貸付センター
+========================================== */
+const LOAN_MAX_AMOUNT = 100000;
 
+const moneyMessage = document.getElementById("money-message");
+const loanRequestButton = document.getElementById("loan-request-button");
+const moneyRefreshButton = document.getElementById("money-refresh-button");
+const loanAmountInput = document.getElementById("loan-amount");
+
+function formatPoints(value) {
+  const number = Number(value || 0);
+  return Number.isFinite(number)
+    ? Math.floor(number).toLocaleString("ja-JP")
+    : "0";
+}
+
+function showMoneyMessage(message, isError = false) {
+  moneyMessage.textContent = message;
+  moneyMessage.style.color = isError ? "#c56d82" : "var(--sub)";
+}
+
+function renderMyLoans(loans) {
+  const target = document.getElementById("my-loans-list");
+  target.replaceChildren();
+
+  if (!Array.isArray(loans) || loans.length === 0) {
+    target.className = "loan-empty";
+    target.textContent = "現在、借入はありません。";
+    return;
+  }
+
+  target.className = "";
+
+  loans.forEach(loan => {
+    const row = document.createElement("div");
+    row.className = "loan-row";
+
+    const left = document.createElement("span");
+    const right = document.createElement("strong");
+
+    const state = loan.status === "repaid" ? "返済済み" : "返済待ち";
+
+    left.textContent =
+      `${state}・期限 ${loan.due_at
+        ? new Date(loan.due_at).toLocaleDateString("ja-JP")
+        : "未設定"}`;
+
+    right.textContent = `${formatPoints(loan.repayment_amount)} pt`;
+
+    row.append(left, right);
+
+    if (loan.status !== "repaid") {
+      const repay = document.createElement("button");
+      repay.type = "button";
+      repay.className = "money-button secondary";
+      repay.textContent = "返済する";
+      repay.addEventListener("click", () => repayLoan(loan.id));
+      row.appendChild(repay);
+    }
+
+    target.appendChild(row);
+  });
+}
+
+/* 貯金残高と貸付資金を取得 */
+async function refreshMoneyCenter() {
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
+  if (sessionError || !sessionData?.session) {
+    document.getElementById("my-savings-value").textContent =
+      "ログインしてください";
+
+    renderMyLoans([]);
+
+    showMoneyMessage(
+      "STOCK POINTと同じアカウントでログインすると、貯金残高と借入状況を確認できます。"
+    );
+    return;
+  }
+
+  showMoneyMessage("残高を読み込んでいます…");
+
+  const { data, error } = await db.rpc("get_portal_money_status");
+
+  if (error) {
+    console.error("貯金・貸付情報取得エラー:", error);
+    showMoneyMessage(
+      "情報を取得できません。Supabaseの貸付用SQLを確認してください。",
+      true
+    );
+    return;
+  }
+
+  const result = typeof data === "string" ? JSON.parse(data) : (data || {});
+
+  document.getElementById("loan-fund-value").textContent =
+    formatPoints(result.loan_fund_balance);
+
+  document.getElementById("my-savings-value").textContent =
+    formatPoints(result.savings_balance);
+
+  renderMyLoans(result.loans || []);
+
+  showMoneyMessage("最新の貯金残高・貸付可能資金を表示しています。");
+}
+
+/* 借入申請 */
+async function requestLoan() {
+  const amount = Number(loanAmountInput.value);
+
+  if (
+    !Number.isInteger(amount) ||
+    amount < 1000 ||
+    amount > LOAN_MAX_AMOUNT ||
+    amount % 1000 !== 0
+  ) {
+    showMoneyMessage(
+      "借入額は1,000～100,000ポイントの範囲で、1,000ポイント単位で入力してください。",
+      true
+    );
+    return;
+  }
+
+  if (!confirm(
+    `${formatPoints(amount)}ポイントを借りますか？\n利息は5%、返済期限は7日です。`
+  )) {
+    return;
+  }
+
+  loanRequestButton.disabled = true;
+  showMoneyMessage("借入を処理しています…");
+
+  try {
+    const { data, error } = await db.rpc(
+      "request_portal_loan",
+      { p_amount: amount }
+    );
+
+    if (error) throw error;
+
+    const result =
+      typeof data === "string" ? JSON.parse(data) : (data || {});
+
+    if (result.success === false) {
+      throw new Error(result.message || "借入できませんでした。");
+    }
+
+    loanAmountInput.value = "";
+
+    showMoneyMessage(
+      result.message ||
+      `${formatPoints(amount)}ポイントの借入が完了しました。`
+    );
+
+    await refreshMoneyCenter();
+
+  } catch (error) {
+    console.error("借入エラー:", error);
+    showMoneyMessage(
+      error.message || "借入に失敗しました。ログイン状態と貸付資金をご確認ください。",
+      true
+    );
+  } finally {
+    loanRequestButton.disabled = false;
+  }
+}
+
+/* 返済処理 */
+async function repayLoan(loanId) {
+  if (!confirm(
+    "この借入を返済しますか？返済額が通常ポイントから引き落とされます。"
+  )) {
+    return;
+  }
+
+  showMoneyMessage("返済を処理しています…");
+
+  try {
+    const { data, error } = await db.rpc(
+      "repay_portal_loan",
+      { p_loan_id: loanId }
+    );
+
+    if (error) throw error;
+
+    const result =
+      typeof data === "string" ? JSON.parse(data) : (data || {});
+
+    if (result.success === false) {
+      throw new Error(result.message || "返済できませんでした。");
+    }
+
+    showMoneyMessage(result.message || "返済が完了しました。");
+    await refreshMoneyCenter();
+
+  } catch (error) {
+    console.error("返済エラー:", error);
+    showMoneyMessage(
+      error.message || "返済に失敗しました。通常ポイント残高をご確認ください。",
+      true
+    );
+  }
+}
+
+loanRequestButton.addEventListener("click", requestLoan);
+moneyRefreshButton.addEventListener("click", refreshMoneyCenter);
+
+/* ログイン状態が変わったら表示を更新 */
+db.auth.onAuthStateChange(() => {
+  refreshMoneyCenter();
+});
+
+/* 初期読み込み */
+loadPortal();
+refreshMoneyCenter();
+
+</script>
 </body>
 </html>
