@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#eef3ff">
 <meta name="description" content="2年間仲良しテイクプログラム">
 <title>2年間仲良しテイクプログラム</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -95,6 +96,16 @@ textarea{min-height:110px;resize:vertical}
   z-index:10;background:#29344c;color:white;padding:12px 18px;
   border-radius:12px;max-width:90%;box-shadow:var(--shadow);font-size:13px
 }
+.profile-name{
+  background:#f7f9ff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px 15px;
+  font-size:18px;
+  font-weight:800;
+  margin:8px 0 15px;
+  overflow-wrap:anywhere;
+}
 @media(max-width:700px){
   .app{padding:12px}
   .card{padding:17px;border-radius:18px}
@@ -170,32 +181,36 @@ textarea{min-height:110px;resize:vertical}
     </div>
   </section>
 
-  <section class="card">
+  <!-- プロフィール -->
+  <section class="card" id="profileSection">
     <h2>あなたのプロフィール</h2>
 
-    <p>現在の表示名：
-      <strong id="myName">---</strong>
-    </p>
+    <label>現在の表示名</label>
+    <div class="profile-name" id="myName">---</div>
+
+    <label for="profileNameInput">新しい名前に変更</label>
+    <input
+      id="profileNameInput"
+      type="text"
+      maxlength="30"
+      placeholder="新しい表示名を入力"
+    >
+
+    <button class="btn block" id="saveProfileNameBtn">
+      名前を変更して保存
+    </button>
+
+    <div id="profileNameMessage"></div>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
 
     <p>友達コード：
       <strong id="myCode">---</strong>
     </p>
 
-    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-
-    <h3>表示名を変更する</h3>
-    <p class="muted">
-      好きな名前に変更できます。変更した名前はSupabaseに保存され、別の端末にも反映されます。
-    </p>
-
-    <label for="newDisplayName">新しい表示名</label>
-    <input id="newDisplayName" type="text" maxlength="30" placeholder="例：板頭由宇">
-
-    <button class="btn block" id="changeNameBtn">表示名を変更する</button>
-    <div id="nameChangeMessage"></div>
-
-    <div style="height:12px"></div>
-    <button class="btn secondary smallbtn" id="copyCodeBtn">友達コードをコピー</button>
+    <button class="btn secondary smallbtn" id="copyCodeBtn">
+      友達コードをコピー
+    </button>
   </section>
 
   <section class="card">
@@ -228,7 +243,6 @@ textarea{min-height:110px;resize:vertical}
 
     <section class="card">
       <h2>今日のミッション</h2>
-
       <p class="muted" id="todayDate"></p>
 
       <div class="mission">
@@ -268,7 +282,7 @@ textarea{min-height:110px;resize:vertical}
 
 <script>
 /* =========================================
-   SUPABASE接続
+   SUPABASE
 ========================================= */
 
 const SUPABASE_URL =
@@ -277,7 +291,7 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
 "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
-const db = window.supabase.createClient(
+const db=window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
@@ -286,21 +300,21 @@ const db = window.supabase.createClient(
    基本設定
 ========================================= */
 
-const START_DATE = "2026-12-07";
-const END_DATE = "2028-12-06";
-const TOTAL_DAYS = 731;
+const START_DATE="2026-12-07";
+const END_DATE="2028-12-06";
+const TOTAL_DAYS=731;
 
-let currentUser = null;
-let myProfile = null;
-let selectedFriendship = null;
-let selectedFriend = null;
-let todayMission = null;
-let allFriendships = [];
+let currentUser=null;
+let myProfile=null;
+let selectedFriendship=null;
+let selectedFriend=null;
+let todayMission=null;
+let allFriendships=[];
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
+  return String(value??"").replace(/[&<>"']/g,c=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -309,20 +323,19 @@ function escapeHTML(value) {
   })[c]);
 }
 
+/* 表示名はプロフィールを最優先 */
 function getUserDisplayName(profile,user) {
-  const metadata = user?.user_metadata || {};
-
-  const candidates = [
+  const candidates=[
     profile?.display_name,
-    metadata.display_name,
-    metadata.full_name,
-    metadata.name,
+    user?.user_metadata?.display_name,
+    user?.user_metadata?.full_name,
+    user?.user_metadata?.name,
     user?.email?.split("@")[0]
   ];
 
-  for (const candidate of candidates) {
-    if (typeof candidate === "string" && candidate.trim()) {
-      return candidate.trim();
+  for(const value of candidates) {
+    if(typeof value==="string"&&value.trim()) {
+      return value.trim();
     }
   }
 
@@ -330,37 +343,37 @@ function getUserDisplayName(profile,user) {
 }
 
 function showMessage(text) {
-  const el = $("message");
-  el.textContent = text;
+  const el=$("message");
+  el.textContent=text;
   el.classList.remove("hidden");
 
   clearTimeout(showMessage.timer);
 
-  showMessage.timer = setTimeout(() => {
+  showMessage.timer=setTimeout(()=>{
     el.classList.add("hidden");
   },2800);
 }
 
 function showError(target,text) {
-  $(target).innerHTML =
-    '<div class="error">' + escapeHTML(text) + '</div>';
+  $(target).innerHTML=
+    '<div class="error">'+escapeHTML(text)+'</div>';
 }
 
-function localDateString(date = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-CA",{
+function localDateString(date=new Date()) {
+  const parts=new Intl.DateTimeFormat("en-CA",{
     timeZone:"Asia/Tokyo",
     year:"numeric",
     month:"2-digit",
     day:"2-digit"
   }).formatToParts(date);
 
-  const get = type => parts.find(p=>p.type===type).value;
+  const get=type=>parts.find(p=>p.type===type).value;
 
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
 function dateToUTC(s) {
-  const [y,m,d] = s.split("-").map(Number);
+  const [y,m,d]=s.split("-").map(Number);
   return new Date(Date.UTC(y,m-1,d));
 }
 
@@ -371,9 +384,9 @@ function dayNumber(s) {
 }
 
 function getProgramDay() {
-  const today = localDateString();
+  const today=localDateString();
 
-  if (today < START_DATE) return 0;
+  if(today<START_DATE)return 0;
 
   return dayNumber(today);
 }
@@ -389,7 +402,7 @@ function formatDate(s) {
 }
 
 function getWeekStart(s) {
-  const d = dateToUTC(s);
+  const d=dateToUTC(s);
 
   d.setUTCDate(
     d.getUTCDate()-(d.getUTCDay()+6)%7
@@ -399,14 +412,11 @@ function getWeekStart(s) {
 }
 
 /* =========================================
-   ミッション1000種類
+   1000ミッション
 ========================================= */
 
-const missionCategories = [
-{
-name:"オルビステスト・CBT",
-count:150,
-tasks:[
+const missionCategories=[
+{name:"オルビステスト・CBT",count:150,tasks:[
 "オルビステストの問題を一緒に解き、考え方を説明し合う",
 "同じ範囲の問題を解いて、間違えた理由を共有する",
 "制限時間を決めて模擬テストに挑戦する",
@@ -417,12 +427,8 @@ tasks:[
 "正解だけでなく解き方の違いを比べる",
 "テストの目標点と学習計画を相談する",
 "学習後に理解できたことを3つ共有する"
-]
-},
-{
-name:"STOCK POINT・株式ゲーム",
-count:120,
-tasks:[
+]},
+{name:"STOCK POINT・株式ゲーム",count:120,tasks:[
 "STOCK POINTで同じ銘柄の値動きを確認して感想を共有する",
 "気になる企業を一社選び、選んだ理由を説明する",
 "仮想ポイントの使い方を相談して作戦を立てる",
@@ -433,12 +439,8 @@ tasks:[
 "リスクを抑える取引ルールを一緒に決める",
 "企業の事業内容を調べて紹介する",
 "ゲーム内の目標を決めて達成を目指す"
-]
-},
-{
-name:"楽しいゲーム・クイズ",
-count:180,
-tasks:[
+]},
+{name:"楽しいゲーム・クイズ",count:180,tasks:[
 "お互いに3択クイズを5問出し合う",
 "しりとりをテーマ限定で10回続ける",
 "同じお題で絵や文章を作って見せ合う",
@@ -449,12 +451,8 @@ tasks:[
 "同じ写真や風景を見て感想を伝え合う",
 "架空の旅行プランを一緒に考える",
 "今日の面白かった出来事を一つ共有する"
-]
-},
-{
-name:"学習・勉強",
-count:120,
-tasks:[
+]},
+{name:"学習・勉強",count:120,tasks:[
 "同じ学習テーマを15分勉強して成果を共有する",
 "英単語を10個ずつ出題し合う",
 "数学の問題を一問選び、解き方を説明する",
@@ -465,12 +463,8 @@ tasks:[
 "学習時間の目標を決めて報告し合う",
 "お互いに小テストを作って解く",
 "一週間の勉強成果を振り返る"
-]
-},
-{
-name:"信頼回復・反省",
-count:120,
-tasks:[
+]},
+{name:"信頼回復・反省",count:120,tasks:[
 "相手の立場から考えたことを文章にして伝える",
 "過去の行動で改善できることを一つ考える",
 "相手にしてほしくないことを尊重する約束を確認する",
@@ -481,12 +475,8 @@ tasks:[
 "相手のペースを尊重する方法を考える",
 "誤解が起きたときの確認方法を決める",
 "信頼を積み重ねるための小さな行動を決める"
-]
-},
-{
-name:"コミュニケーション",
-count:100,
-tasks:[
+]},
+{name:"コミュニケーション",count:100,tasks:[
 "相手の近況を一つ質問し、丁寧に話を聞く",
 "今日の出来事を短く共有する",
 "相手の話から気になったことを一つ質問する",
@@ -497,12 +487,8 @@ tasks:[
 "返事を急かさず相手の都合を尊重する",
 "最近うれしかったことを共有する",
 "相手の考えを一度言い換えて確認する"
-]
-},
-{
-name:"約束・責任",
-count:80,
-tasks:[
+]},
+{name:"約束・責任",count:80,tasks:[
 "今日決めた小さな約束を守る",
 "返信できないときの伝え方を考える",
 "時間を守るための工夫を一つ決める",
@@ -513,12 +499,8 @@ tasks:[
 "決めたルールを一つ見直す",
 "途中で投げ出さず最後まで取り組む",
 "自分の行動を振り返って報告する"
-]
-},
-{
-name:"自分磨き",
-count:80,
-tasks:[
+]},
+{name:"自分磨き",count:80,tasks:[
 "自分の長所を3つ書き出す",
 "直したい習慣を一つ決めて行動する",
 "10分間の運動やストレッチをする",
@@ -529,12 +511,8 @@ tasks:[
 "自分の目標を具体的な言葉にする",
 "睡眠や生活リズムを見直す",
 "今日できたことを3つ記録する"
-]
-},
-{
-name:"共同チャレンジ",
-count:50,
-tasks:[
+]},
+{name:"共同チャレンジ",count:50,tasks:[
 "二人で一週間の共通目標を決める",
 "同じテーマについて調べて発表し合う",
 "二人でクイズ大会を企画する",
@@ -545,8 +523,7 @@ tasks:[
 "二人の成長記録を振り返る",
 "次の一か月の目標を相談する",
 "達成したいことを一つ決めて協力する"
-]
-}
+]}
 ];
 
 const variations=[
@@ -634,7 +611,7 @@ function getMissionForToday(id) {
 }
 
 /* =========================================
-   ログイン・新規登録
+   ログイン
 ========================================= */
 
 $("loginBtn").addEventListener("click",login);
@@ -687,9 +664,7 @@ async function signup() {
   const {data,error}=await db.auth.signUp({
     email,
     password,
-    options:{
-      data:{display_name}
-    }
+    options:{data:{display_name}}
   });
 
   if(error)return showError("authError",error.message);
@@ -722,7 +697,7 @@ $("topActions").addEventListener("click",e=>{
 });
 
 /* =========================================
-   プロフィール管理
+   プロフィール取得
 ========================================= */
 
 async function ensureProfile(user) {
@@ -734,17 +709,15 @@ async function ensureProfile(user) {
 
   if(error)throw error;
 
-  if(profile) {
-    return profile;
-  }
+  if(profile)return profile;
 
   const metadata=user.user_metadata||{};
 
   const name=
-    metadata.display_name ||
-    metadata.full_name ||
-    metadata.name ||
-    user.email?.split("@")[0] ||
+    metadata.display_name||
+    metadata.full_name||
+    metadata.name||
+    user.email?.split("@")[0]||
     "名前未設定";
 
   const code=crypto.randomUUID()
@@ -767,51 +740,57 @@ async function ensureProfile(user) {
   return created;
 }
 
+/* =========================================
+   プロフィール画面表示
+========================================= */
+
 function renderMyProfile() {
   if(!myProfile||!currentUser)return;
 
   const name=getUserDisplayName(myProfile,currentUser);
 
-  $("greeting").textContent="こんにちは！"+name+"さん";
   $("myName").textContent=name;
+  $("profileNameInput").value=name;
   $("myCode").textContent=myProfile.friend_code||"未発行";
-  $("newDisplayName").value=name;
+
+  $("greeting").textContent="こんにちは！"+name+"さん";
 }
 
-/* 表示名変更 */
-$("changeNameBtn").addEventListener(
+/* =========================================
+   プロフィールの名前を保存
+========================================= */
+
+$("saveProfileNameBtn").addEventListener(
   "click",
-  changeDisplayName
+  saveProfileName
 );
 
-async function changeDisplayName() {
-  $("nameChangeMessage").innerHTML="";
+async function saveProfileName() {
+  $("profileNameMessage").innerHTML="";
 
-  const newName=$("newDisplayName").value.trim();
+  const newName=$("profileNameInput").value.trim();
 
   if(!newName) {
     return showError(
-      "nameChangeMessage",
-      "新しい表示名を入力してください。"
+      "profileNameMessage",
+      "名前を入力してください。"
     );
   }
 
   if(newName.length>30) {
     return showError(
-      "nameChangeMessage",
-      "表示名は30文字以内にしてください。"
+      "profileNameMessage",
+      "名前は30文字以内にしてください。"
     );
   }
 
-  $("changeNameBtn").disabled=true;
-  $("changeNameBtn").textContent="保存中...";
+  $("saveProfileNameBtn").disabled=true;
+  $("saveProfileNameBtn").textContent="保存中...";
 
   try {
     const {data,error}=await db
       .from("friend_profiles")
-      .update({
-        display_name:newName
-      })
+      .update({display_name:newName})
       .eq("user_id",currentUser.id)
       .select("*")
       .single();
@@ -820,48 +799,40 @@ async function changeDisplayName() {
 
     myProfile=data;
 
-    const {error:metadataError}=await db.auth.updateUser({
-      data:{
-        display_name:newName
-      }
+    const {error:authError}=await db.auth.updateUser({
+      data:{display_name:newName}
     });
 
-    if(metadataError) {
-      console.warn(
-        "Auth metadata update:",
-        metadataError.message
-      );
+    if(authError) {
+      console.warn("Auth metadata update:",authError.message);
     }
 
     renderMyProfile();
 
-    $("nameChangeMessage").innerHTML=
-      '<div class="success">表示名を「'+
+    $("profileNameMessage").innerHTML=
+      '<div class="success">名前を「'+
       escapeHTML(newName)+
       '」に変更しました。</div>';
 
-    showMessage("表示名を変更しました。");
+    showMessage("プロフィールの名前を変更しました。");
 
     await loadFriendships();
 
-    if(selectedFriendship&&selectedFriend) {
-      $("selectedFriendLabel").textContent=
-        getUserDisplayName(selectedFriend,null)+
-        "さんとのプログラム";
-    }
-
   } catch(error) {
     showError(
-      "nameChangeMessage",
-      "表示名を変更できませんでした："+error.message
+      "profileNameMessage",
+      "保存できませんでした："+error.message
     );
   } finally {
-    $("changeNameBtn").disabled=false;
-    $("changeNameBtn").textContent="表示名を変更する";
+    $("saveProfileNameBtn").disabled=false;
+    $("saveProfileNameBtn").textContent="名前を変更して保存";
   }
 }
 
-/* アプリ起動 */
+/* =========================================
+   アプリ初期化
+========================================= */
+
 async function initializeApp() {
   const {data:{user},error:userError}=await db.auth.getUser();
 
@@ -886,14 +857,13 @@ async function initializeApp() {
     '<button class="btn light smallbtn" id="logoutBtn">ログアウト</button>';
 
   renderMyProfile();
-
   updateProgramDates();
 
   await loadFriendships();
 }
 
 /* =========================================
-   日数表示
+   日数
 ========================================= */
 
 function updateProgramDates() {
@@ -918,10 +888,7 @@ $("copyCodeBtn").addEventListener("click",async()=>{
   }
 });
 
-$("requestBtn").addEventListener(
-  "click",
-  sendFriendRequest
-);
+$("requestBtn").addEventListener("click",sendFriendRequest);
 
 async function sendFriendRequest() {
   $("friendMessage").innerHTML="";
@@ -992,7 +959,7 @@ async function sendFriendRequest() {
 }
 
 /* =========================================
-   友達一覧・申請
+   友達一覧
 ========================================= */
 
 async function loadFriendships() {
@@ -1197,23 +1164,15 @@ async function loadDailyProgram() {
     `プログラム ${day}日目 / ${TOTAL_DAYS}日`;
 
   if(day<1) {
-    $("missionTitle").textContent=
-      "12月7日からスタートします";
-
-    $("missionDescription").textContent=
-      "開始日まで準備を進めましょう。";
-
+    $("missionTitle").textContent="12月7日からスタートします";
+    $("missionDescription").textContent="開始日まで準備を進めましょう。";
     $("completeBtn").disabled=true;
     return;
   }
 
   if(day>TOTAL_DAYS) {
-    $("missionTitle").textContent=
-      "2年間のプログラムが終了しました";
-
-    $("missionDescription").textContent=
-      "これまでの取り組みを振り返りましょう。";
-
+    $("missionTitle").textContent="2年間のプログラムが終了しました";
+    $("missionDescription").textContent="これまでの取り組みを振り返りましょう。";
     $("completeBtn").disabled=true;
     return;
   }
@@ -1241,18 +1200,13 @@ async function loadDailyProgram() {
     r=>r.user_id===selectedFriend.user_id
   );
 
-  $("myTodayStatus").textContent=
-    myDone?"達成！":"未達成";
-
-  $("friendTodayStatus").textContent=
-    friendDone?"達成！":"未達成";
+  $("myTodayStatus").textContent=myDone?"達成！":"未達成";
+  $("friendTodayStatus").textContent=friendDone?"達成！":"未達成";
 
   $("completeBtn").disabled=myDone;
 
   $("completeBtn").textContent=
-    myDone
-      ?"今日は達成済みです"
-      :"今日のミッションを達成した";
+    myDone?"今日は達成済みです":"今日のミッションを達成した";
 
   $("completionInfo").textContent=
     `あなた：${myDone?"達成済み":"未達成"} ／ 相手：${friendDone?"達成済み":"未達成"}`;
@@ -1298,10 +1252,7 @@ async function loadDailyProgram() {
   await loadReflection();
 }
 
-$("completeBtn").addEventListener(
-  "click",
-  completeMission
-);
+$("completeBtn").addEventListener("click",completeMission);
 
 async function completeMission() {
   if(!selectedFriendship||!todayMission)return;
@@ -1361,16 +1312,12 @@ async function loadReflection() {
   $("reflectionInput").value=data?.reflection||"";
 }
 
-$("saveReflectionBtn").addEventListener(
-  "click",
-  saveReflection
-);
+$("saveReflectionBtn").addEventListener("click",saveReflection);
 
 async function saveReflection() {
   if(!selectedFriendship)return;
 
   const reflection=$("reflectionInput").value.trim();
-
   const weekStart=getWeekStart(localDateString());
 
   const {error}=await db
@@ -1387,9 +1334,7 @@ async function saveReflection() {
 
   if(error) {
     $("reflectionMessage").innerHTML=
-      '<div class="error">'+
-      escapeHTML(error.message)+
-      '</div>';
+      '<div class="error">'+escapeHTML(error.message)+'</div>';
     return;
   }
 
@@ -1408,7 +1353,6 @@ async function saveReflection() {
     await initializeApp();
   }
 })();
-
 </script>
 </body>
 </html>
