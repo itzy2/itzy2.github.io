@@ -1,485 +1,425 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172554">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3ff">
+<meta name="description" content="2年間仲良しテイクプログラム">
 <title>2年間仲良しテイクプログラム</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --bg:#f4f7fc;
-  --card:#ffffff;
-  --text:#172554;
-  --sub:#64748b;
-  --blue:#315bea;
-  --border:#e2e8f0;
+  --bg:#f3f6ff;
+  --surface:#ffffff;
+  --primary:#718bdc;
+  --primary-dark:#536fc4;
+  --text:#28334b;
+  --muted:#77829a;
+  --line:#e5eaf5;
+  --blue:#eaf0ff;
+  --yellow:#fff6dc;
+  --green:#e8f7ef;
+  --pink:#fff0f2;
+  --shadow:0 8px 28px rgba(63,83,140,.08);
 }
-* {box-sizing:border-box}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial,"Noto Sans JP",sans-serif;
+  font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;
+  line-height:1.7;
 }
-header {
-  background:#172554;
-  color:white;
-  padding:22px;
-}
-.header-inner {
-  max-width:1050px;
+button,input,textarea { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none!important; }
+.app {
+  width:min(1120px,100%);
   margin:auto;
+  padding:20px;
+}
+.topbar {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:12px;
-}
-.brand {font-size:19px;font-weight:800}
-header small {color:#cbd5e1}
-main {
-  max-width:1050px;
-  margin:30px auto;
-  padding:0 16px 50px;
-}
-.card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:23px;
-  margin-bottom:18px;
-  box-shadow:0 5px 20px #0f172a08;
-}
-h1 {font-size:27px;margin:0 0 10px}
-h2 {font-size:19px;margin:0 0 17px}
-p {line-height:1.8}
-.sub {color:var(--sub);font-size:13px}
-input {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  margin:7px 0 14px;
-  font-size:15px;
-}
-button {
-  border:0;
-  padding:13px 18px;
-  background:var(--blue);
-  color:white;
-  border-radius:10px;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:4px;
-}
-button.secondary {background:#e8eefc;color:#2446aa}
-button.danger {background:#dc2626}
-button:disabled {opacity:.5;cursor:not-allowed}
-.hidden {display:none!important}
-.hero {
-  background:linear-gradient(120deg,#172554,#315bea);
-  color:white;
-  border-radius:20px;
-  padding:30px;
   margin-bottom:20px;
 }
-.hero .day {font-size:44px;font-weight:900}
-.hero .date {color:#dbeafe}
-.mission {
-  background:#eff6ff;
-  border:1px solid #bfdbfe;
-  padding:24px;
-  border-radius:15px;
-  margin:15px 0;
+.brand {
+  font-size:clamp(17px,3vw,23px);
+  font-weight:900;
+  letter-spacing:.02em;
 }
-.mission h2 {font-size:23px;line-height:1.6}
-.progress {
-  height:12px;
-  background:#e2e8f0;
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0;
+.brand small {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
 }
-.progress div {
-  height:100%;
-  width:0%;
-  background:#16a34a;
+.card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+  min-width:0;
 }
-.statgrid {
+h1,h2,h3,p { margin-top:0; }
+h1 { font-size:clamp(22px,4vw,32px); line-height:1.4; }
+h2 { font-size:20px; margin-bottom:12px; }
+h3 { font-size:16px; }
+.muted { color:var(--muted); font-size:13px; }
+.small { font-size:12px; }
+.center { text-align:center; }
+.grid {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
 }
-.stat {
-  background:#f8fafc;
-  padding:16px;
-  border-radius:12px;
-  text-align:center;
+.auth-wrap {
+  max-width:460px;
+  margin:7vh auto;
 }
-.stat strong {font-size:25px;display:block}
-.stat span {font-size:12px;color:var(--sub)}
-.item {
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:12px;
-  margin:10px 0;
+input,textarea {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:13px 14px;
+  background:#fbfcff;
+  color:var(--text);
+  outline:none;
+  margin:6px 0 13px;
+}
+input:focus,textarea:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #718bdc22;
+}
+textarea { min-height:110px; resize:vertical; }
+.btn {
+  border:0;
+  border-radius:13px;
+  padding:12px 17px;
+  font-weight:800;
+  background:var(--primary);
+  color:white;
+  transition:.15s;
+}
+.btn:hover { background:var(--primary-dark); }
+.btn:disabled { opacity:.5; cursor:not-allowed; }
+.btn.secondary {
+  background:var(--blue);
+  color:var(--primary-dark);
+}
+.btn.light {
+  background:#f1f3f8;
+  color:var(--text);
+}
+.btn.danger {
+  background:#fff0f0;
+  color:#bd5252;
+}
+.btn.block { width:100%; }
+.btn.smallbtn { padding:8px 12px; font-size:13px; }
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
 }
 .notice {
-  background:#fff7ed;
-  color:#9a3412;
-  border-radius:10px;
-  padding:13px;
+  background:var(--yellow);
+  border-radius:14px;
+  padding:13px 15px;
+  font-size:13px;
+  margin:14px 0;
+}
+.success {
+  background:var(--green);
+  border-radius:14px;
+  padding:12px 14px;
   font-size:13px;
 }
-#message {margin:12px 0;font-size:14px;white-space:pre-wrap}
-@media(max-width:600px) {
-  .statgrid {grid-template-columns:1fr}
-  .hero {padding:22px}
-  .hero .day {font-size:36px}
-  .card {padding:17px}
+.error {
+  background:var(--pink);
+  color:#a33e52;
+  border-radius:12px;
+  padding:12px;
+  margin:10px 0;
+  font-size:13px;
+}
+.stat {
+  background:#f7f9ff;
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:16px;
+}
+.stat strong {
+  display:block;
+  font-size:26px;
+  color:var(--primary-dark);
+}
+.progress {
+  height:11px;
+  background:#edf0f8;
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.progress > div {
+  height:100%;
+  background:linear-gradient(90deg,#8da5ed,#a5c5ed);
+  border-radius:20px;
+}
+.mission {
+  background:linear-gradient(135deg,#eef3ff,#f8faff);
+  border:1px solid #dfe7ff;
+  border-radius:20px;
+  padding:22px;
+}
+.mission-title {
+  font-size:clamp(19px,3vw,25px);
+  font-weight:900;
+  line-height:1.5;
+}
+.tag {
+  display:inline-block;
+  background:#e7edff;
+  color:#536fc4;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+.item {
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:14px;
+  margin:9px 0;
+  overflow-wrap:anywhere;
+}
+.item-head {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+.pill {
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:20px;
+  background:#f0f2f8;
+  font-size:11px;
+  white-space:nowrap;
+}
+.pill.done { background:var(--green); color:#28744d; }
+.pill.pending { background:var(--yellow); color:#8a6821; }
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:20px 0;
+}
+#message {
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translateX(-50%);
+  z-index:10;
+  background:#29344c;
+  color:white;
+  padding:12px 18px;
+  border-radius:12px;
+  max-width:90%;
+  box-shadow:var(--shadow);
+  font-size:13px;
+}
+@media(max-width:700px) {
+  .app { padding:12px; }
+  .card { padding:17px; border-radius:18px; }
+  .grid { grid-template-columns:1fr; gap:10px; }
+  .topbar { align-items:flex-start; }
+  .topbar .actions { justify-content:flex-end; }
+  .btn { min-height:44px; }
+  input,textarea { font-size:16px; }
+  .mission { padding:17px; }
+}
+@media(max-width:390px) {
+  .app { padding:9px; }
+  .card { padding:14px; }
+  .topbar { flex-direction:column; }
+  .topbar .actions { width:100%; }
+  .topbar .actions button { flex:1; }
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
-<div class="header-inner">
-  <div>
-    <div class="brand">GATE SQUARE</div>
-    <small>FRIENDSHIP PROGRAM</small>
-  </div>
-  <button id="logoutBtn" class="secondary hidden"
-    onclick="logout()">ログアウト</button>
+  <header class="topbar">
+    <div class="brand">
+      2年間仲良しテイクプログラム
+      <small>DAILY FRIENDSHIP CHALLENGE</small>
+    </div>
+    <div class="actions" id="topActions"></div>
+  </header>
+
+  <!-- ログイン -->
+  <section id="authView" class="auth-wrap">
+    <div class="card">
+      <div class="center">
+        <div style="font-size:42px">☀️</div>
+        <h1>2年間のチャレンジを始めよう</h1>
+        <p class="muted">毎日の小さな行動を積み重ねて、信頼と仲良し度を育てよう。</p>
+      </div>
+
+      <label>メールアドレス</label>
+      <input id="email" type="email" autocomplete="email" placeholder="メールアドレス">
+
+      <label>パスワード</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="パスワード">
+
+      <label>表示名</label>
+      <input id="displayName" type="text" maxlength="30" placeholder="あなたの名前（新規登録時）">
+
+      <button class="btn block" id="loginBtn">ログイン</button>
+      <div style="height:9px"></div>
+      <button class="btn secondary block" id="signupBtn">新規登録</button>
+      <p class="muted small" style="margin-top:15px">
+        新規登録後、確認メールが届いた場合はメール内のリンクを開いてください。
+      </p>
+      <div id="authError"></div>
+    </div>
+  </section>
+
+  <!-- メイン -->
+  <main id="mainView" class="hidden">
+    <section class="card">
+      <h1 id="greeting">こんにちは！</h1>
+      <p class="muted">今日のミッションに取り組んで、少しずつ関係を育てていきましょう。</p>
+      <div class="notice">
+        このプログラムは、相手の気持ちや都合を尊重しながら進めるものです。
+        無理な連絡や返事の催促はせず、お互いのペースを大切にしましょう。
+      </div>
+      <div class="grid">
+        <div class="stat">
+          <span class="muted">プログラム経過日数</span>
+          <strong id="elapsedDays">0日</strong>
+        </div>
+        <div class="stat">
+          <span class="muted">残り日数</span>
+          <strong id="remainingDays">731日</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>あなたのプロフィール</h2>
+      <p>表示名：<strong id="myName">---</strong></p>
+      <p>あなたの友達コード：<strong id="myCode">---</strong></p>
+      <div class="actions">
+        <button class="btn secondary smallbtn" id="copyCodeBtn">コードをコピー</button>
+      </div>
+      <p class="muted small">友達コードを相手に伝えて、友達申請を送ってもらいましょう。</p>
+    </section>
+
+    <section class="card">
+      <h2>仲良くなりたい人を選ぶ</h2>
+      <label>相手の友達コード</label>
+      <input id="friendCodeInput" maxlength="8" placeholder="例：A1B2C3D4">
+      <button class="btn block" id="requestBtn">友達申請を送る</button>
+      <div id="friendMessage"></div>
+      <div id="friendRequests"></div>
+      <div id="friendList"></div>
+    </section>
+
+    <section id="programArea" class="hidden">
+      <section class="card">
+        <h2>プログラム進捗</h2>
+        <div class="grid">
+          <div class="stat">
+            <span class="muted">今日のあなた</span>
+            <strong id="myTodayStatus">未達成</strong>
+          </div>
+          <div class="stat">
+            <span class="muted">今日の相手</span>
+            <strong id="friendTodayStatus">未達成</strong>
+          </div>
+        </div>
+        <p class="muted" id="selectedFriendLabel"></p>
+        <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+        <p class="muted" id="progressText">0 / 731日</p>
+      </section>
+
+      <section class="card">
+        <h2>今日のミッション</h2>
+        <p class="muted" id="todayDate"></p>
+        <div class="mission">
+          <span class="tag" id="missionCategory">今日のチャレンジ</span>
+          <div class="mission-title" id="missionTitle">ミッションを読み込み中...</div>
+          <p id="missionDescription" style="margin:12px 0 0"></p>
+          <p class="muted small" id="missionDay"></p>
+        </div>
+        <div style="height:13px"></div>
+        <button class="btn block" id="completeBtn">今日のミッションを達成した</button>
+        <p class="muted small" id="completionInfo"></p>
+      </section>
+
+      <section class="card">
+        <h2>今週の振り返り</h2>
+        <p class="muted">できたこと、うれしかったこと、次に改善したいことを書きましょう。</p>
+        <textarea id="reflectionInput" maxlength="2000" placeholder="今週の振り返りを入力してください"></textarea>
+        <button class="btn block" id="saveReflectionBtn">振り返りを保存</button>
+        <div id="reflectionMessage"></div>
+      </section>
+
+      <section class="card">
+        <h2>達成履歴</h2>
+        <div id="historyList"><p class="muted">履歴を読み込み中...</p></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="footer">2年間仲良しテイクプログラム</div>
 </div>
-</header>
 
-<main>
-
-<div id="message"></div>
-
-<!-- ログイン -->
-<section id="authSection" class="card">
-  <h1>2年間仲良しテイクプログラム</h1>
-  <p class="sub">
-    毎日の小さな積み重ねで、少しずつ関係を深めていく2年間。
-  </p>
-
-  <h2>ログイン</h2>
-  <input id="email" type="email" placeholder="メールアドレス">
-  <input id="password" type="password" placeholder="パスワード">
-
-  <button onclick="login()">ログイン</button>
-  <button class="secondary" onclick="signup()">新規登録</button>
-
-  <div id="signupNameArea" class="hidden">
-    <input id="displayName" placeholder="ニックネーム">
-  </div>
-
-  <p class="sub">
-    新規登録時はメール認証が必要になる場合があります。
-  </p>
-</section>
-
-<!-- プロフィール -->
-<section id="profileSection" class="card hidden">
-  <h2>あなたのプロフィール</h2>
-  <p>ニックネーム：<strong id="myName"></strong></p>
-  <p>あなたの友達コード：</p>
-  <h1 id="myCode" style="letter-spacing:5px"></h1>
-  <button class="secondary" onclick="copyCode()">コードをコピー</button>
-</section>
-
-<!-- 相手を選択 -->
-<section id="selectSection" class="card hidden">
-  <h2>仲良くなりたい人を選ぼう</h2>
-  <p class="sub">
-    相手から教えてもらった8桁の友達コードを入力してください。
-  </p>
-  <input id="friendCode" placeholder="友達コード">
-  <button onclick="sendRequest()">参加申請を送る</button>
-</section>
-
-<!-- 申請 -->
-<section id="requestSection" class="card hidden">
-  <h2>参加申請</h2>
-  <div id="requests"></div>
-</section>
-
-<!-- ダッシュボード -->
-<section id="dashboard" class="hidden">
-
-  <div class="hero">
-    <div class="date" id="todayDate"></div>
-    <div class="day" id="dayNumber">DAY 001</div>
-    <h2>2年間仲良しテイクプログラム</h2>
-    <p>焦らず、無理せず、少しずつ。</p>
-  </div>
-
-  <div class="card">
-    <h2>プログラム状況</h2>
-    <div class="statgrid">
-      <div class="stat">
-        <strong id="elapsed">0</strong>
-        <span>経過日数</span>
-      </div>
-      <div class="stat">
-        <strong id="remaining">730</strong>
-        <span>残り日数</span>
-      </div>
-      <div class="stat">
-        <strong id="completedCount">0</strong>
-        <span>自分の達成日数</span>
-      </div>
-    </div>
-
-    <p class="sub">2年間の進捗</p>
-    <div class="progress"><div id="progressBar"></div></div>
-    <p id="progressText" class="sub"></p>
-  </div>
-
-  <div class="card">
-    <h2>本日のデイリーミッション</h2>
-    <div class="mission">
-      <p class="sub" id="missionCategory"></p>
-      <h2 id="missionTitle"></h2>
-      <p id="missionDescription"></p>
-    </div>
-
-    <div id="missionStatus"></div>
-    <button id="completeBtn" onclick="completeMission()">
-      ミッションを達成する
-    </button>
-    <p class="sub">
-      自分のペースで取り組んでください。
-      相手への連絡や返信を強制するものではありません。
-    </p>
-  </div>
-
-  <div class="card">
-    <h2>一緒に取り組む相手</h2>
-    <p id="partnerName"></p>
-    <p class="sub" id="partnerCode"></p>
-  </div>
-
-</section>
-
-<section id="footerNotice" class="card hidden">
-  <h2>プログラムについて</h2>
-  <div class="notice">
-    このプログラムは、お互いの気持ちと意思を尊重するためのものです。
-    返信がなくても責めないこと、無理に連絡しないこと、
-    直接会うことを強制しないことを大切にします。
-    いつでも参加を見直すことができます。
-  </div>
-  <p class="sub">GATE SQUARE / FRIENDSHIP PROJECT</p>
-</section>
-
-</main>
+<div id="message" class="hidden"></div>
 
 <script>
-// =======================================
-// Supabase設定
-// =======================================
-
+/* =========================================
+   Supabase設定
+========================================= */
 const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_PUBLISHABLE_KEY
 );
 
-// =======================================
-// プログラム設定
-// =======================================
-
+/* =========================================
+   プログラム設定
+========================================= */
 const START_DATE = "2026-12-07";
 const END_DATE = "2028-12-06";
-const TOTAL_DAYS = 730;
-
-// =======================================
-// 毎日のミッション
-// =======================================
-
-const missions = [
-  {
-    category:"思いやり",
-    title:"相手の良いところを1つ考えてみよう。",
-    description:"相手の良いところを思い出してみましょう。"
-  },
-  {
-    category:"コミュニケーション",
-    title:"最近の出来事を1つ振り返ろう。",
-    description:"自分の最近の出来事を整理してみましょう。"
-  },
-  {
-    category:"理解",
-    title:"相手の立場になって考えてみよう。",
-    description:"相手がどのような気持ちだったか考えてみましょう。"
-  },
-  {
-    category:"感謝",
-    title:"相手に感謝できることを考えよう。",
-    description:"小さなことでも構いません。"
-  },
-  {
-    category:"自分磨き",
-    title:"昨日より少し成長できたことを探そう。",
-    description:"自分の良かったところを1つ見つけましょう。"
-  },
-  {
-    category:"思いやり",
-    title:"相手が安心できる接し方を考えよう。",
-    description:"相手の気持ちやペースを尊重しましょう。"
-  },
-  {
-    category:"コミュニケーション",
-    title:"伝えるときに大切にしたいことを考えよう。",
-    description:"優しい言葉遣いや伝え方について考えます。"
-  },
-  {
-    category:"振り返り",
-    title:"これまでの自分の行動を振り返ろう。",
-    description:"今後変えていきたいことを考えましょう。"
-  },
-  {
-    category:"信頼",
-    title:"信頼関係に必要なことを3つ考えよう。",
-    description:"約束、誠実さ、思いやりなどを考えます。"
-  },
-  {
-    category:"前向き",
-    title:"明日の自分に目標を1つ決めよう。",
-    description:"無理のない小さな目標で大丈夫です。"
-  },
-  {
-    category:"感謝",
-    title:"最近ありがとうと思ったことを書き出そう。",
-    description:"日常の中にある感謝を見つけます。"
-  },
-  {
-    category:"理解",
-    title:"相手と自分の違いを受け入れる練習をしよう。",
-    description:"考え方が違っても尊重することが大切です。"
-  },
-  {
-    category:"自分磨き",
-    title:"自分の短所を改善する方法を考えよう。",
-    description:"できることから少しずつ始めましょう。"
-  },
-  {
-    category:"思いやり",
-    title:"相手が嫌だと感じることを考えよう。",
-    description:"相手の嫌がることを避ける方法を考えます。"
-  },
-  {
-    category:"振り返り",
-    title:"今週の自分の良かった行動を確認しよう。",
-    description:"できたことを認めてあげましょう。"
-  },
-  {
-    category:"コミュニケーション",
-    title:"相手の話を最後まで聞く大切さを考えよう。",
-    description:"相手の意見を否定せずに聞くことを意識します。"
-  },
-  {
-    category:"信頼",
-    title:"小さな約束を守ることについて考えよう。",
-    description:"信頼は日々の行動から生まれます。"
-  },
-  {
-    category:"前向き",
-    title:"2年後の自分たちを想像してみよう。",
-    description:"どのような関係になっていたいでしょうか。"
-  },
-  {
-    category:"感謝",
-    title:"自分を支えてくれる人を思い浮かべよう。",
-    description:"身近な人への感謝を大切にしましょう。"
-  },
-  {
-    category:"思いやり",
-    title:"相手の返信ペースを尊重することを意識しよう。",
-    description:"返事を急かさず、相手の都合を大切にします。"
-  },
-  {
-    category:"自分磨き",
-    title:"冷静に行動する方法を考えよう。",
-    description:"感情的になったときの対処方法を考えます。"
-  },
-  {
-    category:"理解",
-    title:"相手の意見を受け止める練習をしよう。",
-    description:"自分と違う意見にも耳を傾けましょう。"
-  },
-  {
-    category:"振り返り",
-    title:"自分が変わりたい部分を1つ見つけよう。",
-    description:"無理のない改善目標を考えます。"
-  },
-  {
-    category:"信頼",
-    title:"誠実な行動とは何かを考えよう。",
-    description:"言葉と行動を一致させることを意識します。"
-  },
-  {
-    category:"コミュニケーション",
-    title:"気持ちを伝えるときの言葉を考えよう。",
-    description:"相手を傷つけない伝え方を考えます。"
-  },
-  {
-    category:"前向き",
-    title:"小さな一歩を踏み出せた自分を認めよう。",
-    description:"昨日までの自分と比べてみましょう。"
-  },
-  {
-    category:"思いやり",
-    title:"相手の気持ちを決めつけないことを意識しよう。",
-    description:"分からないことは勝手に判断しないようにします。"
-  },
-  {
-    category:"自分磨き",
-    title:"自分の感情を整理してみよう。",
-    description:"怒りや悲しみを落ち着いて見つめます。"
-  },
-  {
-    category:"感謝",
-    title:"今日できたことを3つ書き出そう。",
-    description:"小さな成功も大切にしましょう。"
-  },
-  {
-    category:"振り返り",
-    title:"これからも大切にしたいことを考えよう。",
-    description:"2年間の中で大切にしたいことを考えます。"
-  }
-];
-
-// =======================================
-// 共通処理
-// =======================================
+const TOTAL_DAYS = 731;
 
 let currentUser = null;
-let profile = null;
-let activeFriendship = null;
-let partner = null;
-let todayMissionDate = null;
-let missionDone = false;
+let myProfile = null;
+let selectedFriendship = null;
+let selectedFriend = null;
+let todayMission = null;
+let todayRows = [];
+let allFriendships = [];
 
-function showMessage(text) {
-  document.getElementById("message").textContent = text;
-}
-
-function show(id, visible) {
-  document.getElementById(id).classList.toggle("hidden",!visible);
-}
+const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -488,506 +428,769 @@ function escapeHTML(value) {
   })[c]);
 }
 
-// 日本時間の日付を取得
-function japanDate() {
-  return new Intl.DateTimeFormat("en-CA",{
+function showMessage(text) {
+  const el = $("message");
+  el.textContent = text;
+  el.classList.remove("hidden");
+  clearTimeout(showMessage.timer);
+  showMessage.timer = setTimeout(() => el.classList.add("hidden"), 2800);
+}
+
+function showError(target, text) {
+  $(target).innerHTML = '<div class="error">' + escapeHTML(text) + '</div>';
+}
+
+function localDateString(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone:"Asia/Tokyo",
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit"
-  }).format(new Date());
+    year:"numeric", month:"2-digit", day:"2-digit"
+  }).formatToParts(date);
+  const get = type => parts.find(p => p.type === type).value;
+  return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
-function dayDifference(date1,date2) {
-  const a = new Date(date1+"T00:00:00Z");
-  const b = new Date(date2+"T00:00:00Z");
-  return Math.floor((b-a)/86400000);
+function dateToUTC(dateString) {
+  const [y,m,d] = dateString.split("-").map(Number);
+  return new Date(Date.UTC(y,m-1,d));
 }
 
-function formatDate(date) {
-  return new Date(date+"T00:00:00").toLocaleDateString("ja-JP",{
-    year:"numeric",month:"long",day:"numeric",weekday:"long"
-  });
+function dayNumber(dateString) {
+  const diff = dateToUTC(dateString) - dateToUTC(START_DATE);
+  return Math.floor(diff / 86400000) + 1;
 }
 
-// =======================================
-// 新規登録
-// =======================================
+function daysBetween(a,b) {
+  return Math.floor((dateToUTC(b) - dateToUTC(a)) / 86400000);
+}
 
-async function signup() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const name = document.getElementById("displayName").value.trim();
+function formatDate(dateString) {
+  return new Intl.DateTimeFormat("ja-JP", {
+    timeZone:"Asia/Tokyo",
+    year:"numeric", month:"long", day:"numeric", weekday:"short"
+  }).format(dateToUTC(dateString));
+}
 
-  if (!name) {
-    show("signupNameArea",true);
-    showMessage("ニックネームを入力してください。");
+function getProgramDay() {
+  const today = localDateString();
+  if (today < START_DATE) return 0;
+  if (today > END_DATE) return TOTAL_DAYS;
+  return Math.min(TOTAL_DAYS, dayNumber(today));
+}
+
+function getWeekStart(dateString) {
+  const date = dateToUTC(dateString);
+  const weekday = date.getUTCDay();
+  const mondayOffset = (weekday + 6) % 7;
+  date.setUTCDate(date.getUTCDate() - mondayOffset);
+  return date.toISOString().slice(0,10);
+}
+
+/* =========================================
+   1000種類のミッションを生成
+========================================= */
+const missionCategories = [
+  {
+    name:"オルビステスト・CBT",
+    count:150,
+    tasks:[
+      "オルビステストの問題を一緒に解き、考え方を説明し合う",
+      "同じ範囲の問題を解いて、間違えた理由を共有する",
+      "制限時間を決めて模擬テストに挑戦する",
+      "苦手分野を一つ選び、解説を読み合う",
+      "お互いに確認問題を5問ずつ作る",
+      "今日学んだ内容を短くまとめて伝える",
+      "前に間違えた問題をもう一度解く",
+      "正解だけでなく解き方の違いを比べる",
+      "テストの目標点と学習計画を相談する",
+      "学習後に理解できたことを3つ共有する"
+    ]
+  },
+  {
+    name:"STOCK POINT・株式ゲーム",
+    count:120,
+    tasks:[
+      "STOCK POINTで同じ銘柄の値動きを確認して感想を共有する",
+      "気になる企業を一社選び、選んだ理由を説明する",
+      "仮想ポイントの使い方を相談して作戦を立てる",
+      "保有銘柄の変化を確認し、理由を考える",
+      "一週間の取引を振り返り、改善点を話す",
+      "お互いに企業クイズを3問出し合う",
+      "値上がり・値下がりの予想と根拠を共有する",
+      "リスクを抑える取引ルールを一緒に決める",
+      "企業の事業内容を調べて紹介する",
+      "ゲーム内の目標を決めて達成を目指す"
+    ]
+  },
+  {
+    name:"楽しいゲーム・クイズ",
+    count:180,
+    tasks:[
+      "お互いに3択クイズを5問出し合う",
+      "しりとりをテーマ限定で10回続ける",
+      "同じお題で絵や文章を作って見せ合う",
+      "好きなゲームのおすすめポイントを紹介する",
+      "制限時間1分で連想ゲームをする",
+      "お互いの好きなもの当てクイズをする",
+      "なぞなぞを交互に出す",
+      "同じ写真や風景を見て感想を伝え合う",
+      "架空の旅行プランを一緒に考える",
+      "今日の面白かった出来事を一つ共有する"
+    ]
+  },
+  {
+    name:"学習・勉強",
+    count:120,
+    tasks:[
+      "同じ学習テーマを15分勉強して成果を共有する",
+      "英単語を10個ずつ出題し合う",
+      "数学の問題を一問選び、解き方を説明する",
+      "今日覚えた知識をお互いに一つ紹介する",
+      "苦手科目の学習計画を一緒に考える",
+      "短い文章を読んで要点をまとめる",
+      "間違えた問題の原因を一緒に分析する",
+      "学習時間の目標を決めて報告し合う",
+      "お互いに小テストを作って解く",
+      "一週間の勉強成果を振り返る"
+    ]
+  },
+  {
+    name:"信頼回復・反省",
+    count:120,
+    tasks:[
+      "相手の立場から考えたことを文章にして伝える",
+      "過去の行動で改善できることを一つ考える",
+      "相手にしてほしくないことを尊重する約束を確認する",
+      "感情的になったときの落ち着き方を考える",
+      "自分の言葉遣いを振り返る",
+      "相手の意見を否定せず最後まで読む練習をする",
+      "謝罪だけでなく今後の行動を具体的に考える",
+      "相手のペースを尊重する方法を考える",
+      "誤解が起きたときの確認方法を決める",
+      "信頼を積み重ねるための小さな行動を決める"
+    ]
+  },
+  {
+    name:"コミュニケーション",
+    count:100,
+    tasks:[
+      "相手の近況を一つ質問し、丁寧に話を聞く",
+      "今日の出来事を短く共有する",
+      "相手の話から気になったことを一つ質問する",
+      "感謝していることを具体的に伝える",
+      "最近頑張ったことをお互いに紹介する",
+      "相手の好きなものについて詳しく聞く",
+      "誤解を防ぐために文章を読み返してから送る",
+      "返事を急かさず相手の都合を尊重する",
+      "最近うれしかったことを共有する",
+      "相手の考えを一度言い換えて確認する"
+    ]
+  },
+  {
+    name:"約束・責任",
+    count:80,
+    tasks:[
+      "今日決めた小さな約束を守る",
+      "返信できないときの伝え方を考える",
+      "時間を守るための工夫を一つ決める",
+      "できない約束を安易にしないことを確認する",
+      "一週間の目標を決めて実行する",
+      "約束を守れなかったときの対応を話し合う",
+      "お互いの都合を確認して予定を立てる",
+      "決めたルールを一つ見直す",
+      "途中で投げ出さず最後まで取り組む",
+      "自分の行動を振り返って報告する"
+    ]
+  },
+  {
+    name:"自分磨き",
+    count:80,
+    tasks:[
+      "自分の長所を3つ書き出す",
+      "直したい習慣を一つ決めて行動する",
+      "10分間の運動やストレッチをする",
+      "机や学習スペースを整理する",
+      "新しい知識を一つ調べて共有する",
+      "一日の時間の使い方を振り返る",
+      "苦手なことに小さく挑戦する",
+      "自分の目標を具体的な言葉にする",
+      "睡眠や生活リズムを見直す",
+      "今日できたことを3つ記録する"
+    ]
+  },
+  {
+    name:"共同チャレンジ",
+    count:50,
+    tasks:[
+      "二人で一週間の共通目標を決める",
+      "同じテーマについて調べて発表し合う",
+      "二人でクイズ大会を企画する",
+      "同じ本や記事を読んで感想を交換する",
+      "二人で架空のイベントを企画する",
+      "お互いの得意分野を教え合う",
+      "共同で学習チェックリストを作る",
+      "二人の成長記録を振り返る",
+      "次の一か月の目標を相談する",
+      "達成したいことを一つ決めて協力する"
+    ]
+  }
+];
+
+const variations = [
+  "まずは気軽に取り組もう",
+  "理由も一緒に説明しよう",
+  "いつもより丁寧に取り組もう",
+  "お互いの考えを比べてみよう",
+  "終わったら感想を共有しよう",
+  "時間を決めて挑戦しよう",
+  "自分なりの工夫を加えよう",
+  "できたことを記録しよう",
+  "相手の意見を大切にしよう",
+  "最後に改善点を一つ考えよう"
+];
+
+function createMissions() {
+  const list = [];
+  let global = 1;
+
+  for (const category of missionCategories) {
+    for (let i = 0; i < category.count; i++) {
+      const task = category.tasks[i % category.tasks.length];
+      const variation = variations[Math.floor(i / category.tasks.length) % variations.length];
+
+      list.push({
+        id:"mission_" + String(global).padStart(4,"0"),
+        category:category.name,
+        title:task,
+        description:variation,
+        number:global
+      });
+      global++;
+    }
+  }
+  return list;
+}
+
+const allMissions = createMissions();
+
+/* =========================================
+   ペアごとに同じ順番になるシャッフル
+========================================= */
+function seededRandom(seed) {
+  let value = seed >>> 0;
+  return function() {
+    value += 0x6D2B79F5;
+    let t = value;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function makePairSeed(id) {
+  let h = 2166136261;
+  for (let i=0; i<id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h,16777619);
+  }
+  return h >>> 0;
+}
+
+function getPairMissions(friendshipId) {
+  const list = [...allMissions];
+  const random = seededRandom(makePairSeed(friendshipId));
+
+  for (let i=list.length-1; i>0; i--) {
+    const j = Math.floor(random() * (i+1));
+    [list[i],list[j]] = [list[j],list[i]];
+  }
+  return list;
+}
+
+function getMissionForToday(friendshipId) {
+  const day = getProgramDay();
+  if (day < 1 || day > TOTAL_DAYS) return null;
+  return getPairMissions(friendshipId)[day-1] || null;
+}
+
+/* =========================================
+   認証
+========================================= */
+$("loginBtn").addEventListener("click", login);
+$("signupBtn").addEventListener("click", signup);
+
+async function login() {
+  $("authError").innerHTML = "";
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    showError("authError","メールアドレスとパスワードを入力してください。");
     return;
   }
 
-  if (!email || password.length < 6) {
-    showMessage("メールアドレスと6文字以上のパスワードを入力してください。");
-    return;
+  const {error} = await db.auth.signInWithPassword({email,password});
+  if (error) return showError("authError",error.message);
+  await initializeApp();
+}
+
+async function signup() {
+  $("authError").innerHTML = "";
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const display_name = $("displayName").value.trim();
+
+  if (!email || !password || password.length < 6) {
+    return showError("authError","メールアドレスと6文字以上のパスワードを入力してください。");
   }
 
   const {data,error} = await db.auth.signUp({
-    email,password,
-    options:{
-      data:{display_name:name}
-    }
+    email,
+    password,
+    options:{data:{display_name:display_name || "メンバー"}}
   });
 
-  if (error) {
-    showMessage(error.message);
+  if (error) return showError("authError",error.message);
+
+  if (!data.session) {
+    showError("authError","登録しました。確認メールのリンクを開いてからログインしてください。");
     return;
   }
 
-  if (data.session) {
-    currentUser = data.user;
-    await initialize();
-  } else {
-    showMessage("登録しました。確認メールを確認し、認証後にログインしてください。");
-  }
+  await initializeApp();
 }
-
-// =======================================
-// ログイン
-// =======================================
-
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  const {data,error} = await db.auth.signInWithPassword({
-    email,password
-  });
-
-  if (error) {
-    showMessage(error.message);
-    return;
-  }
-
-  currentUser = data.user;
-  await initialize();
-}
-
-// =======================================
-// ログアウト
-// =======================================
 
 async function logout() {
   await db.auth.signOut();
-  location.reload();
+  currentUser = null;
+  $("mainView").classList.add("hidden");
+  $("authView").classList.remove("hidden");
+  $("topActions").innerHTML = "";
 }
 
-// =======================================
-// 初期化
-// =======================================
+$("topActions").addEventListener("click", e => {
+  if (e.target.id === "logoutBtn") logout();
+});
 
-async function initialize() {
-  showMessage("データを読み込んでいます...");
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    $("mainView").classList.add("hidden");
+    $("authView").classList.remove("hidden");
+  }
+});
 
-  const {data,error} = await db
+/* =========================================
+   アプリ初期化
+========================================= */
+async function initializeApp() {
+  const {data:{user},error} = await db.auth.getUser();
+  if (error || !user) return;
+
+  currentUser = user;
+
+  const {data:profile,error:profileError} = await db
     .from("friend_profiles")
     .select("*")
-    .eq("user_id",currentUser.id)
+    .eq("user_id",user.id)
     .maybeSingle();
 
-  if (error) {
-    showMessage(error.message);
+  if (profileError) {
+    showMessage("プロフィールの読み込みに失敗しました。SQL設定を確認してください。");
     return;
   }
 
-  if (!data) {
-    const name = currentUser.user_metadata?.display_name || "ユーザー";
-    const result = await db.from("friend_profiles").insert({
-      user_id:currentUser.id,
-      display_name:name
-    });
-
-    if (result.error) {
-      showMessage(result.error.message);
-      return;
-    }
-
-    const reload = await db.from("friend_profiles")
-      .select("*").eq("user_id",currentUser.id).single();
-
-    if (reload.error) {
-      showMessage(reload.error.message);
-      return;
-    }
-    profile = reload.data;
-  } else {
-    profile = data;
-  }
-
-  show("authSection",false);
-  show("logoutBtn",true);
-  show("profileSection",true);
-  show("footerNotice",true);
-
-  document.getElementById("myName").textContent = profile.display_name;
-  document.getElementById("myCode").textContent = profile.friend_code;
-
-  await loadRequests();
-  await loadFriendship();
-
-  showMessage("");
-}
-
-async function copyCode() {
-  await navigator.clipboard.writeText(profile.friend_code);
-  showMessage("友達コードをコピーしました。");
-}
-
-// =======================================
-// 相手に参加申請
-// =======================================
-
-async function sendRequest() {
-  const code = document.getElementById("friendCode")
-    .value.trim().toUpperCase();
-
-  if (!code || code === profile.friend_code) {
-    showMessage("正しい友達コードを入力してください。");
+  if (!profile) {
+    showMessage("プロフィールがまだ作成されていません。管理者にSQL設定を確認してもらってください。");
     return;
   }
 
-  const {data:target,error} = await db
+  myProfile = profile;
+  $("authView").classList.add("hidden");
+  $("mainView").classList.remove("hidden");
+  $("topActions").innerHTML = '<button class="btn light smallbtn" id="logoutBtn">ログアウト</button>';
+
+  $("greeting").textContent = "こんにちは！" + myProfile.display_name + "さん";
+  $("myName").textContent = myProfile.display_name;
+  $("myCode").textContent = myProfile.friend_code;
+
+  updateProgramDates();
+  await loadFriendships();
+}
+
+function updateProgramDates() {
+  const today = localDateString();
+  const elapsed = getProgramDay();
+  $("elapsedDays").textContent = elapsed + "日";
+  $("remainingDays").textContent = Math.max(0,TOTAL_DAYS-elapsed) + "日";
+}
+
+/* =========================================
+   友達コード
+========================================= */
+$("copyCodeBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(myProfile.friend_code);
+    showMessage("友達コードをコピーしました。");
+  } catch {
+    showMessage("コピーできませんでした。コードを手動でコピーしてください。");
+  }
+});
+
+$("requestBtn").addEventListener("click", sendFriendRequest);
+
+async function sendFriendRequest() {
+  $("friendMessage").innerHTML = "";
+  const code = $("friendCodeInput").value.trim().toUpperCase();
+
+  if (!/^[A-F0-9]{8}$/.test(code)) {
+    return showError("friendMessage","8文字の友達コードを入力してください。");
+  }
+
+  if (code === myProfile.friend_code) {
+    return showError("friendMessage","自分自身には申請できません。");
+  }
+
+  const {data:target,error:findError} = await db
     .from("friend_profiles")
-    .select("user_id,display_name")
+    .select("user_id,display_name,friend_code")
     .eq("friend_code",code)
     .maybeSingle();
 
-  if (error || !target) {
-    showMessage("該当するユーザーが見つかりません。");
-    return;
+  if (findError || !target) {
+    return showError("friendMessage","友達コードが見つかりません。入力を確認してください。");
   }
 
   const {data:existing} = await db
     .from("friendships")
     .select("id,status")
-    .or(
-      `and(requester_id.eq.${currentUser.id},target_id.eq.${target.user_id}),and(requester_id.eq.${target.user_id},target_id.eq.${currentUser.id})`
-    );
+    .or(`and(requester_id.eq.${currentUser.id},target_id.eq.${target.user_id}),and(requester_id.eq.${target.user_id},target_id.eq.${currentUser.id})`)
+    .limit(1);
 
   if (existing && existing.length) {
-    showMessage("すでに申請または参加記録があります。");
-    return;
+    return showError("friendMessage","この相手とは既に申請または友達関係があります。");
   }
 
-  const {error:insertError} = await db
-    .from("friendships")
-    .insert({
-      requester_id:currentUser.id,
-      target_id:target.user_id
-    });
+  const {error} = await db.from("friendships").insert({
+    requester_id:currentUser.id,
+    target_id:target.user_id,
+    status:"pending"
+  });
 
-  if (insertError) {
-    showMessage(insertError.message);
-    return;
+  if (error) {
+    return showError("friendMessage","申請できませんでした：" + error.message);
   }
 
-  showMessage("参加申請を送りました。相手の承認を待ちましょう。");
-  await loadRequests();
+  $("friendCodeInput").value = "";
+  showMessage(target.display_name + "さんに申請しました。");
+  await loadFriendships();
 }
 
-// =======================================
-// 参加申請一覧
-// =======================================
-
-async function loadRequests() {
-  const {data,error} = await db
+/* =========================================
+   友達一覧・申請
+========================================= */
+async function loadFriendships() {
+  const {data:rows,error} = await db
     .from("friendships")
     .select("*")
-    .or(
-      `requester_id.eq.${currentUser.id},target_id.eq.${currentUser.id}`
-    )
+    .or(`requester_id.eq.${currentUser.id},target_id.eq.${currentUser.id}`)
     .order("created_at",{ascending:false});
 
   if (error) {
-    showMessage(error.message);
+    showMessage("友達一覧を読み込めません：" + error.message);
     return;
   }
 
-  const area = document.getElementById("requests");
-  area.innerHTML = "";
+  allFriendships = rows || [];
+  const otherIds = [...new Set(allFriendships.map(f =>
+    f.requester_id === currentUser.id ? f.target_id : f.requester_id
+  ))];
 
-  for (const item of data || []) {
-    const otherId = item.requester_id === currentUser.id
-      ? item.target_id : item.requester_id;
-
-    const {data:other} = await db
+  let profiles = [];
+  if (otherIds.length) {
+    const {data} = await db
       .from("friend_profiles")
-      .select("display_name")
-      .eq("user_id",otherId)
-      .maybeSingle();
-
-    const name = escapeHTML(other?.display_name || "ユーザー");
-
-    if (item.status === "pending" && item.target_id === currentUser.id) {
-      area.innerHTML += `
-        <div class="item">
-          <strong>${name}</strong>
-          <p>あなたへの参加申請が届いています。</p>
-          <button onclick="respondRequest('${item.id}','accepted')">
-            承認する
-          </button>
-          <button class="danger"
-            onclick="respondRequest('${item.id}','declined')">
-            拒否する
-          </button>
-        </div>`;
-    } else if (item.status === "pending") {
-      area.innerHTML += `
-        <div class="item">${name} さんへの申請：承認待ち</div>`;
-    }
+      .select("user_id,display_name,friend_code")
+      .in("user_id",otherIds);
+    profiles = data || [];
   }
 
-  show("requestSection",area.innerHTML !== "");
+  const profileMap = Object.fromEntries(profiles.map(p => [p.user_id,p]));
+
+  const incoming = allFriendships.filter(f =>
+    f.target_id === currentUser.id && f.status === "pending"
+  );
+
+  $("friendRequests").innerHTML = incoming.length
+    ? "<h3>届いている友達申請</h3>" + incoming.map(f => {
+        const p = profileMap[f.requester_id];
+        return `<div class="item">
+          <strong>${escapeHTML(p?.display_name || "メンバー")}</strong>
+          <p class="muted small">友達申請が届いています。</p>
+          <div class="actions">
+            <button class="btn smallbtn" data-accept="${f.id}">承認する</button>
+            <button class="btn danger smallbtn" data-reject="${f.id}">拒否する</button>
+          </div>
+        </div>`;
+      }).join("")
+    : "";
+
+  $("friendList").innerHTML = allFriendships.map(f => {
+    const otherId = f.requester_id === currentUser.id ? f.target_id : f.requester_id;
+    const p = profileMap[otherId];
+    const name = p?.display_name || "メンバー";
+
+    if (f.status === "accepted") {
+      return `<div class="item">
+        <div class="item-head">
+          <strong>${escapeHTML(name)}</strong>
+          <span class="pill done">友達</span>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn smallbtn" data-select="${f.id}">この人と取り組む</button>
+        </div>
+      </div>`;
+    }
+
+    if (f.status === "pending" && f.requester_id === currentUser.id) {
+      return `<div class="item">
+        <strong>${escapeHTML(name)}</strong>
+        <span class="pill pending">申請中</span>
+      </div>`;
+    }
+    return "";
+  }).join("");
+
+  $("friendRequests").querySelectorAll("[data-accept]").forEach(btn =>
+    btn.addEventListener("click",() => respondToRequest(btn.dataset.accept,"accepted"))
+  );
+  $("friendRequests").querySelectorAll("[data-reject]").forEach(btn =>
+    btn.addEventListener("click",() => respondToRequest(btn.dataset.reject,"rejected"))
+  );
+  $("friendList").querySelectorAll("[data-select]").forEach(btn =>
+    btn.addEventListener("click",() => selectFriend(btn.dataset.select,profileMap))
+  );
 }
 
-async function respondRequest(id,status) {
+async function respondToRequest(id,status) {
+  const update = {status};
+  if (status === "accepted") update.accepted_at = new Date().toISOString();
+
   const {error} = await db
     .from("friendships")
-    .update({
-      status,
-      accepted_at:status === "accepted"
-        ? new Date().toISOString() : null
-    })
+    .update(update)
     .eq("id",id)
-    .eq("target_id",currentUser.id)
-    .eq("status","pending");
+    .eq("target_id",currentUser.id);
 
   if (error) {
-    showMessage(error.message);
+    showMessage("更新できません：" + error.message);
     return;
   }
-
-  showMessage(status === "accepted"
-    ? "参加を承認しました。プログラムを開始できます。"
-    : "申請を拒否しました。");
-
-  await loadRequests();
-  await loadFriendship();
+  showMessage(status === "accepted" ? "友達申請を承認しました。" : "申請を拒否しました。");
+  await loadFriendships();
 }
 
-// =======================================
-// 承認済みの相手を読み込む
-// =======================================
+async function selectFriend(friendshipId,profileMap = {}) {
+  selectedFriendship = allFriendships.find(f => f.id === friendshipId);
+  if (!selectedFriendship) return;
 
-async function loadFriendship() {
-  const {data,error} = await db
-    .from("friendships")
-    .select("*")
-    .eq("status","accepted")
-    .or(
-      `requester_id.eq.${currentUser.id},target_id.eq.${currentUser.id}`
-    )
-    .order("accepted_at",{ascending:true});
+  const otherId = selectedFriendship.requester_id === currentUser.id
+    ? selectedFriendship.target_id
+    : selectedFriendship.requester_id;
 
-  if (error) {
-    showMessage(error.message);
-    return;
+  if (!profileMap[otherId]) {
+    const {data} = await db.from("friend_profiles")
+      .select("user_id,display_name,friend_code")
+      .eq("user_id",otherId).single();
+    selectedFriend = data;
+  } else {
+    selectedFriend = profileMap[otherId];
   }
 
-  activeFriendship = data?.[0] || null;
+  $("programArea").classList.remove("hidden");
+  $("selectedFriendLabel").textContent =
+    selectedFriend.display_name + "さんとのプログラム";
 
-  if (!activeFriendship) {
-    show("dashboard",false);
-    show("selectSection",true);
-    return;
-  }
-
-  const otherId = activeFriendship.requester_id === currentUser.id
-    ? activeFriendship.target_id
-    : activeFriendship.requester_id;
-
-  const {data:other,error:profileError} = await db
-    .from("friend_profiles")
-    .select("*")
-    .eq("user_id",otherId)
-    .single();
-
-  if (profileError) {
-    showMessage(profileError.message);
-    return;
-  }
-
-  partner = other;
-
-  show("selectSection",false);
-  show("dashboard",true);
-
-  document.getElementById("partnerName").textContent =
-    partner.display_name;
-
-  document.getElementById("partnerCode").textContent =
-    "友達コード："+partner.friend_code;
-
-  await loadMission();
+  await loadDailyProgram();
 }
 
-// =======================================
-// 毎日のミッション
-// =======================================
+/* =========================================
+   今日のミッション・達成状況
+========================================= */
+async function loadDailyProgram() {
+  updateProgramDates();
 
-async function loadMission() {
-  const today = japanDate();
-  const elapsed = dayDifference(START_DATE,today);
+  const today = localDateString();
+  const day = getProgramDay();
 
-  if (elapsed < 0) {
-    show("dashboard",false);
-    showMessage("プログラム開始日は2026年12月7日です。");
+  $("todayDate").textContent = formatDate(today);
+  $("missionDay").textContent = `プログラム ${day}日目 / ${TOTAL_DAYS}日`;
+
+  if (day < 1) {
+    $("missionTitle").textContent = "12月7日からスタートします";
+    $("missionDescription").textContent = "開始日まで準備を進めましょう。";
+    $("completeBtn").disabled = true;
     return;
   }
 
-  if (today > END_DATE) {
-    show("dashboard",false);
-    showMessage("2年間の仲良しテイクプログラムは終了しました。");
+  if (day > TOTAL_DAYS) {
+    $("missionTitle").textContent = "2年間のプログラムが終了しました";
+    $("missionDescription").textContent = "これまでの取り組みを振り返ってみましょう。";
+    $("completeBtn").disabled = true;
     return;
   }
 
-  todayMissionDate = today;
+  todayMission = getMissionForToday(selectedFriendship.id);
 
-  const day = elapsed + 1;
-  const remaining = Math.max(0,TOTAL_DAYS-day);
-  const index = elapsed % missions.length;
-  const mission = missions[index];
+  $("missionCategory").textContent = todayMission.category;
+  $("missionTitle").textContent = todayMission.title;
+  $("missionDescription").textContent = todayMission.description;
 
-  document.getElementById("todayDate").textContent =
-    formatDate(today);
-
-  document.getElementById("dayNumber").textContent =
-    "DAY "+String(day).padStart(3,"0");
-
-  document.getElementById("elapsed").textContent = day;
-  document.getElementById("remaining").textContent = remaining;
-
-  document.getElementById("progressBar").style.width =
-    (day/TOTAL_DAYS*100)+"%";
-
-  document.getElementById("progressText").textContent =
-    `全730日のうち${day}日目（${(day/TOTAL_DAYS*100).toFixed(1)}%）`;
-
-  document.getElementById("missionCategory").textContent =
-    mission.category;
-
-  document.getElementById("missionTitle").textContent =
-    mission.title;
-
-  document.getElementById("missionDescription").textContent =
-    mission.description;
-
-  const {data,error} = await db
+  const {data:rows,error} = await db
     .from("friend_mission_completions")
-    .select("id")
-    .eq("friendship_id",activeFriendship.id)
-    .eq("user_id",currentUser.id)
-    .eq("mission_date",today)
-    .maybeSingle();
+    .select("*")
+    .eq("friendship_id",selectedFriendship.id)
+    .eq("mission_date",today);
 
   if (error) {
-    showMessage(error.message);
+    showMessage("達成状況を読み込めません：" + error.message);
     return;
   }
 
-  missionDone = !!data;
+  todayRows = rows || [];
+  const myDone = todayRows.some(r => r.user_id === currentUser.id);
+  const friendDone = todayRows.some(r => r.user_id === selectedFriend.user_id);
 
-  document.getElementById("missionStatus").textContent =
-    missionDone ? "本日のミッションは達成済みです！" :
-    "本日のミッションに取り組みましょう。";
+  $("myTodayStatus").textContent = myDone ? "達成！" : "未達成";
+  $("friendTodayStatus").textContent = friendDone ? "達成！" : "未達成";
+  $("completeBtn").disabled = myDone;
+  $("completeBtn").textContent = myDone ? "今日は達成済みです" : "今日のミッションを達成した";
 
-  document.getElementById("completeBtn").disabled = missionDone;
+  $("completionInfo").textContent =
+    `あなた：${myDone ? "達成済み" : "未達成"} ／ 相手：${friendDone ? "達成済み" : "未達成"}`;
 
-  if (missionDone) {
-    document.getElementById("completeBtn").textContent =
-      "達成済み";
-  }
+  const {data:history} = await db
+    .from("friend_mission_completions")
+    .select("mission_date,user_id")
+    .eq("friendship_id",selectedFriendship.id)
+    .eq("user_id",currentUser.id)
+    .order("mission_date",{ascending:false});
 
-  await loadProgress();
+  const completedCount = history?.length || 0;
+  const percent = Math.min(100,completedCount / TOTAL_DAYS * 100);
+
+  $("progressBar").style.width = percent + "%";
+  $("progressText").textContent =
+    `${completedCount} / ${TOTAL_DAYS}日 達成（あなたの記録）`;
+
+  $("historyList").innerHTML = history?.length
+    ? history.slice(0,30).map(row => {
+        const mission = getPairMissions(selectedFriendship.id)[dayNumber(row.mission_date)-1];
+        return `<div class="item">
+          <div class="item-head">
+            <strong>${escapeHTML(formatDate(row.mission_date))}</strong>
+            <span class="pill done">達成</span>
+          </div>
+          <div class="small">${escapeHTML(mission?.title || "ミッション達成")}</div>
+        </div>`;
+      }).join("")
+    : '<p class="muted">まだ達成記録がありません。今日から始めましょう。</p>';
+
+  await loadReflection();
 }
 
-// =======================================
-// ミッション達成
-// =======================================
+$("completeBtn").addEventListener("click", completeMission);
 
 async function completeMission() {
-  if (missionDone || !activeFriendship || !todayMissionDate) return;
+  if (!selectedFriendship || !todayMission) return;
+
+  const today = localDateString();
+  const day = getProgramDay();
+
+  if (day < 1 || day > TOTAL_DAYS) {
+    showMessage("現在はプログラム期間外です。");
+    return;
+  }
 
   const {error} = await db
     .from("friend_mission_completions")
     .insert({
-      friendship_id:activeFriendship.id,
+      friendship_id:selectedFriendship.id,
       user_id:currentUser.id,
-      mission_date:todayMissionDate
+      mission_date:today,
+      mission_id:todayMission.id
     });
 
   if (error) {
-    showMessage(error.message);
+    if (error.code === "23505") {
+      showMessage("今日はすでに達成済みです。");
+    } else {
+      showMessage("保存できません：" + error.message);
+    }
     return;
   }
 
-  missionDone = true;
-
-  document.getElementById("missionStatus").textContent =
-    "本日のミッション達成！お疲れさまでした。";
-
-  document.getElementById("completeBtn").textContent =
-    "達成済み";
-
-  document.getElementById("completeBtn").disabled = true;
-
-  await loadProgress();
+  showMessage("今日のミッションを達成しました！");
+  await loadDailyProgram();
 }
 
-// =======================================
-// 達成日数
-// =======================================
+/* =========================================
+   週ごとの振り返り（端末間共有）
+========================================= */
+async function loadReflection() {
+  const weekStart = getWeekStart(localDateString());
 
-async function loadProgress() {
-  const {count,error} = await db
-    .from("friend_mission_completions")
-    .select("*",{count:"exact",head:true})
-    .eq("friendship_id",activeFriendship.id)
-    .eq("user_id",currentUser.id);
+  const {data,error} = await db
+    .from("friend_weekly_reflections")
+    .select("reflection")
+    .eq("friendship_id",selectedFriendship.id)
+    .eq("user_id",currentUser.id)
+    .eq("week_start",weekStart)
+    .maybeSingle();
 
   if (error) {
-    showMessage(error.message);
+    $("reflectionMessage").textContent = "振り返りを読み込めませんでした。";
     return;
   }
 
-  document.getElementById("completedCount").textContent =
-    count || 0;
+  $("reflectionInput").value = data?.reflection || "";
 }
 
-// =======================================
-// ログイン状態を確認
-// =======================================
+$("saveReflectionBtn").addEventListener("click", saveReflection);
 
-async function startApp() {
-  const {data,error} = await db.auth.getSession();
+async function saveReflection() {
+  if (!selectedFriendship) return;
+
+  const reflection = $("reflectionInput").value.trim();
+  const weekStart = getWeekStart(localDateString());
+
+  const {error} = await db
+    .from("friend_weekly_reflections")
+    .upsert({
+      friendship_id:selectedFriendship.id,
+      user_id:currentUser.id,
+      week_start:weekStart,
+      reflection,
+      updated_at:new Date().toISOString()
+    },{
+      onConflict:"friendship_id,user_id,week_start"
+    });
 
   if (error) {
-    showMessage(error.message);
+    $("reflectionMessage").innerHTML =
+      '<div class="error">' + escapeHTML(error.message) + '</div>';
     return;
   }
 
-  if (data.session) {
-    currentUser = data.session.user;
-    await initialize();
-  }
+  $("reflectionMessage").innerHTML =
+    '<div class="success">振り返りを保存しました。別の端末からも確認できます。</div>';
 }
 
-db.auth.onAuthStateChange((event,session) => {
-  if (event === "SIGNED_OUT") {
-    location.reload();
-  }
-});
-
-startApp();
-
+/* =========================================
+   起動時のログイン確認
+========================================= */
+(async function boot() {
+  const {data:{session}} = await db.auth.getSession();
+  if (session) await initializeApp();
+})();
 </script>
 </body>
 </html>
