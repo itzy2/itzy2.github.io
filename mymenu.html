@@ -3,253 +3,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GATE SQUARE 公式マイメニュー</title>
+<meta name="theme-color" content="#07866d">
+<title>GATE SQUARE 公式ポータル</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
 :root{
   --green:#07866d;
-  --navy:#123c80;
-  --text:#222;
-  --muted:#777;
-  --line:#e8e8e8;
-  --bg:#f7f8fa;
+  --green-dark:#056b57;
+  --green-light:#e8f6f2;
+  --blue:#2455a3;
+  --text:#202124;
+  --muted:#5f6368;
+  --line:#dedede;
+  --bg:#f5f7f8;
+  --white:#fff;
+  --danger:#c62828;
+  --shadow:0 2px 10px rgba(0,0,0,.07);
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",
   "Yu Gothic",Meiryo,sans-serif;
+  font-size:15px;
 }
-button,input{font:inherit}
+button,input,select,textarea{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent }
 button{cursor:pointer}
+a{color:var(--green-dark)}
 .hidden{display:none!important}
-
-/* 共通ヘッダー */
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.container{max-width:1180px;margin:0 auto;padding:24px}
 header{
-  height:66px;
-  background:#fff;
-  border-bottom:1px solid #e5e5e5;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-  position:sticky;
-  top:0;
-  z-index:20;
+  height:66px;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;position:sticky;top:0;z-index:30;
 }
-.menu-button{
-  border:0;background:none;color:var(--green);
-  font-size:13px;font-weight:700;
-  display:flex;flex-direction:column;align-items:center;
-  gap:2px;
-}
-.menu-button .hamburger{font-size:27px;line-height:22px}
 .logo{
-  font-size:21px;font-weight:900;letter-spacing:-1px;
-  color:#111;text-align:center;
+  color:#111;font-size:21px;font-weight:900;letter-spacing:-.6px;
+  text-decoration:none;
 }
 .logo-mark{
-  display:inline-block;background:#07866d;color:white;
-  padding:2px 5px;margin-right:5px;font-size:16px;
+  display:inline-block;background:var(--green);color:#fff;
+  padding:3px 6px;margin-right:7px;font-size:15px;
 }
-.header-right{width:45px;text-align:right;color:var(--green);font-size:22px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-button{
+  border:1px solid var(--line);background:#fff;color:var(--text);
+  border-radius:7px;padding:9px 13px;font-weight:700;
+}
+.header-button:hover,.secondary:hover{background:#f1f5f4}
+.menu-toggle{display:none}
+.primary{
+  border:1px solid var(--green);background:var(--green);color:#fff;
+  border-radius:8px;padding:12px 18px;font-weight:800;
+}
+.primary:hover{background:var(--green-dark)}
+.secondary{
+  border:1px solid #c8cecb;background:#fff;color:#202124;
+  border-radius:8px;padding:11px 16px;font-weight:700;
+}
+.danger{
+  border:1px solid var(--danger);background:#fff;color:var(--danger);
+  border-radius:8px;padding:11px 16px;font-weight:700;
+}
+.full{width:100%}
+input,select,textarea{
+  width:100%;border:1px solid #bfc5c2;border-radius:7px;
+  background:#fff;color:#202124;padding:12px;
+  outline:none;min-height:46px;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--green);box-shadow:0 0 0 3px #07866d22;
+}
+label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
+.field{margin:17px 0}
+.card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:20px;box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 12px;font-size:17px}
+.page-title{font-size:27px;margin:0 0 8px;font-weight:900}
+.page-lead{color:var(--muted);margin:0 0 24px;line-height:1.8}
+.section-title{
+  font-size:21px;font-weight:900;margin:30px 0 15px;
+}
+.notice{
+  border:1px solid #c9e4dc;background:#f0faf6;color:#174e40;
+  border-radius:9px;padding:14px 16px;line-height:1.7;
+}
+.error{
+  border:1px solid #efc2c2;background:#fff5f5;color:#9c2020;
+  border-radius:8px;padding:12px;margin-top:12px;line-height:1.6;
+}
+.success{
+  border:1px solid #b9dfd0;background:#f0faf5;color:#145c42;
+  border-radius:8px;padding:12px;margin-top:12px;line-height:1.6;
+}
 
-/* 最初の案内画面 */
-#welcome{
-  min-height:100vh;
+/* ログイン・初期画面 */
+.center-screen{
+  min-height:calc(100vh - 66px);display:flex;
+  align-items:center;justify-content:center;padding:25px;
   background:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
 }
-.welcome-inner{
-  width:100%;max-width:420px;text-align:center;
+.auth-box{width:100%;max-width:430px}
+.auth-logo{text-align:center;font-size:28px;font-weight:900;margin-bottom:35px}
+.auth-symbol{
+  width:100px;height:100px;border-radius:50%;margin:0 auto 25px;
+  background:linear-gradient(135deg,#24b9ad,#2455d8);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:37px;font-weight:900;
 }
-.welcome-logo{
-  font-size:30px;font-weight:900;letter-spacing:-1px;
-  margin-bottom:45px;color:#111;
-}
-.welcome-mark{
-  display:inline-block;background:var(--green);color:white;
-  padding:5px 8px;margin-right:7px;
-}
-.welcome-symbol{
-  width:110px;height:110px;border-radius:50%;
-  margin:0 auto 28px;
-  background:linear-gradient(135deg,#24c3bd,#235ce5);
-  color:white;display:flex;align-items:center;
-  justify-content:center;font-size:45px;font-weight:900;
-}
-.welcome-inner h1{font-size:24px;margin:0 0 12px}
-.welcome-inner p{font-size:14px;color:#777;line-height:1.8}
-.start-button{
-  margin-top:28px;width:100%;height:55px;
-  border:0;border-radius:30px;
-  color:#fff;background:var(--green);
-  font-weight:800;font-size:17px;
-  box-shadow:0 5px 15px #07866d33;
-}
-.start-button:hover{opacity:.85}
+.auth-box h1{text-align:center;font-size:24px;margin:0 0 8px}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:28px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:20px}
+.auth-tabs button{flex:1}
+.auth-tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.auth-message{font-size:13px;line-height:1.6;margin-top:12px;color:var(--danger)}
 
-/* ログイン */
-#loginPage{
-  min-height:100vh;background:#fff;
-  padding:30px 20px;
+/* ポータルレイアウト */
+.portal-layout{display:flex;min-height:calc(100vh - 66px)}
+.sidebar{
+  width:235px;flex-shrink:0;background:#fff;
+  border-right:1px solid var(--line);padding:20px 13px;
 }
-.login-box{max-width:420px;margin:35px auto}
-.login-box h1{text-align:center;font-size:23px;margin-bottom:8px}
-.login-box .sub{text-align:center;color:#777;font-size:13px;margin-bottom:30px}
-.field{margin:18px 0}
-.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-.field input{
-  width:100%;height:48px;border:1px solid #ddd;
-  border-radius:8px;padding:0 13px;background:#fff;
+.sidebar-label{
+  font-size:11px;color:#6b7270;font-weight:900;
+  padding:10px 12px 7px;letter-spacing:.5px;
 }
-.primary-button{
-  width:100%;height:50px;border:0;border-radius:8px;
-  background:var(--green);color:white;font-weight:700;
+.nav-link{
+  display:flex;align-items:center;gap:12px;
+  width:100%;padding:13px 12px;margin:3px 0;
+  border:0;border-radius:8px;background:#fff;
+  color:#292d2b;text-decoration:none;text-align:left;
+  font-weight:700;font-size:14px;
 }
-.back-button{
-  width:100%;height:45px;border:1px solid #ddd;
-  background:#fff;border-radius:8px;margin-top:12px;
+.nav-link:hover{background:#f0f6f4}
+.nav-link.active{background:var(--green-light);color:#075f4d}
+.nav-icon{
+  width:25px;text-align:center;font-size:17px;
 }
-.message{font-size:13px;color:#d33;margin-top:15px;line-height:1.6}
+.main-area{flex:1;min-width:0}
+.page{display:none}
+.page.active{display:block}
+.page-inner{max-width:1100px;margin:0 auto;padding:30px}
+.page-heading{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;margin-bottom:24px;
+}
 
-/* メイン */
-#mainPage{max-width:720px;margin:0 auto;background:#fff;min-height:100vh}
+/* ホーム */
+.hero{
+  position:relative;overflow:hidden;border-radius:15px;
+  background:linear-gradient(125deg,#20b9ad 0%,#259bd6 48%,#2455c8 100%);
+  color:#fff;padding:35px 30px;margin-bottom:25px;
+}
+.hero:after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(145deg,transparent 0,transparent 45px,#ffffff18 46px,#ffffff18 68px);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-size:27px;margin:0 0 10px}
+.hero p{margin:0;line-height:1.8}
+.hero-tag{
+  display:inline-block;margin-top:18px;padding:8px 15px;
+  border-radius:30px;background:#fff;color:#174f85;
+  font-size:13px;font-weight:800;
+}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.service-card{
+  display:flex;align-items:center;gap:13px;
+  border:1px solid var(--line);border-radius:11px;padding:17px;
+  color:var(--text);background:#fff;text-decoration:none;
+  min-height:90px;box-shadow:var(--shadow);
+}
+.service-card:hover{border-color:var(--green);background:#fbfefd}
+.service-icon{
+  width:43px;height:43px;flex-shrink:0;border-radius:10px;
+  background:var(--green-light);color:var(--green-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:19px;
+}
+.service-card strong{display:block;font-size:14px}
+.service-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.info-list{border-top:1px solid var(--line)}
+.info-row{
+  display:flex;justify-content:space-between;gap:15px;
+  padding:13px 2px;border-bottom:1px solid var(--line);font-size:14px;
+}
+.info-row span:first-child{color:var(--muted);flex-shrink:0}
+.info-row span:last-child{text-align:right;overflow-wrap:anywhere}
+
+/* マイメニュー */
 .profile-hero{
-  height:405px;position:relative;overflow:hidden;
-  background:linear-gradient(145deg,#23c4b9 0%,#30a9e8 43%,#1749db 100%);
-  clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);
-  color:#fff;text-align:center;padding-top:78px;
+  position:relative;overflow:hidden;text-align:center;color:#fff;
+  background:linear-gradient(145deg,#23bdb3 0%,#30a5df 48%,#2455d0 100%);
+  padding:42px 20px 48px;border-radius:14px;margin-bottom:25px;
 }
 .profile-hero:before{
   content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(
-    145deg,transparent 0,transparent 42px,
-    #ffffff17 43px,#ffffff17 68px
-  );
+  background:repeating-linear-gradient(145deg,transparent 0,transparent 42px,#ffffff17 43px,#ffffff17 68px);
 }
 .profile-content{position:relative;z-index:1}
 .avatar{
-  width:112px;height:112px;border-radius:50%;
-  margin:0 auto 14px;background:#fff;color:#168d7b;
+  width:94px;height:94px;border-radius:50%;margin:0 auto 13px;
+  background:#fff;color:#168d7b;border:4px solid #ffffffbb;
   display:flex;align-items:center;justify-content:center;
-  font-size:48px;border:5px solid #ffffffaa;
+  font-size:40px;font-weight:900;
 }
 .member-name{
-  font-size:22px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-  gap:10px;flex-wrap:wrap;
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:10px;font-size:22px;font-weight:900;
 }
 .edit-name{
-  border:1px solid #fff;background:#ffffff18;color:white;
-  border-radius:5px;padding:4px 9px;font-size:12px;
+  border:1px solid #fff;background:#ffffff20;color:#fff;
+  border-radius:6px;padding:6px 10px;font-size:12px;font-weight:800;
 }
 .member-label{
   display:inline-block;background:#fff;color:#2455a3;
-  border-radius:30px;padding:11px 25px;
-  margin-top:22px;font-size:14px;font-weight:700;
+  border-radius:30px;padding:10px 22px;margin-top:17px;
+  font-size:13px;font-weight:900;
 }
 .member-label span{color:#333;margin-right:8px}
-
-/* メインコンテンツ */
-.content{padding:25px 20px 45px}
-.section-title{
-  font-size:23px;font-weight:800;margin:15px 0 20px;
-}
 .notice-list{border-top:1px solid var(--line)}
-.notice-item{
-  padding:17px 0;border-bottom:1px solid var(--line);
-  position:relative;
-}
-.notice-date{font-size:13px;color:#888;margin-bottom:6px}
-.notice-text{font-size:15px;color:var(--green);font-weight:700}
-.notice-dot{
-  position:absolute;right:0;top:25px;
-  width:9px;height:9px;border-radius:50%;background:#ed617b;
-}
-.service-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:12px;margin-top:15px;
-}
-.service-card{
-  border:1px solid #e7e7e7;border-radius:12px;
-  padding:17px 13px;text-decoration:none;color:#222;
-  background:#fff;min-height:88px;
-  display:flex;align-items:center;gap:10px;
-  box-shadow:0 2px 7px #00000008;
-}
-.service-icon{
-  width:38px;height:38px;border-radius:10px;
-  background:#e8f6f2;color:var(--green);
-  display:flex;align-items:center;justify-content:center;
-  font-size:19px;font-weight:800;flex-shrink:0;
-}
-.service-card strong{font-size:13px}
-.service-card small{display:block;color:#888;font-size:10px;margin-top:4px}
-.info-card{
-  border:1px solid var(--line);border-radius:12px;
-  padding:18px;margin-top:14px;background:#fff;
-}
-.info-row{
-  display:flex;justify-content:space-between;gap:12px;
-  padding:12px 0;border-bottom:1px solid #eee;font-size:13px;
-}
-.info-row:last-child{border-bottom:0}
-.info-row span:first-child{color:#777}
-.info-row span:last-child{text-align:right;overflow-wrap:anywhere}
-.action-button{
-  width:100%;height:46px;border:1px solid #ddd;
-  border-radius:8px;background:#fff;margin-top:10px;
-  font-weight:700;font-size:13px;
-}
-.action-button.green{background:var(--green);color:white;border-color:var(--green)}
-footer{
-  border-top:1px solid var(--line);padding:25px 15px;
-  text-align:center;color:#888;font-size:11px;line-height:1.9;
-}
+.notice-item{padding:15px 2px;border-bottom:1px solid var(--line)}
+.notice-date{font-size:12px;color:var(--muted);margin-bottom:5px}
+.notice-text{font-size:14px;color:#075f4d;font-weight:800}
 
-/* サイドメニュー */
-.drawer-bg{
-  position:fixed;inset:0;background:#0007;z-index:40;
+/* 予約 */
+.slot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.slot-button{
+  min-height:48px;border:1px solid #bfc8c4;border-radius:8px;
+  background:#fff;color:#202124;font-weight:800;
 }
-.drawer{
-  position:fixed;top:0;bottom:0;left:0;width:min(300px,85vw);
-  background:#fff;z-index:41;padding:22px;
-  transform:translateX(-105%);transition:.25s;
-}
-.drawer.open{transform:translateX(0)}
-.drawer-head{font-size:20px;font-weight:900;margin:12px 0 28px}
-.drawer a,.drawer button{
-  display:block;width:100%;padding:16px 5px;
-  border:0;border-bottom:1px solid #eee;
-  text-align:left;text-decoration:none;color:#333;background:#fff;
-  font-size:14px;
-}
-.drawer .close-drawer{color:var(--green);font-weight:700}
+.slot-button:hover{border-color:var(--green);background:#f0faf6}
+.slot-button.selected{background:var(--green);border-color:var(--green);color:#fff}
+.slot-button:disabled{background:#ecefee;color:#858b88;border-color:#ddd;cursor:not-allowed}
+.reservation-result{margin-top:16px}
 
-/* 名前・パスワード */
+/* モーダル */
 .modal-bg{
-  position:fixed;inset:0;background:#0008;z-index:60;
-  display:flex;align-items:center;justify-content:center;padding:20px;
+  position:fixed;inset:0;background:#0008;z-index:80;
+  display:flex;align-items:center;justify-content:center;padding:18px;
 }
 .modal{
-  background:white;border-radius:14px;padding:23px;
-  width:100%;max-width:400px;
+  width:100%;max-width:440px;background:#fff;border-radius:13px;
+  padding:23px;max-height:90vh;overflow:auto;box-shadow:0 12px 40px #0003;
 }
-.modal h3{margin:0 0 18px}
-.modal input{
-  width:100%;height:45px;border:1px solid #ddd;
-  border-radius:7px;padding:0 10px;margin:7px 0 13px;
+.modal h2{font-size:20px;margin:0 0 15px}
+.modal-actions{display:flex;gap:9px;margin-top:18px}
+.modal-actions button{flex:1}
+.drawer-bg{position:fixed;inset:0;background:#0007;z-index:50}
+.mobile-drawer{
+  position:fixed;top:0;bottom:0;left:0;width:min(290px,85vw);
+  background:#fff;z-index:51;padding:20px;
+  transform:translateX(-105%);transition:.2s;overflow:auto;
 }
-.modal-actions{display:flex;gap:9px}
-.modal-actions button{flex:1;height:43px;border-radius:7px;border:0}
-.modal-cancel{background:#eee}
-.modal-save{background:var(--green);color:white}
+.mobile-drawer.open{transform:translateX(0)}
+.mobile-drawer .nav-link{border-bottom:1px solid #eee;border-radius:0}
+footer{
+  border-top:1px solid var(--line);padding:25px;text-align:center;
+  color:var(--muted);font-size:11px;line-height:1.9;background:#fff;
+}
+footer strong{color:#333}
 
 /* 印刷 */
 #printArea{display:none}
@@ -259,196 +283,415 @@ footer{
   body *{visibility:hidden!important}
   #printArea,#printArea *{visibility:visible!important}
   #printArea{
-    display:block!important;position:absolute;left:0;top:0;
-    width:100%;color:#222;background:#fff;
-    font-family:"Yu Gothic",Meiryo,sans-serif;
+    display:block!important;position:absolute;left:0;top:0;width:100%;
+    color:#222;background:#fff;font-family:"Yu Gothic",Meiryo,sans-serif;
   }
-  .print-head{
-    border-bottom:3px solid #07866d;padding-bottom:15px;
-    margin-bottom:25px;
-  }
+  .print-head{border-bottom:3px solid #07866d;padding-bottom:15px;margin-bottom:25px}
   .print-company{font-size:25px;font-weight:900}
   .print-title{font-size:20px;margin-top:24px;text-align:center}
   .print-table{width:100%;border-collapse:collapse;margin-top:25px}
-  .print-table th,.print-table td{
-    border:1px solid #ccc;padding:13px;text-align:left;font-size:13px;
-  }
-  .print-table th{width:32%;background:#f4f7f6}
-  .print-note{font-size:11px;color:#777;margin-top:35px;line-height:1.8}
+  .print-table th,.print-table td{border:1px solid #bbb;padding:13px;text-align:left;font-size:13px}
+  .print-table th{width:32%;background:#f1f5f3}
+  .print-note{font-size:11px;color:#555;margin-top:35px;line-height:1.8}
 }
-@media(max-width:420px){
-  .logo{font-size:18px}
-  .profile-hero{height:380px;padding-top:65px}
-  .content{padding-left:17px;padding-right:17px}
-  .service-grid{gap:9px}
-  .service-card{padding:13px 9px}
+@media(max-width:850px){
+  .sidebar{display:none}
+  .menu-toggle{display:inline-flex}
+  .page-inner{padding:22px 17px}
+}
+@media(max-width:600px){
+  header{padding:0 13px}
+  .logo{font-size:17px}
+  .header-button{padding:8px 10px;font-size:12px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .hero{padding:27px 20px}
+  .hero h1{font-size:23px}
+  .page-title{font-size:24px}
+  .slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info-row{font-size:13px}
+  .profile-hero{padding:35px 15px 42px}
 }
 </style>
 </head>
+
 <body>
 
-<!-- 最初の案内画面 -->
-<section id="welcome">
-  <div class="welcome-inner">
-    <div class="welcome-logo"><span class="welcome-mark">GS</span>GATE SQUARE</div>
-    <div class="welcome-symbol">GS</div>
-    <h1>GATE SQUARE公式<br>マイメニューへようこそ</h1>
-    <p>会員情報や各種サービスを<br>こちらからご利用いただけます。</p>
-    <button class="start-button" onclick="showLogin()">スタート</button>
+<header>
+  <button class="header-button menu-toggle" onclick="toggleMobileMenu()">☰ メニュー</button>
+  <a class="logo" href="#" onclick="showPage('home');return false">
+    <span class="logo-mark">GS</span>GATE SQUARE
+  </a>
+  <div class="header-actions">
+    <button class="header-button" id="myMenuHeaderButton" onclick="requireLoginForMyMenu()">マイメニュー</button>
   </div>
-</section>
+</header>
 
-<!-- ログイン画面 -->
-<section id="loginPage" class="hidden">
-  <header>
-    <button class="menu-button" onclick="showWelcome()">‹<small>戻る</small></button>
-    <div class="logo"><span class="logo-mark">GS</span>GATE SQUARE</div>
-    <div class="header-right">●</div>
-  </header>
-  <div class="login-box">
-    <h1>ログイン</h1>
-    <div class="sub">GATE SQUARE公式マイメニュー</div>
-    <form id="loginForm">
-      <div class="field">
-        <label for="email">メールアドレス</label>
-        <input id="email" type="email" autocomplete="username" required placeholder="メールアドレス">
+<!-- ログイン前 -->
+<section id="authScreen" class="center-screen">
+  <div class="auth-box">
+    <div class="auth-logo"><span class="logo-mark">GS</span>GATE SQUARE</div>
+    <div class="auth-symbol">GS</div>
+    <h1>公式ポータルサイト</h1>
+    <p class="auth-sub">会員向けサービスをご利用いただけます。</p>
+
+    <div class="auth-tabs">
+      <button class="secondary active" id="loginTab" onclick="setAuthMode('login')">ログイン</button>
+      <button class="secondary" id="signupTab" onclick="setAuthMode('signup')">新規登録</button>
+    </div>
+
+    <form id="authForm">
+      <div class="field" id="authNameField" style="display:none">
+        <label for="authName">会員名</label>
+        <input id="authName" maxlength="40" placeholder="会員名">
       </div>
       <div class="field">
-        <label for="password">パスワード</label>
-        <input id="password" type="password" autocomplete="current-password" required placeholder="パスワード">
+        <label for="authEmail">メールアドレス</label>
+        <input id="authEmail" type="email" autocomplete="username" required placeholder="メールアドレス">
       </div>
-      <button class="primary-button" id="loginButton" type="submit">ログイン</button>
-      <div id="loginMessage" class="message"></div>
+      <div class="field">
+        <label for="authPassword">パスワード</label>
+        <input id="authPassword" type="password" autocomplete="current-password" required placeholder="パスワード">
+      </div>
+      <button class="primary full" id="authSubmit" type="submit">ログイン</button>
+      <div id="authMessage" class="auth-message" aria-live="polite"></div>
     </form>
-    <button class="back-button" onclick="showWelcome()">最初の画面へ戻る</button>
+    <p class="small muted" style="text-align:center;margin-top:24px">
+      GATE SQUARE OFFICIAL PORTAL
+    </p>
   </div>
 </section>
 
-<!-- ログイン後のメイン画面 -->
-<section id="mainPage" class="hidden">
-  <header>
-    <button class="menu-button" onclick="openDrawer()">
-      <span class="hamburger">☰</span><small>MENU</small>
-    </button>
-    <div class="logo"><span class="logo-mark">GS</span>GATE SQUARE</div>
-    <div class="header-right">♧</div>
-  </header>
+<!-- ポータル本体 -->
+<div id="portal" class="hidden">
+  <div class="portal-layout">
 
-  <div class="profile-hero">
-    <div class="profile-content">
-      <div class="avatar">♙</div>
-      <div class="member-name">
-        <span id="heroName">会員</span>
-        <button class="edit-name" onclick="openNameModal()">変更</button>
-      </div>
-      <div class="member-label"><span>GATE SQUARE</span>会員メニュー</div>
-    </div>
+    <aside class="sidebar">
+      <div class="sidebar-label">メインメニュー</div>
+      <button class="nav-link active" data-page="home" onclick="showPage('home')"><span class="nav-icon">⌂</span>ホーム</button>
+      <button class="nav-link" data-page="company" onclick="showPage('company')"><span class="nav-icon">▣</span>会社詳細</button>
+      <button class="nav-link" data-page="settings" onclick="showPage('settings')"><span class="nav-icon">⚙</span>設定</button>
+      <button class="nav-link" data-page="services" onclick="showPage('services')"><span class="nav-icon">▦</span>サービス</button>
+      <button class="nav-link" data-page="reservation" onclick="showPage('reservation')"><span class="nav-icon">▣</span>予約</button>
+      <div class="sidebar-label" style="margin-top:20px">会員メニュー</div>
+      <button class="nav-link" data-page="mymenu" onclick="showPage('mymenu')"><span class="nav-icon">♙</span>マイメニュー</button>
+      <button class="nav-link" onclick="logout()"><span class="nav-icon">↪</span>ログアウト</button>
+    </aside>
+
+    <main class="main-area">
+
+      <!-- ホーム -->
+      <section class="page active" id="page-home">
+        <div class="page-inner">
+          <div class="hero">
+            <div class="hero-content">
+              <h1>GATE SQUARE ポータル</h1>
+              <p>各種サービスや会員情報を、こちらからご利用いただけます。</p>
+              <div class="hero-tag">GATE SQUARE OFFICIAL PORTAL</div>
+            </div>
+          </div>
+
+          <div class="page-heading">
+            <div>
+              <h1 class="page-title">ホーム</h1>
+              <p class="page-lead">GATE SQUARE公式ポータルサイトへようこそ。</p>
+            </div>
+          </div>
+
+          <h2 class="section-title">お知らせ</h2>
+          <div class="card">
+            <div class="notice-list">
+              <div class="notice-item">
+                <div class="notice-date">2026年11月20日</div>
+                <div class="notice-text">GATE SQUAREポータルサイトをリニューアルしました。</div>
+              </div>
+              <div class="notice-item">
+                <div class="notice-date">GATE SQUAREからのお知らせ</div>
+                <div class="notice-text">最新のお知らせは、こちらに掲載します。</div>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-title">サービス</h2>
+          <div class="grid-2">
+            <a class="service-card" href="https://itzy2.github.io/test/">
+              <span class="service-icon">試</span>
+              <span><strong>ORBiS TEST</strong><small>オンラインテストサービス</small></span>
+            </a>
+            <a class="service-card" href="https://itzy2.github.io/kabu/">
+              <span class="service-icon">株</span>
+              <span><strong>STOCK POINT</strong><small>株式取引シミュレーション</small></span>
+            </a>
+            <a class="service-card" href="https://itzy2.github.io/tango/">
+              <span class="service-icon">英</span>
+              <span><strong>TANGO</strong><small>英単語学習サービス</small></span>
+            </a>
+            <button class="service-card" onclick="showPage('reservation')" style="text-align:left">
+              <span class="service-icon">予</span>
+              <span><strong>GATE SQUARE予約</strong><small>予約・予約確認</small></span>
+            </button>
+          </div>
+
+          <h2 class="section-title">会員情報</h2>
+          <div class="card">
+            <div class="info-list">
+              <div class="info-row"><span>会員名</span><strong id="homeName">---</strong></div>
+              <div class="info-row"><span>メールアドレス</span><span id="homeEmail">---</span></div>
+            </div>
+            <button class="primary" style="margin-top:16px" onclick="showPage('mymenu')">マイメニューを開く</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 会社詳細 -->
+      <section class="page" id="page-company">
+        <div class="page-inner">
+          <h1 class="page-title">会社詳細</h1>
+          <p class="page-lead">GATE SQUAREの会社情報です。</p>
+          <div class="card">
+            <div class="info-list">
+              <div class="info-row"><span>会社名</span><strong>GATE SQUARE</strong></div>
+              <div class="info-row"><span>代表者</span><span>深海</span></div>
+              <div class="info-row"><span>所在地</span><span>岐阜県瑞浪市</span></div>
+              <div class="info-row"><span>設立日</span><span>2024年11月2日</span></div>
+              <div class="info-row"><span>連絡先</span><a href="mailto:satera.razupai@gmail.com">satera.razupai@gmail.com</a></div>
+              <div class="info-row"><span>公式ホームページ</span><a href="https://itzy2.github.io/" target="_blank" rel="noopener">GATE SQUARE</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 設定 -->
+      <section class="page" id="page-settings">
+        <div class="page-inner">
+          <h1 class="page-title">設定</h1>
+          <p class="page-lead">アカウントや会員情報の設定を行えます。</p>
+          <div class="card">
+            <h3>会員情報</h3>
+            <p class="muted small">会員名やパスワードなどを変更できます。</p>
+            <button class="secondary full" onclick="openNameModal()">会員名を変更する</button>
+            <button class="secondary full" style="margin-top:10px" onclick="openPasswordModal()">パスワードを変更する</button>
+            <button class="secondary full" style="margin-top:10px" onclick="printMember()">会員情報を印刷する</button>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>ログイン情報</h3>
+            <p class="muted small">現在ログインしているアカウント</p>
+            <div class="info-list">
+              <div class="info-row"><span>メールアドレス</span><span id="settingsEmail">---</span></div>
+              <div class="info-row"><span>会員ID</span><span id="settingsId">---</span></div>
+            </div>
+            <button class="secondary full" style="margin-top:15px" onclick="refreshProfile()">会員情報を更新する</button>
+            <button class="secondary full" style="margin-top:10px" onclick="logout()">ログアウト</button>
+          </div>
+          <div class="card" style="margin-top:16px;border-color:#e8caca">
+            <h3 style="color:var(--danger)">退会</h3>
+            <p class="small muted">退会すると、GATE SQUAREポータルの会員利用を停止する申請を行います。共通ログインを利用する他サービスのアカウント自体は削除しません。</p>
+            <button class="danger full" onclick="openWithdrawModal()">退会手続きへ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- サービス -->
+      <section class="page" id="page-services">
+        <div class="page-inner">
+          <h1 class="page-title">サービス</h1>
+          <p class="page-lead">GATE SQUAREが提供するサービスです。</p>
+          <div class="grid-2">
+            <a class="service-card" href="https://itzy2.github.io/test/">
+              <span class="service-icon">試</span>
+              <span><strong>ORBiS TEST</strong><small>オンラインテスト・試験サービス</small></span>
+            </a>
+            <a class="service-card" href="https://itzy2.github.io/kabu/">
+              <span class="service-icon">株</span>
+              <span><strong>STOCK POINT</strong><small>株式取引シミュレーション</small></span>
+            </a>
+            <a class="service-card" href="https://itzy2.github.io/tango/">
+              <span class="service-icon">英</span>
+              <span><strong>TANGO</strong><small>英単語学習サービス</small></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 予約 -->
+      <section class="page" id="page-reservation">
+        <div class="page-inner">
+          <h1 class="page-title">予約</h1>
+          <p class="page-lead">ログインせずに予約できます。お名前とメールアドレスを入力してください。</p>
+
+          <div class="notice">
+            予約枠は10:00から18:10までです。利用時間は60分、入れ替え時間は10分です。
+          </div>
+
+          <div class="card" style="margin-top:18px">
+            <h3>予約情報の入力</h3>
+            <div class="field">
+              <label for="reservationName">お名前</label>
+              <input id="reservationName" maxlength="60" placeholder="お名前">
+            </div>
+            <div class="field">
+              <label for="reservationEmail">メールアドレス</label>
+              <input id="reservationEmail" type="email" maxlength="254" placeholder="メールアドレス">
+            </div>
+            <div class="field">
+              <label for="reservationDate">予約日</label>
+              <input id="reservationDate" type="date">
+            </div>
+            <div class="field">
+              <label>予約時間</label>
+              <div id="slotGrid" class="slot-grid"></div>
+            </div>
+            <button class="primary full" id="reserveButton" onclick="submitReservation()">この内容で予約する</button>
+            <div id="reservationMessage" class="reservation-result" aria-live="polite"></div>
+          </div>
+
+          <div class="card" style="margin-top:18px">
+            <h3>予約の確認・キャンセル</h3>
+            <div class="field">
+              <label for="lookupNumber">予約番号</label>
+              <input id="lookupNumber" placeholder="予約番号">
+            </div>
+            <div class="field">
+              <label for="lookupEmail">予約時のメールアドレス</label>
+              <input id="lookupEmail" type="email" placeholder="メールアドレス">
+            </div>
+            <button class="secondary full" onclick="lookupReservation()">予約を確認する</button>
+            <div id="lookupMessage" class="reservation-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- マイメニュー -->
+      <section class="page" id="page-mymenu">
+        <div class="page-inner">
+          <h1 class="page-title">マイメニュー</h1>
+          <p class="page-lead">会員情報の確認やアカウント設定を行えます。</p>
+
+          <div class="profile-hero">
+            <div class="profile-content">
+              <div class="avatar">♙</div>
+              <div class="member-name">
+                <span id="heroName">会員</span>
+                <button class="edit-name" onclick="openNameModal()">名前を変更</button>
+              </div>
+              <div class="member-label"><span>GATE SQUARE</span>会員メニュー</div>
+            </div>
+          </div>
+
+          <h2 class="section-title">会員情報</h2>
+          <div class="card">
+            <div class="info-list">
+              <div class="info-row"><span>会員名</span><strong id="infoName">---</strong></div>
+              <div class="info-row"><span>会員ID</span><span id="infoId">---</span></div>
+              <div class="info-row"><span>メールアドレス</span><span id="infoEmail">---</span></div>
+              <div class="info-row"><span>登録日</span><span id="infoCreated">---</span></div>
+            </div>
+          </div>
+
+          <h2 class="section-title">アカウント設定</h2>
+          <div class="card">
+            <button class="secondary full" onclick="openNameModal()">会員名を変更する</button>
+            <button class="secondary full" style="margin-top:10px" onclick="openPasswordModal()">パスワードを変更する</button>
+            <button class="secondary full" style="margin-top:10px" onclick="printMember()">会員情報を印刷する</button>
+            <button class="secondary full" style="margin-top:10px" onclick="refreshProfile()">情報を更新する</button>
+            <button class="secondary full" style="margin-top:10px" onclick="logout()">ログアウト</button>
+          </div>
+
+          <h2 class="section-title">退会</h2>
+          <div class="card">
+            <p class="small muted">ポータルの利用停止を申請します。共通ログインを利用する他サービスへの影響を避けるため、Supabase Authのアカウント自体は削除しません。</p>
+            <button class="danger full" onclick="openWithdrawModal()">退会手続きへ</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <strong>GATE SQUARE</strong><br>
+        GATE SQUARE OFFICIAL PORTAL<br>
+        <a href="https://itzy2.github.io/">公式ホームページ</a><br>
+        © GATE SQUARE
+      </footer>
+    </main>
   </div>
+</div>
 
-  <main class="content">
-    <h2 class="section-title">お知らせ</h2>
-    <div class="notice-list" id="noticeList">
-      <div class="notice-item">
-        <div class="notice-date">GATE SQUAREからのお知らせ</div>
-        <div class="notice-text">現在、新しいお知らせはありません。</div>
-      </div>
-    </div>
-
-    <h2 class="section-title" style="margin-top:34px">サービスメニュー</h2>
-    <div class="service-grid">
-      <a class="service-card" href="https://itzy2.github.io/test/">
-        <span class="service-icon">試</span>
-        <span><strong>ORBiS TEST</strong><small>オルビステスト</small></span>
-      </a>
-      <a class="service-card" href="https://itzy2.github.io/kabu/">
-        <span class="service-icon">株</span>
-        <span><strong>STOCK POINT</strong><small>株式取引サービス</small></span>
-      </a>
-      <a class="service-card" href="https://itzy2.github.io/tango/">
-        <span class="service-icon">英</span>
-        <span><strong>TANGO</strong><small>英単語学習</small></span>
-      </a>
-      <a class="service-card" href="https://itzy2.github.io/gatesquare_Official/">
-        <span class="service-icon">予</span>
-        <span><strong>GATE SQUARE予約</strong><small>予約・確認</small></span>
-      </a>
-    </div>
-
-    <h2 class="section-title" style="margin-top:35px">会員情報</h2>
-    <div class="info-card">
-      <div class="info-row"><span>会員名</span><span id="infoName">---</span></div>
-      <div class="info-row"><span>会員ID</span><span id="infoId">---</span></div>
-      <div class="info-row"><span>メールアドレス</span><span id="infoEmail">---</span></div>
-      <div class="info-row"><span>登録日</span><span id="infoCreated">---</span></div>
-    </div>
-
-    <h2 class="section-title" style="margin-top:35px">アカウント設定</h2>
-    <button class="action-button" onclick="openNameModal()">会員名を変更する</button>
-    <button class="action-button" onclick="openPasswordModal()">パスワードを変更する</button>
-    <button class="action-button" onclick="printMember()">会員情報を印刷する</button>
-    <button class="action-button" onclick="refreshProfile()">情報を更新する</button>
-    <button class="action-button" onclick="logout()">ログアウト</button>
-  </main>
-
-  <footer>
-    <strong>株式会社ゲートスクエア</strong><br>
-    GATE SQUARE OFFICIAL MY MENU<br>
-    © GATE SQUARE
-  </footer>
-</section>
-
-<!-- サイドメニュー -->
-<div id="drawerBg" class="drawer-bg hidden" onclick="closeDrawer()"></div>
-<nav id="drawer" class="drawer">
-  <div class="drawer-head">GATE SQUARE</div>
-  <a href="#top" onclick="closeDrawer()">トップ</a>
-  <a href="#noticeList" onclick="closeDrawer()">お知らせ</a>
-  <a href="https://itzy2.github.io/test/">ORBiS TEST</a>
-  <a href="https://itzy2.github.io/kabu/">STOCK POINT</a>
-  <a href="https://itzy2.github.io/tango/">TANGO</a>
-  <a href="https://itzy2.github.io/gatesquare_Official/">GATE SQUARE予約</a>
-  <button onclick="openNameModal();closeDrawer()">会員名の変更</button>
-  <button onclick="openPasswordModal();closeDrawer()">パスワード変更</button>
-  <button onclick="printMember();closeDrawer()">会員情報を印刷</button>
-  <button onclick="logout()">ログアウト</button>
-  <button class="close-drawer" onclick="closeDrawer()">閉じる ×</button>
+<!-- モバイルメニュー -->
+<div id="drawerBg" class="drawer-bg hidden" onclick="closeMobileMenu()"></div>
+<nav id="mobileDrawer" class="mobile-drawer">
+  <div style="font-size:20px;font-weight:900;margin:10px 0 25px">GATE SQUARE</div>
+  <button class="nav-link" onclick="showPage('home');closeMobileMenu()">⌂ ホーム</button>
+  <button class="nav-link" onclick="showPage('company');closeMobileMenu()">▣ 会社詳細</button>
+  <button class="nav-link" onclick="showPage('settings');closeMobileMenu()">⚙ 設定</button>
+  <button class="nav-link" onclick="showPage('services');closeMobileMenu()">▦ サービス</button>
+  <button class="nav-link" onclick="showPage('reservation');closeMobileMenu()">▣ 予約</button>
+  <button class="nav-link" onclick="showPage('mymenu');closeMobileMenu()">♙ マイメニュー</button>
+  <button class="nav-link" onclick="logout()">↪ ログアウト</button>
+  <button class="secondary full" style="margin-top:20px" onclick="closeMobileMenu()">閉じる</button>
 </nav>
 
 <!-- 会員名変更 -->
 <div id="nameModal" class="modal-bg hidden">
   <div class="modal">
-    <h3>会員名の変更</h3>
-    <label>新しい会員名</label>
-    <input id="newName" maxlength="40" placeholder="会員名を入力">
-    <div class="modal-actions">
-      <button class="modal-cancel" onclick="closeModal('nameModal')">キャンセル</button>
-      <button class="modal-save" onclick="saveName()">保存する</button>
+    <h2>会員名の変更</h2>
+    <div class="field">
+      <label for="newName">新しい会員名</label>
+      <input id="newName" maxlength="40" placeholder="会員名を入力">
     </div>
-    <div id="nameMessage" class="message"></div>
+    <div class="modal-actions">
+      <button class="secondary" onclick="closeModal('nameModal')">キャンセル</button>
+      <button class="primary" onclick="saveName()">保存する</button>
+    </div>
+    <div id="nameMessage"></div>
   </div>
 </div>
 
 <!-- パスワード変更 -->
 <div id="passwordModal" class="modal-bg hidden">
   <div class="modal">
-    <h3>パスワード変更</h3>
-    <label>新しいパスワード</label>
-    <input id="newPassword" type="password" minlength="6" placeholder="6文字以上">
-    <label>新しいパスワード（確認）</label>
-    <input id="confirmPassword" type="password" minlength="6" placeholder="もう一度入力">
-    <div class="modal-actions">
-      <button class="modal-cancel" onclick="closeModal('passwordModal')">キャンセル</button>
-      <button class="modal-save" onclick="savePassword()">変更する</button>
+    <h2>パスワードの変更</h2>
+    <p class="small muted">現在のパスワードを確認してから変更します。</p>
+    <div class="field">
+      <label for="currentPassword">現在のパスワード</label>
+      <input id="currentPassword" type="password" autocomplete="current-password">
     </div>
-    <div id="passwordMessage" class="message"></div>
+    <div class="field">
+      <label for="newPassword">新しいパスワード</label>
+      <input id="newPassword" type="password" minlength="6" autocomplete="new-password" placeholder="6文字以上">
+    </div>
+    <div class="field">
+      <label for="confirmPassword">新しいパスワード（確認）</label>
+      <input id="confirmPassword" type="password" minlength="6" autocomplete="new-password">
+    </div>
+    <div class="modal-actions">
+      <button class="secondary" onclick="closeModal('passwordModal')">キャンセル</button>
+      <button class="primary" onclick="savePassword()">変更する</button>
+    </div>
+    <div id="passwordMessage"></div>
   </div>
 </div>
 
-<!-- 印刷専用 -->
+<!-- 退会確認 -->
+<div id="withdrawModal" class="modal-bg hidden">
+  <div class="modal">
+    <h2 style="color:var(--danger)">退会の確認</h2>
+    <p>GATE SQUAREポータルの利用停止を申請します。</p>
+    <p class="small muted">この処理ではポータルの退会日時を記録し、ログアウトします。ORBiS TESTやSTOCK POINTなどで共通利用しているログインアカウント自体は削除しません。</p>
+    <div class="field">
+      <label for="withdrawConfirm">確認のため「退会する」と入力してください</label>
+      <input id="withdrawConfirm" placeholder="退会する">
+    </div>
+    <div class="modal-actions">
+      <button class="secondary" onclick="closeModal('withdrawModal')">戻る</button>
+      <button class="danger" onclick="submitWithdrawal()">退会する</button>
+    </div>
+    <div id="withdrawMessage"></div>
+  </div>
+</div>
+
+<!-- 印刷用 -->
 <div id="printArea">
   <div class="print-head">
     <div class="print-company">GATE SQUARE</div>
-    <div style="font-size:12px;color:#777">株式会社ゲートスクエア</div>
+    <div style="font-size:12px;color:#555">GATE SQUARE 会員情報</div>
   </div>
   <div class="print-title">会員情報確認書</div>
   <table class="print-table">
@@ -456,15 +699,18 @@ footer{
     <tr><th>会員ID</th><td id="printId"></td></tr>
     <tr><th>メールアドレス</th><td id="printEmail"></td></tr>
     <tr><th>登録日</th><td id="printCreated"></td></tr>
-    <tr><th>利用サービス</th><td>ORBiS TEST / STOCK POINT / TANGO / GATE SQUARE予約</td></tr>
+    <tr><th>利用サービス</th><td>ORBiS TEST / STOCK POINT / TANGO</td></tr>
   </table>
   <div class="print-note">
-    本書はGATE SQUARE公式マイメニューに登録された会員情報を表示したものです。<br>
-    株式会社ゲートスクエア
+    本書はGATE SQUARE公式ポータルに登録された会員情報を表示したものです。<br>
+    GATE SQUARE
   </div>
 </div>
 
 <script>
+/* ==========================================
+   Supabase 接続設定
+========================================== */
 const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
@@ -474,47 +720,127 @@ const supabaseClient = window.supabase.createClient(
 );
 
 let currentUser = null;
-let currentProfile = null;
+let currentProfile = {};
+let authMode = "login";
+let selectedSlot = "";
 
-function showPage(id){
-  ["welcome","loginPage","mainPage"].forEach(page=>{
-    document.getElementById(page).classList.add("hidden");
-  });
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo(0,0);
+const SLOT_TIMES = [
+  "10:00","11:10","12:20","13:30",
+  "14:40","15:50","17:00","18:10"
+];
+
+/* ==========================================
+   共通処理
+========================================== */
+function el(id){return document.getElementById(id)}
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
 }
-function showWelcome(){showPage("welcome")}
-function showLogin(){showPage("loginPage")}
-
-document.getElementById("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const button=document.getElementById("loginButton");
-  const message=document.getElementById("loginMessage");
-  button.disabled=true;
-  button.textContent="ログイン中...";
-  message.textContent="";
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-
-  const {data,error}=await supabaseClient.auth.signInWithPassword({
-    email,password
-  });
-
-  button.disabled=false;
-  button.textContent="ログイン";
-
-  if(error){
-    message.textContent="ログインできませんでした："+error.message;
+function showMessage(id,message,type="error"){
+  const node=el(id);
+  if(!node)return;
+  node.className=type;
+  node.textContent=message;
+}
+function clearMessage(id){
+  const node=el(id);
+  if(node){node.className="";node.textContent="";}
+}
+function showAuth(){
+  el("authScreen").classList.remove("hidden");
+  el("portal").classList.add("hidden");
+}
+function showPortal(){
+  el("authScreen").classList.add("hidden");
+  el("portal").classList.remove("hidden");
+}
+function showPage(page){
+  if(!currentUser && page!=="reservation"){
+    showAuth();
     return;
   }
-  currentUser=data.user;
-  await loadProfile();
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const target=el("page-"+page);
+  if(target)target.classList.add("active");
+  document.querySelectorAll(".sidebar .nav-link").forEach(link=>{
+    link.classList.toggle("active",link.dataset.page===page);
+  });
+  if(page==="reservation")loadReservationSlots();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function requireLoginForMyMenu(){
+  if(currentUser)showPage("mymenu");
+  else showAuth();
+}
+function closeModal(id){el(id).classList.add("hidden")}
+function openModal(id){el(id).classList.remove("hidden")}
+
+/* ==========================================
+   ログイン・新規登録
+========================================== */
+function setAuthMode(mode){
+  authMode=mode;
+  el("loginTab").classList.toggle("active",mode==="login");
+  el("signupTab").classList.toggle("active",mode==="signup");
+  el("authNameField").style.display=mode==="signup"?"block":"none";
+  el("authSubmit").textContent=mode==="login"?"ログイン":"新規登録";
+  el("authPassword").autocomplete=mode==="login"?"current-password":"new-password";
+  clearMessage("authMessage");
+}
+el("authForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=el("authSubmit");
+  button.disabled=true;
+  button.textContent=authMode==="login"?"ログイン中...":"登録中...";
+  clearMessage("authMessage");
+
+  const email=el("authEmail").value.trim();
+  const password=el("authPassword").value;
+  const name=el("authName").value.trim();
+
+  try{
+    if(authMode==="login"){
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      currentUser=data.user;
+      await loadProfile();
+    }else{
+      if(!name)throw new Error("会員名を入力してください。");
+      if(password.length<6)throw new Error("パスワードは6文字以上にしてください。");
+
+      const {data,error}=await supabaseClient.auth.signUp({
+        email,password,
+        options:{data:{display_name:name,full_name:name}}
+      });
+      if(error)throw error;
+
+      if(data.session){
+        currentUser=data.user;
+        await saveProfileName(name);
+        await loadProfile();
+      }else{
+        showMessage("authMessage","確認メールを送信しました。メール内の案内に従って登録を完了してください。","success");
+      }
+    }
+  }catch(error){
+    showMessage("authMessage","処理できませんでした："+(error.message||"不明なエラー"));
+  }finally{
+    button.disabled=false;
+    button.textContent=authMode==="login"?"ログイン":"新規登録";
+  }
 });
 
+/* ==========================================
+   会員プロフィール
+   既存の public.profiles (id, display_name) を利用
+========================================== */
 async function loadProfile(){
   const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-  if(authError || !user){
-    showLogin();
+  if(authError||!user){
+    currentUser=null;
+    showAuth();
     return;
   }
   currentUser=user;
@@ -527,99 +853,175 @@ async function loadProfile(){
 
   if(error){
     console.error("プロフィール取得エラー",error);
+    currentProfile={};
+  }else{
+    currentProfile=data||{};
   }
-  currentProfile=data || {};
+
   renderProfile();
-  showPage("mainPage");
+  showPortal();
+  showPage("home");
+}
+
+function getMemberName(){
+  return currentProfile?.display_name ||
+    currentUser?.user_metadata?.display_name ||
+    currentUser?.user_metadata?.full_name ||
+    currentUser?.user_metadata?.name ||
+    currentUser?.email?.split("@")[0] ||
+    "会員";
 }
 
 function renderProfile(){
   if(!currentUser)return;
 
-  const name=
-    currentProfile?.display_name ||
-    currentUser.user_metadata?.full_name ||
-    currentUser.user_metadata?.name ||
-    currentUser.email?.split("@")[0] ||
-    "会員";
-
+  const name=getMemberName();
+  const email=currentUser.email||"—";
   const created=currentUser.created_at
-    ? new Date(currentUser.created_at).toLocaleDateString("ja-JP")
-    : "—";
+    ?new Date(currentUser.created_at).toLocaleDateString("ja-JP")
+    :"—";
 
-  document.getElementById("heroName").textContent=name+" さん";
-  document.getElementById("infoName").textContent=name;
-  document.getElementById("infoId").textContent=currentUser.id;
-  document.getElementById("infoEmail").textContent=currentUser.email || "—";
-  document.getElementById("infoCreated").textContent=created;
+  el("heroName").textContent=name+" さん";
+  el("infoName").textContent=name;
+  el("infoId").textContent=currentUser.id;
+  el("infoEmail").textContent=email;
+  el("infoCreated").textContent=created;
 
-  document.getElementById("printName").textContent=name;
-  document.getElementById("printId").textContent=currentUser.id;
-  document.getElementById("printEmail").textContent=currentUser.email || "—";
-  document.getElementById("printCreated").textContent=created;
+  el("homeName").textContent=name;
+  el("homeEmail").textContent=email;
+  el("settingsEmail").textContent=email;
+  el("settingsId").textContent=currentUser.id;
+
+  el("printName").textContent=name;
+  el("printId").textContent=currentUser.id;
+  el("printEmail").textContent=email;
+  el("printCreated").textContent=created;
+}
+
+async function saveProfileName(name){
+  if(!currentUser)throw new Error("ログインしてください。");
+
+  const {data,error}=await supabaseClient
+    .from("profiles")
+    .upsert({id:currentUser.id,display_name:name},{onConflict:"id"})
+    .select("display_name")
+    .single();
+
+  if(error)throw error;
+  currentProfile=data||{display_name:name};
+  renderProfile();
 }
 
 function openNameModal(){
   if(!currentUser)return;
-  document.getElementById("newName").value=
-    currentProfile?.display_name || "";
-  document.getElementById("nameMessage").textContent="";
-  document.getElementById("nameModal").classList.remove("hidden");
+  el("newName").value=getMemberName();
+  clearMessage("nameMessage");
+  openModal("nameModal");
 }
 async function saveName(){
-  const name=document.getElementById("newName").value.trim();
-  const message=document.getElementById("nameMessage");
+  const name=el("newName").value.trim();
   if(!name){
-    message.textContent="会員名を入力してください。";
+    showMessage("nameMessage","会員名を入力してください。");
     return;
   }
-  const {error}=await supabaseClient
-    .from("profiles")
-    .update({display_name:name})
-    .eq("id",currentUser.id);
-
-  if(error){
-    message.textContent="変更できませんでした："+error.message;
+  if(name.length>40){
+    showMessage("nameMessage","会員名は40文字以内にしてください。");
     return;
   }
-  currentProfile={...(currentProfile||{}),display_name:name};
-  renderProfile();
-  closeModal("nameModal");
-  alert("会員名を変更しました。");
+  try{
+    await saveProfileName(name);
+    closeModal("nameModal");
+    alert("会員名を変更しました。");
+  }catch(error){
+    showMessage("nameMessage","変更できませんでした："+error.message);
+  }
 }
 
+/* ==========================================
+   パスワード変更
+   現在のパスワードを再確認してから変更
+========================================== */
 function openPasswordModal(){
-  document.getElementById("newPassword").value="";
-  document.getElementById("confirmPassword").value="";
-  document.getElementById("passwordMessage").textContent="";
-  document.getElementById("passwordModal").classList.remove("hidden");
+  ["currentPassword","newPassword","confirmPassword"].forEach(id=>el(id).value="");
+  clearMessage("passwordMessage");
+  openModal("passwordModal");
 }
 async function savePassword(){
-  const password=document.getElementById("newPassword").value;
-  const confirm=document.getElementById("confirmPassword").value;
-  const message=document.getElementById("passwordMessage");
+  const currentPassword=el("currentPassword").value;
+  const password=el("newPassword").value;
+  const confirm=el("confirmPassword").value;
 
+  if(!currentPassword){
+    showMessage("passwordMessage","現在のパスワードを入力してください。");
+    return;
+  }
   if(password.length<6){
-    message.textContent="パスワードは6文字以上にしてください。";
+    showMessage("passwordMessage","新しいパスワードは6文字以上にしてください。");
     return;
   }
   if(password!==confirm){
-    message.textContent="パスワードが一致しません。";
+    showMessage("passwordMessage","新しいパスワードが一致しません。");
     return;
   }
 
-  const {error}=await supabaseClient.auth.updateUser({password});
-  if(error){
-    message.textContent="変更できませんでした："+error.message;
-    return;
+  try{
+    const {error:verifyError}=await supabaseClient.auth.signInWithPassword({
+      email:currentUser.email,
+      password:currentPassword
+    });
+    if(verifyError)throw new Error("現在のパスワードが正しくありません。");
+
+    const {error}=await supabaseClient.auth.updateUser({password});
+    if(error)throw error;
+
+    closeModal("passwordModal");
+    alert("パスワードを変更しました。");
+  }catch(error){
+    showMessage("passwordMessage","変更できませんでした："+error.message);
   }
-  closeModal("passwordModal");
-  alert("パスワードを変更しました。");
 }
 
-function closeModal(id){
-  document.getElementById(id).classList.add("hidden");
+/* ==========================================
+   退会
+   portal_profiles.withdrawn_at に退会日時を記録
+   Supabase Authの共通アカウント自体は削除しない
+========================================== */
+function openWithdrawModal(){
+  el("withdrawConfirm").value="";
+  clearMessage("withdrawMessage");
+  openModal("withdrawModal");
 }
+async function submitWithdrawal(){
+  if(el("withdrawConfirm").value.trim()!=="退会する"){
+    showMessage("withdrawMessage","確認欄に「退会する」と入力してください。");
+    return;
+  }
+  if(!currentUser)return;
+
+  try{
+    const {error}=await supabaseClient
+      .from("portal_profiles")
+      .upsert({
+        user_id:currentUser.id,
+        email:currentUser.email,
+        display_name:getMemberName(),
+        withdrawn_at:new Date().toISOString()
+      },{onConflict:"user_id"});
+
+    if(error)throw error;
+
+    alert("退会申請を受け付けました。ログアウトします。");
+    closeModal("withdrawModal");
+    await logout();
+  }catch(error){
+    showMessage("withdrawMessage",
+      "退会処理に失敗しました。portal_profilesテーブルとRLS設定を確認してください。\n"+error.message);
+  }
+}
+
+/* ==========================================
+   印刷・ログアウト
+========================================== */
 function printMember(){
   if(!currentUser)return;
   renderProfile();
@@ -635,41 +1037,217 @@ async function logout(){
     return;
   }
   currentUser=null;
-  currentProfile=null;
-  showWelcome();
+  currentProfile={};
+  showAuth();
 }
 
-function openDrawer(){
-  document.getElementById("drawer").classList.add("open");
-  document.getElementById("drawerBg").classList.remove("hidden");
+/* ==========================================
+   モバイルメニュー
+========================================== */
+function toggleMobileMenu(){
+  el("mobileDrawer").classList.add("open");
+  el("drawerBg").classList.remove("hidden");
 }
-function closeDrawer(){
-  document.getElementById("drawer").classList.remove("open");
-  document.getElementById("drawerBg").classList.add("hidden");
+function closeMobileMenu(){
+  el("mobileDrawer").classList.remove("open");
+  el("drawerBg").classList.add("hidden");
 }
 
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(session?.user){
-    currentUser=session.user;
-    if(event==="SIGNED_IN" || event==="INITIAL_SESSION"){
-      setTimeout(()=>loadProfile(),0);
+/* ==========================================
+   予約
+   ゲスト予約RPCを利用。ログイン不要。
+========================================== */
+function getLocalDateString(date){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+function setupReservationDate(){
+  const input=el("reservationDate");
+  const today=new Date();
+  const max=new Date(today);
+  max.setMonth(max.getMonth()+2);
+  input.min=getLocalDateString(today);
+  input.max=getLocalDateString(max);
+  input.value=getLocalDateString(today);
+  input.addEventListener("change",()=>{
+    selectedSlot="";
+    loadReservationSlots();
+  });
+}
+async function loadReservationSlots(){
+  const date=el("reservationDate").value;
+  const grid=el("slotGrid");
+  if(!date)return;
+
+  grid.innerHTML="<p class='muted small'>空き状況を確認しています...</p>";
+  selectedSlot="";
+
+  try{
+    const {data,error}=await supabaseClient.rpc("get_portal_booked_slots",{
+      p_date:date
+    });
+    if(error)throw error;
+
+    const booked=(data||[]).map(row=>{
+      if(typeof row==="string")return row;
+      return row.slot_start||row.slot_time||row;
+    });
+
+    grid.innerHTML="";
+    SLOT_TIMES.forEach(time=>{
+      const isBooked=booked.some(value=>String(value).slice(0,5)===time);
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="slot-button";
+      button.textContent=isBooked?time+" 満席":time;
+      button.disabled=isBooked;
+      button.addEventListener("click",()=>{
+        selectedSlot=time;
+        grid.querySelectorAll(".slot-button").forEach(b=>b.classList.remove("selected"));
+        button.classList.add("selected");
+      });
+      grid.appendChild(button);
+    });
+  }catch(error){
+    grid.innerHTML="<p class='error'>予約状況を取得できませんでした。予約用SQLとRPCを確認してください。<br>"+escapeHTML(error.message)+"</p>";
+  }
+}
+
+async function submitReservation(){
+  const name=el("reservationName").value.trim();
+  const email=el("reservationEmail").value.trim();
+  const date=el("reservationDate").value;
+  const message=el("reservationMessage");
+  const button=el("reserveButton");
+
+  message.className="";
+  message.textContent="";
+
+  if(!name||!email||!date||!selectedSlot){
+    showMessage("reservationMessage","お名前・メールアドレス・予約日・時間をすべて入力してください。");
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showMessage("reservationMessage","メールアドレスの形式を確認してください。");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="予約処理中...";
+
+  try{
+    const {data,error}=await supabaseClient.rpc("create_portal_reservation",{
+      p_name:name,
+      p_email:email,
+      p_date:date,
+      p_time:selectedSlot
+    });
+    if(error)throw error;
+
+    let reservationNumber="";
+    if(Array.isArray(data))reservationNumber=data[0]?.reservation_number||"";
+    else reservationNumber=data?.reservation_number||data||"";
+
+    message.className="success";
+    message.innerHTML=
+      "<strong>予約を受け付けました。</strong><br>"+
+      "予約番号："+escapeHTML(reservationNumber||"発行済み")+
+      "<br>予約日："+escapeHTML(date)+
+      "<br>予約時間："+escapeHTML(selectedSlot)+
+      "<br><span class='small'>予約番号を控えてください。</span>";
+
+    selectedSlot="";
+    await loadReservationSlots();
+  }catch(error){
+    showMessage("reservationMessage","予約できませんでした："+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="この内容で予約する";
+  }
+}
+
+async function lookupReservation(){
+  const number=el("lookupNumber").value.trim();
+  const email=el("lookupEmail").value.trim();
+
+  if(!number||!email){
+    showMessage("lookupMessage","予約番号とメールアドレスを入力してください。");
+    return;
+  }
+
+  try{
+    const {data,error}=await supabaseClient.rpc("lookup_portal_reservation",{
+      p_reservation_number:number,
+      p_email:email
+    });
+    if(error)throw error;
+
+    const row=Array.isArray(data)?data[0]:data;
+    if(!row){
+      showMessage("lookupMessage","該当する予約が見つかりませんでした。");
+      return;
     }
-  }else if(event==="SIGNED_OUT"){
+
+    const status=row.status==="cancelled"?"キャンセル済み":"予約受付済み";
+    const html=
+      "<div class='success'>"+
+      "<strong>予約情報</strong><br>"+
+      "予約番号："+escapeHTML(row.reservation_number)+"<br>"+
+      "予約日："+escapeHTML(row.reservation_date)+"<br>"+
+      "予約時間："+escapeHTML(String(row.slot_start||"").slice(0,5))+"<br>"+
+      "お名前："+escapeHTML(row.customer_name)+"<br>"+
+      "状態："+status+
+      (row.status==="cancelled"?"":"<br><button class='danger' style='margin-top:12px' onclick='cancelReservation()'>この予約をキャンセル</button>")+
+      "</div>";
+
+    el("lookupMessage").className="";
+    el("lookupMessage").innerHTML=html;
+  }catch(error){
+    showMessage("lookupMessage","確認できませんでした："+error.message);
+  }
+}
+
+async function cancelReservation(){
+  const number=el("lookupNumber").value.trim();
+  const email=el("lookupEmail").value.trim();
+  if(!confirm("この予約をキャンセルしますか？"))return;
+
+  try{
+    const {error}=await supabaseClient.rpc("cancel_portal_reservation",{
+      p_reservation_number:number,
+      p_email:email
+    });
+    if(error)throw error;
+    showMessage("lookupMessage","予約をキャンセルしました。","success");
+    await loadReservationSlots();
+  }catch(error){
+    showMessage("lookupMessage","キャンセルできませんでした："+error.message);
+  }
+}
+
+/* ==========================================
+   起動時のログイン状態確認
+========================================== */
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
     currentUser=null;
-    currentProfile=null;
-    showWelcome();
+    currentProfile={};
+    showAuth();
   }
 });
 
 (async()=>{
+  setupReservationDate();
   const {data:{session}}=await supabaseClient.auth.getSession();
   if(session?.user){
-    currentUser=session.user;
     await loadProfile();
   }else{
-    showWelcome();
+    showAuth();
   }
 })();
 </script>
+
 </body>
 </html>
