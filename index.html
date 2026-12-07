@@ -6,18 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>GATE SQUARE | 公式ポータル</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --white:#ffffff;
-  --black:#000000;
+  --white:#fff;
+  --black:#000;
   --red:#d00000;
   --red-dark:#a00000;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
   margin:0;
   background:var(--white);
@@ -26,23 +24,23 @@ body{
   font-size:16px;
   font-weight:700;
 }
-button,input,select{font:inherit}
+button,input{font:inherit}
 button{cursor:pointer}
 a{color:var(--red);font-weight:900}
 .hidden{display:none!important}
 
 /* ヘッダー */
 header{
-  height:68px;
+  min-height:68px;
   background:#fff;
   border-bottom:2px solid #000;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 20px;
+  padding:10px 20px;
   position:sticky;
   top:0;
-  z-index:30;
+  z-index:20;
 }
 .logo{
   color:#000;
@@ -51,38 +49,24 @@ header{
   text-decoration:none;
 }
 .logo-mark{
-  display:inline-block;
   background:#d00000;
   color:#fff;
   padding:5px 8px;
   margin-right:7px;
 }
 .header-actions{display:flex;gap:8px;align-items:center}
-.header-button{
-  background:#fff;
-  color:#000;
-  border:2px solid #000;
-  border-radius:5px;
-  padding:9px 13px;
-  font-weight:900;
-}
-.header-button:hover{background:#000;color:#fff}
 
-/* 全体レイアウト */
-.layout{
-  display:flex;
-  min-height:calc(100vh - 68px);
-}
+/* レイアウト */
+.layout{display:flex;min-height:calc(100vh - 68px)}
 .sidebar{
   width:230px;
   flex-shrink:0;
-  background:#fff;
   border-right:2px solid #000;
-  padding:20px 13px;
+  background:#fff;
+  padding:20px 12px;
 }
 .sidebar-title{
   font-size:13px;
-  font-weight:900;
   margin:8px 10px 12px;
 }
 .nav-button{
@@ -97,9 +81,7 @@ header{
   margin-bottom:5px;
   font-weight:900;
 }
-.nav-button:hover{
-  border-color:#000;
-}
+.nav-button:hover{border-color:#000}
 .nav-button.active{
   background:#d00000;
   color:#fff;
@@ -108,8 +90,8 @@ header{
 .main{
   flex:1;
   min-width:0;
-  padding:28px;
   max-width:1200px;
+  padding:28px;
 }
 .page{display:none}
 .page.active{display:block}
@@ -124,7 +106,6 @@ header{
 }
 .section-title{
   font-size:19px;
-  font-weight:900;
   border-left:6px solid #d00000;
   padding:5px 0 5px 12px;
   margin:25px 0 15px;
@@ -132,27 +113,19 @@ header{
 p{line-height:1.8}
 
 /* カード */
-.card{
+.card,.service-card{
   background:#fff;
   border:2px solid #000;
   border-radius:7px;
   padding:20px;
   margin-bottom:18px;
 }
-.card h3{margin-top:0;font-size:19px}
+.card h2,.service-card h3{margin-top:0}
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:15px;
 }
-.service-card{
-  border:2px solid #000;
-  border-radius:7px;
-  padding:18px;
-  background:#fff;
-}
-.service-card h3{margin-top:0}
-.service-card p{font-size:14px}
 
 /* ボタン */
 .primary,.danger{
@@ -178,16 +151,16 @@ p{line-height:1.8}
 .secondary:hover{background:#000;color:#fff}
 .full{width:100%}
 
-/* 入力 */
+/* フォーム */
 .field{margin:17px 0}
 label{
   display:block;
-  color:#000;
+  margin-bottom:8px;
   font-size:15px;
   font-weight:900;
-  margin-bottom:8px;
 }
-input,select{
+input{
+  display:block;
   width:100%;
   min-height:48px;
   border:2px solid #000;
@@ -197,22 +170,22 @@ input,select{
   padding:11px;
   font-weight:700;
 }
-input:focus,select:focus{
+input::placeholder{color:#000;opacity:1}
+input:focus{
   outline:3px solid #d00000;
   outline-offset:2px;
 }
-input::placeholder{color:#000;opacity:1}
-.small{font-size:13px;font-weight:700}
-.red-text{color:#d00000;font-weight:900}
+.small{font-size:13px}
+.red-text{color:#d00000}
 
-/* 認証画面 */
+/* ログイン */
 .auth-screen{
   min-height:100vh;
-  background:#fff;
   display:flex;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
   padding:20px;
+  background:#fff;
 }
 .auth-box{
   width:100%;
@@ -224,10 +197,9 @@ input::placeholder{color:#000;opacity:1}
 .auth-logo{
   text-align:center;
   font-size:25px;
-  font-weight:900;
   margin-bottom:8px;
 }
-.auth-description{text-align:center;margin-bottom:25px}
+.auth-description{text-align:center}
 .auth-tabs{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -256,21 +228,15 @@ input::placeholder{color:#000;opacity:1}
   border-radius:7px;
   margin-bottom:20px;
 }
-.profile-hero h2{color:#fff;margin:0 0 10px}
-.profile-hero p{color:#fff;margin:5px 0}
-.profile-name{
-  font-size:25px;
-  font-weight:900;
-  color:#fff;
-}
+.profile-hero p,.profile-hero h2{color:#fff}
+.profile-name{font-size:25px;color:#fff}
 
-/* 通知 */
+/* お知らせ */
 .notice{
   border:2px solid #d00000;
   border-left:9px solid #d00000;
   padding:15px;
   margin:15px 0;
-  background:#fff;
 }
 .notice strong{color:#d00000}
 .message{
@@ -281,16 +247,14 @@ input::placeholder{color:#000;opacity:1}
   background:#fff;
   color:#000;
   white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
-.message.error{
-  border-color:#d00000;
-  color:#d00000;
-}
+.message.error{border-color:#d00000;color:#d00000}
 
 /* 予約 */
 .slot-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(105px,1fr));
   gap:9px;
   margin:15px 0;
 }
@@ -311,15 +275,17 @@ input::placeholder{color:#000;opacity:1}
   background:#000;
   color:#fff;
   border-color:#000;
-  cursor:not-allowed;
   opacity:1;
+  cursor:not-allowed;
 }
 .reservation-result{
   border:2px solid #000;
-  padding:18px;
   border-radius:6px;
+  padding:18px;
   margin-top:15px;
+  overflow-wrap:anywhere;
 }
+.status-cancelled{color:#d00000}
 
 /* フッター */
 footer{
@@ -327,15 +293,14 @@ footer{
   padding:22px;
   text-align:center;
   font-size:13px;
-  background:#fff;
-  color:#000;
 }
 
-/* スマートフォン */
+/* モバイル */
 @media(max-width:760px){
-  header{padding:0 12px}
+  header{padding:10px 12px}
   .logo{font-size:17px}
-  .header-button{padding:8px;font-size:13px}
+  .header-actions{gap:5px}
+  .header-actions button{padding:8px;font-size:12px}
   .layout{display:block}
   .sidebar{
     width:100%;
@@ -360,11 +325,9 @@ footer{
 @media print{
   header,.sidebar,footer,.no-print{display:none!important}
   .layout{display:block}
-  .main{padding:0;max-width:none}
+  .main{padding:0}
   .page{display:none!important}
   .page.active{display:block!important}
-  body{color:#000;background:#fff}
-  .card{break-inside:avoid}
 }
 </style>
 </head>
@@ -387,7 +350,7 @@ footer{
     <div id="loginForm">
       <div class="field">
         <label for="loginEmail">メールアドレス</label>
-        <input id="loginEmail" type="email" autocomplete="email" placeholder="メールアドレス">
+        <input id="loginEmail" type="email" autocomplete="username" placeholder="メールアドレス">
       </div>
       <div class="field">
         <label for="loginPassword">パスワード</label>
@@ -419,13 +382,10 @@ footer{
     <button class="secondary full" onclick="enterGuestReservation()">
       ログインせずに予約する
     </button>
-    <p class="small" style="text-align:center;margin-top:20px">
-      GATE SQUARE 公式ポータル
-    </p>
   </div>
 </div>
 
-<!-- ポータル本体 -->
+<!-- ポータル -->
 <div id="portalScreen" class="hidden">
 
 <header>
@@ -433,8 +393,8 @@ footer{
     <span class="logo-mark">GS</span>GATE SQUARE
   </a>
   <div class="header-actions">
-    <button class="header-button" onclick="showPage('reservation')">予約</button>
-    <button class="header-button" id="headerLoginButton" onclick="logout()">ログアウト</button>
+    <button class="secondary" onclick="showPage('reservation')">予約</button>
+    <button class="secondary" id="headerAccountButton" onclick="logout()">ログアウト</button>
   </div>
 </header>
 
@@ -447,7 +407,7 @@ footer{
   <button class="nav-button" data-page="settings" onclick="showPage('settings')">設定</button>
   <button class="nav-button" data-page="services" onclick="showPage('services')">サービス</button>
   <button class="nav-button" data-page="reservation" onclick="showPage('reservation')">予約</button>
-  <button class="nav-button member-only" data-page="mymenu" onclick="showPage('mymenu')">マイメニュー</button>
+  <button class="nav-button member-only hidden" data-page="mymenu" onclick="showPage('mymenu')">マイメニュー</button>
 </nav>
 
 <main class="main">
@@ -474,22 +434,17 @@ footer{
     <p>各サービスの提供状況については、それぞれのサービスページをご確認ください。</p>
   </div>
 
-  <h2 class="section-title">よく使うメニュー</h2>
+  <h2 class="section-title">メニュー</h2>
   <div class="grid">
     <div class="service-card">
       <h3>サービス</h3>
-      <p>GATE SQUAREが提供するサービスを確認できます。</p>
+      <p>提供中のサービスを確認できます。</p>
       <button class="secondary full" onclick="showPage('services')">開く</button>
     </div>
     <div class="service-card">
       <h3>予約</h3>
-      <p>名前とメールアドレスで予約できます。</p>
+      <p>ログインせずに予約できます。</p>
       <button class="primary full" onclick="showPage('reservation')">予約する</button>
-    </div>
-    <div class="service-card member-only">
-      <h3>マイメニュー</h3>
-      <p>登録情報や会員情報を確認できます。</p>
-      <button class="secondary full" onclick="showPage('mymenu')">開く</button>
     </div>
   </div>
 </section>
@@ -497,11 +452,8 @@ footer{
 <!-- 会社詳細 -->
 <section id="page-company" class="page">
   <h1 class="page-title">会社詳細</h1>
-
   <div class="card">
     <h2>GATE SQUARE</h2>
-    <p>GATE SQUAREの会社情報です。</p>
-
     <table style="width:100%;border-collapse:collapse">
       <tr><th style="text-align:left;border-bottom:2px solid #000;padding:12px">会社名</th><td style="border-bottom:2px solid #000;padding:12px">GATE SQUARE</td></tr>
       <tr><th style="text-align:left;border-bottom:2px solid #000;padding:12px">代表</th><td style="border-bottom:2px solid #000;padding:12px">深海</td></tr>
@@ -516,38 +468,31 @@ footer{
 <!-- 設定 -->
 <section id="page-settings" class="page">
   <h1 class="page-title">設定</h1>
-
   <div class="card">
     <h2>アカウント設定</h2>
-    <p>登録情報やパスワードを変更できます。</p>
-    <button class="primary" onclick="showPage('mymenu')">マイメニューを開く</button>
+    <p>会員情報の変更はマイメニューから行えます。</p>
+    <button class="primary" onclick="showPage('mymenu')">マイメニュー</button>
   </div>
-
   <div class="card">
     <h2>表示設定</h2>
-    <p>このポータルサイトは白・黒・赤の3色で表示します。</p>
-    <p>文字は黒を基本とし、背景とのコントラストを確保しています。</p>
+    <p>白・黒・赤の3色で表示します。</p>
   </div>
 </section>
 
 <!-- サービス -->
 <section id="page-services" class="page">
   <h1 class="page-title">サービス</h1>
-  <p>GATE SQUAREが提供するサービスです。</p>
-
   <div class="grid">
     <div class="service-card">
       <h3>ORBiS TEST</h3>
       <p>オンラインテスト・CBTサービス</p>
       <a href="https://itzy2.github.io/test/" target="_blank" rel="noopener">サービスを開く →</a>
     </div>
-
     <div class="service-card">
       <h3>STOCK POINT</h3>
       <p>株式取引シミュレーションサービス</p>
       <a href="https://itzy2.github.io/kabu/" target="_blank" rel="noopener">サービスを開く →</a>
     </div>
-
     <div class="service-card">
       <h3>TANGO</h3>
       <p>単語学習サービス</p>
@@ -562,16 +507,16 @@ footer{
 
   <div class="card">
     <h2>GATE SQUARE 予約システム</h2>
-    <p>予約にはお名前とメールアドレスが必要です。会員登録やログインは不要です。</p>
+    <p>会員登録・ログインは不要です。お名前とメールアドレスだけで予約できます。</p>
 
     <div class="field">
       <label for="reservationName">お名前</label>
-      <input id="reservationName" type="text" placeholder="お名前">
+      <input id="reservationName" type="text" maxlength="100" placeholder="お名前">
     </div>
 
     <div class="field">
       <label for="reservationEmail">メールアドレス</label>
-      <input id="reservationEmail" type="email" placeholder="メールアドレス">
+      <input id="reservationEmail" type="email" maxlength="254" placeholder="メールアドレス">
     </div>
 
     <div class="field">
@@ -581,25 +526,29 @@ footer{
 
     <div class="field">
       <label>予約時間</label>
-      <div id="slotGrid" class="slot-grid"></div>
-      <p class="small">利用時間60分、入れ替え時間10分です。</p>
+      <div id="slotGrid" class="slot-grid">予約状況を確認しています。</div>
+      <p class="small">利用時間60分・入れ替え時間10分</p>
     </div>
 
-    <button class="primary full" onclick="createReservation()">この内容で予約する</button>
+    <button class="primary full" id="reserveButton" onclick="createReservation()">この内容で予約する</button>
     <div id="reservationMessage" class="message hidden"></div>
     <div id="reservationResult"></div>
   </div>
 
   <div class="card">
     <h2>予約確認・キャンセル</h2>
+    <p>予約時に発行された予約番号とメールアドレスを入力してください。</p>
+
     <div class="field">
       <label for="checkReservationNumber">予約番号</label>
-      <input id="checkReservationNumber" type="text" placeholder="予約番号">
+      <input id="checkReservationNumber" type="text" placeholder="例：GS260101XXXXXXXX">
     </div>
+
     <div class="field">
       <label for="checkReservationEmail">メールアドレス</label>
       <input id="checkReservationEmail" type="email" placeholder="予約時のメールアドレス">
     </div>
+
     <button class="secondary full" onclick="lookupReservation()">予約を確認する</button>
     <div id="lookupResult"></div>
   </div>
@@ -612,7 +561,7 @@ footer{
   <div class="profile-hero">
     <p>GATE SQUARE MEMBER</p>
     <div class="profile-name" id="profileDisplayName">会員</div>
-    <p id="profileEmail">メールアドレス</p>
+    <p id="profileEmail"></p>
   </div>
 
   <div class="card">
@@ -644,14 +593,12 @@ footer{
 
   <div class="card">
     <h2>会員情報の印刷</h2>
-    <p>現在の会員情報を印刷できます。</p>
     <button class="secondary" onclick="printMemberInfo()">会員情報を印刷</button>
   </div>
 
   <div class="card">
     <h2 class="red-text">退会手続き</h2>
-    <p>退会すると、このポータルの会員利用を停止します。</p>
-    <p class="small">共通のSupabaseアカウント自体は削除しません。他サービスへの影響を避けるためです。</p>
+    <p>このポータルの会員利用を停止します。共通アカウント自体は削除しません。</p>
     <button class="danger" onclick="withdrawAccount()">退会する</button>
     <div id="withdrawMessage" class="message hidden"></div>
   </div>
@@ -669,63 +616,51 @@ footer{
 </div>
 
 <script>
-/* =========================================
-   Supabase 接続設定
-========================================= */
-const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
+/* =====================================
+   Supabase接続
+===================================== */
+const SUPABASE_URL="https://hxrtpftlklgwesvanlpk.supabase.co";
+const SUPABASE_KEY="sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser = null;
-let currentSession = null;
-let selectedSlot = null;
-let bookedSlots = [];
+let currentUser=null;
+let selectedSlot=null;
+let bookedSlots=[];
 
-/* =========================================
-   共通処理
-========================================= */
-function el(id){
-  return document.getElementById(id);
+const TIMES=[
+  "10:00","11:10","12:20","13:30",
+  "14:40","15:50","17:00","18:10"
+];
+
+function el(id){return document.getElementById(id)}
+
+function escapeHtml(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
 }
 
-function showMessage(id,message,isError=false){
+function message(id,text,error=false){
   const box=el(id);
-  if(!box)return;
-  box.textContent=message;
+  box.textContent=text;
   box.classList.remove("hidden","error");
-  if(isError)box.classList.add("error");
+  if(error)box.classList.add("error");
 }
 
 function hideMessage(id){
-  const box=el(id);
-  if(box)box.classList.add("hidden");
+  el(id).classList.add("hidden");
 }
 
-function escapeHtml(value){
-  return String(value ?? "").replace(/[&<>"']/g,function(c){
-    return {
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[c];
-  });
-}
-
-/* =========================================
-   ログイン・新規登録
-========================================= */
+/* =====================================
+   ログイン・登録
+===================================== */
 function switchAuth(type){
-  const isLogin=type==="login";
-  el("loginForm").classList.toggle("hidden",!isLogin);
-  el("signupForm").classList.toggle("hidden",isLogin);
-  el("loginTab").classList.toggle("active",isLogin);
-  el("signupTab").classList.toggle("active",!isLogin);
+  const loginMode=type==="login";
+  el("loginForm").classList.toggle("hidden",!loginMode);
+  el("signupForm").classList.toggle("hidden",loginMode);
+  el("loginTab").classList.toggle("active",loginMode);
+  el("signupTab").classList.toggle("active",!loginMode);
   hideMessage("authMessage");
 }
 
@@ -733,17 +668,15 @@ async function login(){
   const email=el("loginEmail").value.trim();
   const password=el("loginPassword").value;
 
-  if(!email || !password){
-    showMessage("authMessage","メールアドレスとパスワードを入力してください。",true);
+  if(!email||!password){
+    message("authMessage","メールアドレスとパスワードを入力してください。",true);
     return;
   }
 
-  const {data,error}=await supabaseClient.auth.signInWithPassword({
-    email,password
-  });
+  const {data,error}=await db.auth.signInWithPassword({email,password});
 
   if(error){
-    showMessage("authMessage",error.message,true);
+    message("authMessage",error.message,true);
     return;
   }
 
@@ -755,106 +688,109 @@ async function signup(){
   const email=el("signupEmail").value.trim();
   const password=el("signupPassword").value;
 
-  if(!name || !email || !password){
-    showMessage("authMessage","すべての項目を入力してください。",true);
+  if(!name||!email||!password){
+    message("authMessage","すべての項目を入力してください。",true);
     return;
   }
 
   if(password.length<6){
-    showMessage("authMessage","パスワードは6文字以上にしてください。",true);
+    message("authMessage","パスワードは6文字以上にしてください。",true);
     return;
   }
 
-  const {data,error}=await supabaseClient.auth.signUp({
+  const {data,error}=await db.auth.signUp({
     email,
     password,
-    options:{
-      data:{display_name:name}
-    }
+    options:{data:{display_name:name}}
   });
 
   if(error){
-    showMessage("authMessage",error.message,true);
+    message("authMessage",error.message,true);
     return;
   }
 
   if(data.session){
     await initializeUser(data.session);
   }else{
-    showMessage("authMessage","登録を受け付けました。メール確認が必要な場合は、届いたメールをご確認ください。");
+    message("authMessage","登録を受け付けました。メール確認が必要な場合は、届いたメールをご確認ください。");
   }
 }
 
-/* =========================================
+/* =====================================
    認証状態
-========================================= */
+===================================== */
 async function initializeUser(session){
-  if(!session || !session.user){
+  if(!session?.user){
     currentUser=null;
-    currentSession=null;
-    showAuthScreen();
+    showAuth();
     return;
   }
 
-  currentSession=session;
   currentUser=session.user;
-
   await loadProfile();
-  showPortalScreen(true);
+
+  showPortal(true);
   showPage("home");
 
   el("welcomeText").textContent=
-    (currentUser.display_name || currentUser.email || "会員")+" さん、ようこそ。";
+    (el("profileDisplayName").textContent||"会員")+" さん、ようこそ。";
 }
 
-function showAuthScreen(){
+function showAuth(){
   el("authScreen").classList.remove("hidden");
   el("portalScreen").classList.add("hidden");
-  document.querySelectorAll(".member-only").forEach(x=>x.classList.add("hidden"));
 }
 
-function showPortalScreen(isMember){
+function showPortal(isMember){
   el("authScreen").classList.add("hidden");
   el("portalScreen").classList.remove("hidden");
 
-  document.querySelectorAll(".member-only").forEach(x=>{
-    x.classList.toggle("hidden",!isMember);
+  document.querySelectorAll(".member-only").forEach(node=>{
+    node.classList.toggle("hidden",!isMember);
   });
 
-  el("headerLoginButton").textContent=isMember?"ログアウト":"ログイン";
-  el("headerLoginButton").onclick=isMember?logout:backToLogin;
+  const button=el("headerAccountButton");
+
+  if(isMember){
+    button.textContent="ログアウト";
+    button.onclick=logout;
+  }else{
+    button.textContent="ログイン";
+    button.onclick=backToLogin;
+  }
 }
 
 async function logout(){
-  await supabaseClient.auth.signOut();
+  await db.auth.signOut();
   currentUser=null;
-  currentSession=null;
-  showAuthScreen();
+  showAuth();
 }
 
 function backToLogin(){
-  showAuthScreen();
+  showAuth();
 }
 
-/* =========================================
+/* =====================================
    ページ切り替え
-========================================= */
+===================================== */
 function showPage(page){
-  const protectedPages=["mymenu"];
-
-  if(protectedPages.includes(page) && !currentUser){
-    showAuthScreen();
-    showMessage("authMessage","このページはログインが必要です。",true);
+  if(page==="mymenu"&&!currentUser){
+    showAuth();
     return;
   }
 
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll(".nav-button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(node=>{
+    node.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-button").forEach(node=>{
+    node.classList.remove("active");
+  });
 
   const target=el("page-"+page);
   if(target)target.classList.add("active");
 
-  const nav=document.querySelector('.nav-button[data-page="'+page+'"]');
+  const nav=document.querySelector('[data-page="'+page+'"]');
   if(nav)nav.classList.add("active");
 
   if(page==="reservation")initializeReservation();
@@ -863,30 +799,25 @@ function showPage(page){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* =========================================
+/* =====================================
    プロフィール
-========================================= */
+===================================== */
 async function loadProfile(){
   if(!currentUser)return;
 
-  let displayName=
-    currentUser.user_metadata?.display_name ||
-    currentUser.email ||
-    "会員";
+  let name=currentUser.user_metadata?.display_name||currentUser.email||"会員";
 
-  const {data,error}=await supabaseClient
+  const {data,error}=await db
     .from("profiles")
     .select("display_name")
     .eq("id",currentUser.id)
     .maybeSingle();
 
-  if(!error && data && data.display_name){
-    displayName=data.display_name;
-  }
+  if(!error&&data?.display_name)name=data.display_name;
 
-  el("profileDisplayName").textContent=displayName;
-  el("profileEmail").textContent=currentUser.email || "";
-  el("changeDisplayName").value=displayName;
+  el("profileDisplayName").textContent=name;
+  el("profileEmail").textContent=currentUser.email||"";
+  el("changeDisplayName").value=name;
 }
 
 async function updateDisplayName(){
@@ -899,12 +830,10 @@ async function updateDisplayName(){
     return;
   }
 
-  const {error}=await supabaseClient
-    .from("profiles")
-    .upsert({
-      id:currentUser.id,
-      display_name:name
-    },{onConflict:"id"});
+  const {error}=await db.from("profiles").upsert({
+    id:currentUser.id,
+    display_name:name
+  },{onConflict:"id"});
 
   if(error){
     alert("名前の変更に失敗しました。\n"+error.message);
@@ -915,106 +844,97 @@ async function updateDisplayName(){
   alert("表示名を変更しました。");
 }
 
-/* =========================================
+/* =====================================
    パスワード変更
-========================================= */
+===================================== */
 async function changePassword(){
   if(!currentUser)return;
 
   const current=el("currentPassword").value;
   const next=el("newPassword").value;
-  const confirm=el("newPasswordConfirm").value;
+  const confirmPassword=el("newPasswordConfirm").value;
 
-  if(!current || !next || !confirm){
-    showMessage("passwordMessage","すべての項目を入力してください。",true);
+  if(!current||!next||!confirmPassword){
+    message("passwordMessage","すべての項目を入力してください。",true);
     return;
   }
 
   if(next.length<6){
-    showMessage("passwordMessage","新しいパスワードは6文字以上にしてください。",true);
+    message("passwordMessage","新しいパスワードは6文字以上にしてください。",true);
     return;
   }
 
-  if(next!==confirm){
-    showMessage("passwordMessage","新しいパスワードが一致しません。",true);
+  if(next!==confirmPassword){
+    message("passwordMessage","新しいパスワードが一致しません。",true);
     return;
   }
 
-  const {error:verifyError}=await supabaseClient.auth.signInWithPassword({
+  const {error:verifyError}=await db.auth.signInWithPassword({
     email:currentUser.email,
     password:current
   });
 
   if(verifyError){
-    showMessage("passwordMessage","現在のパスワードが正しくありません。",true);
+    message("passwordMessage","現在のパスワードが正しくありません。",true);
     return;
   }
 
-  const {error}=await supabaseClient.auth.updateUser({
-    password:next
-  });
+  const {error}=await db.auth.updateUser({password:next});
 
   if(error){
-    showMessage("passwordMessage","変更に失敗しました："+error.message,true);
+    message("passwordMessage","変更に失敗しました："+error.message,true);
     return;
   }
 
   el("currentPassword").value="";
   el("newPassword").value="";
   el("newPasswordConfirm").value="";
-  showMessage("passwordMessage","パスワードを変更しました。");
+
+  message("passwordMessage","パスワードを変更しました。");
 }
 
-/* =========================================
+/* =====================================
    退会
-   portal_profiles.withdrawn_at に退会日時を記録
-========================================= */
+===================================== */
 async function withdrawAccount(){
   if(!currentUser)return;
 
-  const ok=confirm(
-    "このポータルの会員利用を停止しますか？\n\n共通アカウント自体は削除しません。"
-  );
+  if(!confirm("このポータルの会員利用を停止しますか？\n共通アカウント自体は削除しません。"))return;
 
-  if(!ok)return;
-
-  const {error}=await supabaseClient
-    .from("portal_profiles")
-    .upsert({
-      user_id:currentUser.id,
-      email:currentUser.email,
-      withdrawn_at:new Date().toISOString(),
-      updated_at:new Date().toISOString()
-    },{onConflict:"user_id"});
+  const {error}=await db.from("portal_profiles").upsert({
+    user_id:currentUser.id,
+    email:currentUser.email,
+    withdrawn_at:new Date().toISOString(),
+    updated_at:new Date().toISOString()
+  },{onConflict:"user_id"});
 
   if(error){
-    showMessage("withdrawMessage","退会処理に失敗しました。必要なテーブルや権限を確認してください。\n"+error.message,true);
+    message("withdrawMessage","退会処理に失敗しました。\n"+error.message,true);
     return;
   }
 
-  await supabaseClient.auth.signOut();
+  await db.auth.signOut();
   currentUser=null;
-  currentSession=null;
-  showAuthScreen();
+  showAuth();
   alert("このポータルの退会処理が完了しました。");
 }
 
-/* =========================================
+/* =====================================
    会員情報印刷
-========================================= */
+===================================== */
 async function printMemberInfo(){
   if(!currentUser)return;
 
   await loadProfile();
 
   const name=el("profileDisplayName").textContent;
-  const email=currentUser.email || "";
+  const email=currentUser.email||"";
   const date=new Date().toLocaleDateString("ja-JP");
 
   const w=window.open("","_blank");
 
   if(!w){
-    alert("印刷画面を開けません。ポップアップを許可してください。");
+    alert("ポップアップを許可してください。");
     return;
   }
 
@@ -1025,46 +945,34 @@ async function printMemberInfo(){
     <meta charset="UTF-8">
     <title>GATE SQUARE 会員情報</title>
     <style>
-      body{font-family:Arial,"Yu Gothic",sans-serif;color:#000;padding:35px}
-      h1{border-bottom:4px solid #d00000;padding-bottom:15px}
-      table{width:100%;border-collapse:collapse;margin-top:30px}
-      th,td{border:2px solid #000;padding:15px;text-align:left}
-      th{width:30%}
-      .mark{background:#d00000;color:#fff;padding:6px 10px}
+    body{font-family:Arial,"Yu Gothic",sans-serif;color:#000;padding:35px}
+    h1{border-bottom:4px solid #d00000;padding-bottom:15px}
+    table{width:100%;border-collapse:collapse;margin-top:30px}
+    th,td{border:2px solid #000;padding:15px;text-align:left}
+    th{width:30%}
+    .mark{background:#d00000;color:#fff;padding:6px 10px}
     </style>
     </head>
     <body>
-      <h1><span class="mark">GS</span> GATE SQUARE</h1>
-      <h2>会員情報</h2>
-      <table>
-        <tr><th>表示名</th><td>${escapeHtml(name)}</td></tr>
-        <tr><th>メールアドレス</th><td>${escapeHtml(email)}</td></tr>
-        <tr><th>発行日</th><td>${escapeHtml(date)}</td></tr>
-      </table>
-      <p style="margin-top:40px">GATE SQUARE 公式ポータル</p>
-      <script>window.onload=()=>window.print();<\/script>
+    <h1><span class="mark">GS</span> GATE SQUARE</h1>
+    <h2>会員情報</h2>
+    <table>
+    <tr><th>表示名</th><td>${escapeHtml(name)}</td></tr>
+    <tr><th>メールアドレス</th><td>${escapeHtml(email)}</td></tr>
+    <tr><th>発行日</th><td>${escapeHtml(date)}</td></tr>
+    </table>
+    <p style="margin-top:40px">GATE SQUARE 公式ポータル</p>
+    <script>window.onload=()=>window.print();<\/script>
     </body>
     </html>
   `);
-
   w.document.close();
 }
 
-/* =========================================
-   ゲスト予約
-========================================= */
-const RESERVATION_TIMES=[
-  "10:00",
-  "11:10",
-  "12:20",
-  "13:30",
-  "14:40",
-  "15:50",
-  "17:00",
-  "18:10"
-];
-
-function localDateString(date){
+/* =====================================
+   予約日付
+===================================== */
+function dateString(date){
   const y=date.getFullYear();
   const m=String(date.getMonth()+1).padStart(2,"0");
   const d=String(date.getDate()).padStart(2,"0");
@@ -1072,46 +980,52 @@ function localDateString(date){
 }
 
 function initializeReservation(){
-  const dateInput=el("reservationDate");
-  if(!dateInput.value){
-    const today=new Date();
-    const max=new Date();
-    max.setMonth(max.getMonth()+2);
-    dateInput.min=localDateString(today);
-    dateInput.max=localDateString(max);
-    dateInput.value=localDateString(today);
-  }
+  const input=el("reservationDate");
+
+  const today=new Date();
+  const max=new Date();
+  max.setMonth(max.getMonth()+2);
+
+  input.min=dateString(today);
+  input.max=dateString(max);
+
+  if(!input.value)input.value=dateString(today);
+
   selectedSlot=null;
   loadBookedSlots();
 }
 
+el("reservationDate").addEventListener("change",()=>{
+  selectedSlot=null;
+  loadBookedSlots();
+});
+
+/* =====================================
+   空き時間取得
+===================================== */
 async function loadBookedSlots(){
   const date=el("reservationDate").value;
   const grid=el("slotGrid");
 
   if(!date)return;
 
-  grid.innerHTML="予約状況を確認しています。";
+  grid.textContent="予約状況を確認しています。";
 
-  const {data,error}=await supabaseClient.rpc(
+  const {data,error}=await db.rpc(
     "get_portal_booked_slots",
     {p_date:date}
   );
 
   if(error){
-    grid.innerHTML="";
-    showMessage("reservationMessage",
-      "予約状況を取得できません。予約用SQLと接続設定を確認してください。\n"+error.message,
-      true
-    );
+    grid.textContent="予約状況を取得できません。";
+    message("reservationMessage","予約状況の取得に失敗しました。\n"+error.message,true);
     return;
   }
 
   hideMessage("reservationMessage");
 
-  bookedSlots=(data || []).map(item=>{
-    if(typeof item==="string")return item;
-    return item.slot_time || item.reservation_time || item.time || item.slot_start;
+  bookedSlots=(data||[]).map(row=>{
+    return typeof row==="string"?row:row.slot_time;
   }).filter(Boolean);
 
   renderSlots();
@@ -1121,13 +1035,13 @@ function renderSlots(){
   const grid=el("slotGrid");
   grid.innerHTML="";
 
-  RESERVATION_TIMES.forEach(time=>{
+  TIMES.forEach(time=>{
     const button=document.createElement("button");
     button.type="button";
     button.className="slot-button";
     button.textContent=time;
 
-    const isBooked=bookedSlots.some(x=>String(x).includes(time));
+    const isBooked=bookedSlots.includes(time);
 
     if(isBooked){
       button.disabled=true;
@@ -1145,152 +1059,158 @@ function renderSlots(){
   });
 }
 
-el("reservationDate").addEventListener("change",()=>{
-  selectedSlot=null;
-  loadBookedSlots();
-});
-
-/* =========================================
+/* =====================================
    予約登録
-========================================= */
+===================================== */
 async function createReservation(){
   const name=el("reservationName").value.trim();
   const email=el("reservationEmail").value.trim();
   const date=el("reservationDate").value;
+  const time=selectedSlot;
 
-  if(!name || !email || !date || !selectedSlot){
-    showMessage("reservationMessage","お名前・メールアドレス・予約日・時間をすべて入力してください。",true);
+  if(!name||!email||!date||!time){
+    message("reservationMessage","お名前・メールアドレス・予約日・時間を入力してください。",true);
     return;
   }
 
-  const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if(!emailPattern.test(email)){
-    showMessage("reservationMessage","正しいメールアドレスを入力してください。",true);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    message("reservationMessage","正しいメールアドレスを入力してください。",true);
     return;
   }
 
-  const today=localDateString(new Date());
-  const maxDate=new Date();
-  maxDate.setMonth(maxDate.getMonth()+2);
+  const button=el("reserveButton");
+  button.disabled=true;
+  button.textContent="予約処理中...";
 
-  if(date<today || date>localDateString(maxDate)){
-    showMessage("reservationMessage","予約できるのは本日から2か月以内です。",true);
-    return;
-  }
+  try{
+    const {data,error}=await db.rpc(
+      "create_portal_reservation",
+      {
+        p_name:name,
+        p_email:email,
+        p_date:date,
+        p_time:time
+      }
+    );
 
-  if(bookedSlots.some(x=>String(x).includes(selectedSlot))){
-    showMessage("reservationMessage","この時間はすでに予約されています。別の時間を選択してください。",true);
-    await loadBookedSlots();
-    return;
-  }
-
-  const {data,error}=await supabaseClient.rpc(
-    "create_portal_reservation",
-    {
-      p_name:name,
-      p_email:email,
-      p_date:date,
-      p_time:selectedSlot
+    if(error){
+      message("reservationMessage",error.message,true);
+      await loadBookedSlots();
+      return;
     }
-  );
 
-  if(error){
-    showMessage("reservationMessage","予約に失敗しました。\n"+error.message,true);
+    const result=Array.isArray(data)?data[0]:data;
+
+    if(!result?.reservation_number){
+      message("reservationMessage","予約番号を取得できませんでした。管理者にお問い合わせください。",true);
+      return;
+    }
+
+    el("reservationResult").innerHTML=`
+      <div class="reservation-result">
+        <h3 class="red-text">予約を受け付けました</h3>
+        <p>お名前：${escapeHtml(result.name||name)}</p>
+        <p>メールアドレス：${escapeHtml(result.email||email)}</p>
+        <p>予約日：${escapeHtml(result.reservation_date||date)}</p>
+        <p>予約時間：${escapeHtml(result.reservation_time||time)}</p>
+        <p>予約番号：</p>
+        <h2>${escapeHtml(result.reservation_number)}</h2>
+        <p class="small">予約番号を必ず保存してください。予約確認・キャンセル時に必要です。</p>
+      </div>
+    `;
+
+    message("reservationMessage","予約受付が完了しました。");
+
+    selectedSlot=null;
     await loadBookedSlots();
-    return;
+
+  }catch(err){
+    message("reservationMessage","エラーが発生しました："+err.message,true);
+  }finally{
+    button.disabled=false;
+    button.textContent="この内容で予約する";
   }
-
-  const result=Array.isArray(data)?data[0]:data;
-  const reservationNumber=
-    result?.reservation_number ||
-    result?.reservation_no ||
-    result?.id ||
-    "受付済み";
-
-  el("reservationResult").innerHTML=`
-    <div class="reservation-result">
-      <h3 class="red-text">予約を受け付けました</h3>
-      <p>お名前：${escapeHtml(name)}</p>
-      <p>メールアドレス：${escapeHtml(email)}</p>
-      <p>予約日：${escapeHtml(date)}</p>
-      <p>予約時間：${escapeHtml(selectedSlot)}</p>
-      <p>予約番号：<strong>${escapeHtml(reservationNumber)}</strong></p>
-      <p class="small">予約番号を保存してください。</p>
-    </div>
-  `;
-
-  showMessage("reservationMessage","予約受付が完了しました。");
-  selectedSlot=null;
-  await loadBookedSlots();
 }
 
-/* =========================================
-   予約照会
-========================================= */
+/* =====================================
+   予約確認
+   SQLと引数名を一致させる
+===================================== */
 async function lookupReservation(){
   const number=el("checkReservationNumber").value.trim();
   const email=el("checkReservationEmail").value.trim();
 
-  if(!number || !email){
+  if(!number||!email){
     el("lookupResult").innerHTML=
       '<div class="message error">予約番号とメールアドレスを入力してください。</div>';
     return;
   }
 
-  const {data,error}=await supabaseClient.rpc(
+  const {data,error}=await db.rpc(
     "lookup_portal_reservation",
     {
-      p_reservation_number:number,
-      p_email:email
+      p_email:email,
+      p_reservation_number:number
     }
   );
 
   if(error){
     el("lookupResult").innerHTML=
-      '<div class="message error">予約の確認に失敗しました。<br>'+
-      escapeHtml(error.message)+'</div>';
-    return;
-  }
-
-  if(!data || (Array.isArray(data) && data.length===0)){
-    el("lookupResult").innerHTML=
-      '<div class="message error">予約が見つかりませんでした。</div>';
+      '<div class="message error">'+escapeHtml(error.message)+'</div>';
     return;
   }
 
   const r=Array.isArray(data)?data[0]:data;
 
+  if(!r){
+    el("lookupResult").innerHTML=
+      '<div class="message error">予約が見つかりませんでした。</div>';
+    return;
+  }
+
+  const cancelled=r.status==="cancelled";
+
   el("lookupResult").innerHTML=`
     <div class="reservation-result">
       <h3>予約情報</h3>
-      <p>予約番号：${escapeHtml(r.reservation_number || r.id || number)}</p>
-      <p>お名前：${escapeHtml(r.name || r.display_name || "")}</p>
-      <p>予約日：${escapeHtml(r.reservation_date || r.date || "")}</p>
-      <p>予約時間：${escapeHtml(r.reservation_time || r.time || "")}</p>
-      <button class="danger" onclick="cancelReservation('${escapeHtml(number)}','${escapeHtml(email)}')">この予約をキャンセル</button>
+      <p>予約番号：${escapeHtml(r.reservation_number)}</p>
+      <p>お名前：${escapeHtml(r.name)}</p>
+      <p>メールアドレス：${escapeHtml(r.email)}</p>
+      <p>予約日：${escapeHtml(r.reservation_date)}</p>
+      <p>予約時間：${escapeHtml(r.reservation_time)}</p>
+      <p>状態：
+        <strong class="${cancelled?"status-cancelled":""}">
+          ${cancelled?"キャンセル済み":"予約確定"}
+        </strong>
+      </p>
+      ${cancelled?"":'<button class="danger" id="cancelReservationButton">この予約をキャンセル</button>'}
     </div>
   `;
+
+  if(!cancelled){
+    el("cancelReservationButton").addEventListener("click",()=>{
+      cancelReservation(number,email);
+    });
+  }
 }
 
-/* =========================================
+/* =====================================
    予約キャンセル
-========================================= */
+===================================== */
 async function cancelReservation(number,email){
-  const ok=confirm("この予約をキャンセルしますか？");
-  if(!ok)return;
+  if(!confirm("この予約をキャンセルしますか？"))return;
 
-  const {data,error}=await supabaseClient.rpc(
+  const {data,error}=await db.rpc(
     "cancel_portal_reservation",
     {
-      p_reservation_number:number,
-      p_email:email
+      p_email:email,
+      p_reservation_number:number
     }
   );
 
   if(error){
     el("lookupResult").innerHTML=
-      '<div class="message error">キャンセルに失敗しました。<br>'+
-      escapeHtml(error.message)+'</div>';
+      '<div class="message error">'+escapeHtml(error.message)+'</div>';
     return;
   }
 
@@ -1300,37 +1220,37 @@ async function cancelReservation(number,email){
   await loadBookedSlots();
 }
 
-/* =========================================
-   ログイン不要の予約画面
-========================================= */
+/* =====================================
+   ゲスト利用
+===================================== */
 function enterGuestReservation(){
-  showPortalScreen(false);
+  currentUser=null;
+  showPortal(false);
   showPage("reservation");
 }
 
-/* =========================================
-   起動処理
-========================================= */
+/* =====================================
+   起動
+===================================== */
 async function startApp(){
-  const {data,error}=await supabaseClient.auth.getSession();
+  const {data,error}=await db.auth.getSession();
 
   if(error){
-    showAuthScreen();
+    showAuth();
     return;
   }
 
   if(data.session){
     await initializeUser(data.session);
   }else{
-    showAuthScreen();
+    showAuth();
   }
 }
 
-supabaseClient.auth.onAuthStateChange((event,session)=>{
+db.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_OUT"){
     currentUser=null;
-    currentSession=null;
-    showAuthScreen();
+    showAuth();
   }
 });
 
