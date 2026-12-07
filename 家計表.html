@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>家計簿 | 支出管理</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --blue:#2563eb;
+  --blue-light:#eff6ff;
+  --bg:#f5f7fb;
+  --border:#e5e7eb;
+  --text:#202938;
+  --muted:#718096;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Noto Sans JP",sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+header {
+  height:65px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+}
+.logo {font-size:20px;font-weight:800}
+.logo span {color:var(--blue)}
+.container {
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 18px;
+}
+h1 {font-size:27px;margin:0 0 8px}
+.subtitle {color:var(--muted);font-size:13px}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:21px;
+  margin-top:20px;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:23px;
+}
+.stat {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+}
+.stat small {color:var(--muted)}
+.stat strong {
+  display:block;
+  font-size:27px;
+  margin-top:10px;
+  font-weight:750;
+  overflow-wrap:anywhere;
+}
+.blue {color:var(--blue)}
+.section-title {
+  font-size:18px;
+  font-weight:750;
+  margin-bottom:17px;
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.field {display:flex;flex-direction:column;gap:7px}
+.field label {font-size:13px;font-weight:700}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #d9dee8;
+  border-radius:8px;
+  background:white;
+  outline:none;
+  min-width:0;
+}
+input:focus,select:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #2563eb15;
+}
+.full {grid-column:1/-1}
+.btn {
+  padding:11px 17px;
+  border:0;
+  border-radius:8px;
+  font-weight:700;
+}
+.primary {background:var(--blue);color:white}
+.secondary {background:#edf2f7;color:#334155}
+.danger {background:#fee2e2;color:#b91c1c}
+.small {padding:7px 11px;font-size:12px}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:end;
+  margin-bottom:18px;
+}
+.toolbar .field {min-width:160px}
+.table-wrap {overflow-x:auto}
+table {
+  width:100%;
+  border-collapse:collapse;
+  white-space:nowrap;
+  font-size:13px;
+}
+th {
+  text-align:left;
+  color:#64748b;
+  background:#f8fafc;
+  padding:13px;
+}
+td {
+  padding:13px;
+  border-bottom:1px solid var(--border);
+}
+.money {text-align:right;font-weight:700}
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:35px;
+}
+.day-row {
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+.day-row strong {font-variant-numeric:tabular-nums}
+.total-row {
+  display:flex;
+  justify-content:space-between;
+  padding:17px 0 0;
+  font-size:17px;
+  font-weight:800;
+}
+.notice {
+  padding:12px;
+  border-radius:8px;
+  background:var(--blue-light);
+  color:#1d4ed8;
+  font-size:13px;
+  margin-top:15px;
+}
+.auth {
+  max-width:430px;
+  margin:75px auto;
+  padding:20px;
+}
+.auth .card {margin-top:0}
+.hidden {display:none!important}
+#message {
+  font-size:13px;
+  margin-top:12px;
+  white-space:pre-wrap;
+}
+footer {
+  text-align:center;
+  padding:30px;
+  font-size:12px;
+  color:var(--muted);
+}
+@media(max-width:650px) {
+  .stats {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  .stat strong {font-size:24px}
+  h1 {font-size:23px}
+  .container {margin:20px auto}
+}
+@media print {
+  @page {size:A4 portrait;margin:12mm}
+  body {background:white;color:#111;font-size:10pt}
+  header,.no-print,.screen-only,footer {display:none!important}
+  .container {
+    max-width:none;
+    margin:0;
+    padding:0;
+  }
+  #dashboard {display:block!important}
+  #printReport {display:block!important}
+  #app {display:block!important}
+  .card,.stat {
+    border:0;
+    border-radius:0;
+    padding:0;
+    margin:0;
+  }
+  .stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin:15px 0;
+  }
+  .stat {
+    border:1px solid #aaa;
+    padding:10px;
+  }
+  .stat strong {font-size:17pt}
+  #printReport h2 {
+    text-align:center;
+    font-size:20pt;
+    margin:0 0 8px;
+  }
+  #printReport .print-info {
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+  }
+  #printReport table {font-size:9pt;white-space:normal}
+  #printReport th,#printReport td {
+    padding:7px 6px;
+    border:1px solid #999;
+  }
+  #printReport th {background:#eee!important}
+  #printReport .print-total {
+    margin-top:15px;
+    text-align:right;
+    font-size:15pt;
+    font-weight:bold;
+  }
+  #printReport .print-daily {
+    margin-top:18px;
+    font-size:10pt;
+  }
+  tr {break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MY <span>HOUSEHOLD</span></div>
+  <button id="logoutBtn" class="btn secondary no-print hidden"
+    onclick="logout()">ログアウト</button>
+</header>
+
+<!-- ログイン -->
+<section id="authScreen" class="auth">
+  <div class="card">
+    <h1>家計簿</h1>
+    <p class="subtitle">毎日の支出を記録・管理しましょう。</p>
+
+    <div class="field" style="margin-top:22px">
+      <label>メールアドレス</label>
+      <input id="email" type="email" placeholder="メールアドレス">
+    </div>
+
+    <div class="field" style="margin-top:15px">
+      <label>パスワード</label>
+      <input id="password" type="password" placeholder="パスワード">
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" style="flex:1"
+        onclick="login()">ログイン</button>
+      <button class="btn secondary" style="flex:1"
+        onclick="signup()">新規登録</button>
+    </div>
+    <div id="authMessage"></div>
+  </div>
+</section>
+
+<!-- メイン画面 -->
+<main id="app" class="container hidden">
+
+  <div id="dashboard">
+    <h1>家計簿</h1>
+    <div class="subtitle">日々の支出を記録・管理</div>
+
+    <div class="stats">
+      <div class="stat">
+        <small>本日の支出</small>
+        <strong id="todayTotal">¥0</strong>
+      </div>
+      <div class="stat">
+        <small>今月の支出</small>
+        <strong id="monthTotal" class="blue">¥0</strong>
+      </div>
+      <div class="stat">
+        <small>登録件数</small>
+        <strong id="monthCount">0件</strong>
+      </div>
+    </div>
+
+    <!-- 登録 -->
+    <section class="card no-print">
+      <div class="section-title" id="formTitle">支出を登録する</div>
+
+      <form id="expenseForm">
+        <div class="form-grid">
+
+          <div class="field full">
+            <label>商品名</label>
+            <input id="product" required maxlength="100"
+              placeholder="例：お茶、昼食、文房具">
+          </div>
+
+          <div class="field">
+            <label>購入日</label>
+            <input id="purchaseDate" type="date" required>
+          </div>
+
+          <div class="field">
+            <label>金額（税込・円）</label>
+            <input id="price" type="number" min="0"
+              step="1" required placeholder="例：150">
+          </div>
+
+          <div class="field full">
+            <label>購入場所</label>
+            <input id="place" required maxlength="100"
+              placeholder="例：コンビニ、スーパー">
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="saveBtn">
+            ＋ 登録する
+          </button>
+          <button type="button" class="btn secondary hidden"
+            id="cancelEdit" onclick="resetForm()">編集をキャンセル</button>
+        </div>
+      </form>
+      <div id="message"></div>
+    </section>
+
+    <!-- 日別集計 -->
+    <section class="card">
+      <div class="section-title">日別支出集計</div>
+      <div class="toolbar no-print">
+        <div class="field">
+          <label>確認する日付</label>
+          <input type="date" id="dailyDate">
+        </div>
+      </div>
+      <div id="dailySummary"></div>
+    </section>
+
+    <!-- 月別集計 -->
+    <section class="card">
+      <div class="section-title">月別支出集計</div>
+      <div class="toolbar no-print">
+        <div class="field">
+          <label>対象年月</label>
+          <input type="month" id="monthSelect">
+        </div>
+        <button class="btn secondary"
+          onclick="refresh()">再集計</button>
+      </div>
+
+      <div id="monthlySummary"></div>
+    </section>
+
+    <!-- 履歴 -->
+    <section class="card">
+      <div class="section-title">支出履歴</div>
+
+      <div class="toolbar no-print">
+        <div class="field">
+          <label>対象年月</label>
+          <input type="month" id="historyMonth">
+        </div>
+        <button class="btn secondary"
+          onclick="refresh()">表示更新</button>
+        <button class="btn primary"
+          onclick="printReport()">A4家計簿を印刷</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>購入日</th>
+              <th>商品名</th>
+              <th>購入場所</th>
+              <th class="money">金額</th>
+              <th class="no-print">操作</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="total-row">
+        <span>月間合計</span>
+        <span id="historyTotal">¥0</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 印刷専用 -->
+  <section id="printReport" style="display:none">
+    <h2>家計簿（月間支出明細表）</h2>
+    <div class="print-info">
+      <span id="printMonth"></span>
+      <span id="printDate"></span>
+    </div>
+
+    <div id="printStats"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">購入日</th>
+          <th style="width:32%">商品名</th>
+          <th style="width:27%">購入場所</th>
+          <th style="width:25%;text-align:right">金額（税込）</th>
+        </tr>
+      </thead>
+      <tbody id="printBody"></tbody>
+    </table>
+
+    <div class="print-total" id="printTotal"></div>
+
+    <div class="print-daily">
+      <strong>日別支出明細</strong>
+      <div id="printDaily"></div>
+    </div>
+    <p style="margin-top:25px;text-align:right;font-size:9pt">
+      家計簿・支出管理
+    </p>
+  </section>
+
+</main>
+
+<footer>HOUSEHOLD ACCOUNT BOOK</footer>
+
+<script>
+/* =====================================
+   Supabase設定
+===================================== */
+
+const SUPABASE_URL =
+  "https://hxrtpftlklgwesvanlpk.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const TABLE = "household_expenses";
+
+let expenses = [];
+let editingId = null;
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+
+const yen = value =>
+  "¥" + Number(value || 0).toLocaleString("ja-JP");
+
+const today = () => {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+};
+
+const currentMonth = () => today().slice(0,7);
+
+/* =====================================
+   認証
+===================================== */
+
+async function login() {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    return authMessage("メールアドレスとパスワードを入力してください。");
+  }
+
+  authMessage("ログイン中...");
+
+  const {error} = await client.auth.signInWithPassword({
+    email,password
+  });
+
+  if (error) return authMessage(error.message);
+
+  await initialize();
+}
+
+async function signup() {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || password.length < 6) {
+    return authMessage("メールアドレスと6文字以上のパスワードを入力してください。");
+  }
+
+  authMessage("アカウント登録中...");
+
+  const {data,error} = await client.auth.signUp({
+    email,password
+  });
+
+  if (error) return authMessage(error.message);
+
+  if (!data.session) {
+    authMessage("登録しました。確認メールが届いた場合は、メール内のリンクから認証してください。その後ログインしてください。");
+    return;
+  }
+
+  await initialize();
+}
+
+function authMessage(text) {
+  $("authMessage").textContent = text;
+}
+
+async function logout() {
+  if (!confirm("ログアウトしますか？")) return;
+
+  await client.auth.signOut();
+  currentUser = null;
+  expenses = [];
+
+  $("app").classList.add("hidden");
+  $("authScreen").classList.remove("hidden");
+  $("logoutBtn").classList.add("hidden");
+}
+
+/* =====================================
+   初期化
+===================================== */
+
+async function initialize() {
+  const {data,error} = await client.auth.getUser();
+
+  if (error || !data.user) {
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+    return;
+  }
+
+  currentUser = data.user;
+
+  $("authScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+
+  $("purchaseDate").value = today();
+  $("dailyDate").value = today();
+  $("monthSelect").value = currentMonth();
+  $("historyMonth").value = currentMonth();
+
+  await refresh();
+}
+
+/* =====================================
+   データ取得
+===================================== */
+
+async function refresh() {
+  if (!currentUser) return;
+
+  const {data,error} = await client
+    .from(TABLE)
+    .select("*")
+    .order("purchase_date",{ascending:false})
+    .order("id",{ascending:false});
+
+  if (error) {
+    showMessage("データ取得エラー：" + error.message,true);
+    return;
+  }
+
+  expenses = data || [];
+
+  render();
+}
+
+/* =====================================
+   登録・編集
+===================================== */
+
+$("expenseForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  if (!currentUser) return;
+
+  const product_name = $("product").value.trim();
+  const purchase_date = $("purchaseDate").value;
+  const purchase_place = $("place").value.trim();
+  const price = Number($("price").value);
+
+  if (!product_name || !purchase_date ||
+      !purchase_place || !Number.isSafeInteger(price) ||
+      price < 0) {
+    return showMessage("入力内容を確認してください。",true);
+  }
+
+  const payload = {
+    product_name,
+    purchase_date,
+    purchase_place,
+    price
+  };
+
+  $("saveBtn").disabled = true;
+  $("saveBtn").textContent = "保存中...";
+
+  let result;
+
+  if (editingId !== null) {
+    result = await client
+      .from(TABLE)
+      .update({
+        ...payload,
+        updated_at:new Date().toISOString()
+      })
+      .eq("id",editingId)
+      .eq("user_id",currentUser.id);
+  } else {
+    result = await client
+      .from(TABLE)
+      .insert({
+        ...payload,
+        user_id:currentUser.id
+      });
+  }
+
+  $("saveBtn").disabled = false;
+  $("saveBtn").textContent =
+    editingId !== null ? "変更を保存" : "＋ 登録する";
+
+  if (result.error) {
+    return showMessage("保存できませんでした：" +
+      result.error.message,true);
+  }
+
+  showMessage(editingId !== null ?
+    "編集内容を保存しました。" :
+    "支出を登録しました。");
+
+  resetForm();
+  await refresh();
+});
+
+function editExpense(id) {
+  const item = expenses.find(x=>String(x.id)===String(id));
+  if (!item) return;
+
+  editingId = item.id;
+
+  $("product").value = item.product_name;
+  $("purchaseDate").value = item.purchase_date;
+  $("place").value = item.purchase_place;
+  $("price").value = item.price;
+
+  $("formTitle").textContent = "支出を編集する";
+  $("saveBtn").textContent = "変更を保存";
+  $("cancelEdit").classList.remove("hidden");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetForm() {
+  editingId = null;
+  $("expenseForm").reset();
+  $("purchaseDate").value = today();
+  $("formTitle").textContent = "支出を登録する";
+  $("saveBtn").textContent = "＋ 登録する";
+  $("cancelEdit").classList.add("hidden");
+}
+
+async function deleteExpense(id) {
+  const item = expenses.find(x=>String(x.id)===String(id));
+  if (!item) return;
+
+  if (!confirm(
+    `「${item.product_name}」を削除しますか？`
+  )) return;
+
+  const {error} = await client
+    .from(TABLE)
+    .delete()
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
+
+  if (error) {
+    return showMessage("削除できません：" + error.message,true);
+  }
+
+  showMessage("削除しました。");
+  await refresh();
+}
+
+/* =====================================
+   集計処理
+===================================== */
+
+function sum(items) {
+  return items.reduce((a,b)=>a+Number(b.price),0);
+}
+
+function monthItems(month) {
+  return expenses.filter(x=>
+    x.purchase_date.startsWith(month)
+  );
+}
+
+function dailyItems(date) {
+  return expenses.filter(x=>
+    x.purchase_date===date
+  );
+}
+
+function render() {
+  const todayItems = dailyItems(today());
+  const month = $("monthSelect").value || currentMonth();
+  const selectedMonth = monthItems(month);
+
+  $("todayTotal").textContent = yen(sum(todayItems));
+  $("monthTotal").textContent = yen(sum(selectedMonth));
+  $("monthCount").textContent = selectedMonth.length + "件";
+
+  renderDaily();
+  renderMonthly();
+  renderHistory();
+}
+
+/* =====================================
+   日別集計
+===================================== */
+
+function renderDaily() {
+  const date = $("dailyDate").value || today();
+  const items = dailyItems(date);
+
+  $("dailySummary").innerHTML = `
+    <div class="day-row">
+      <span>${escapeHTML(date)}</span>
+      <strong>${yen(sum(items))}</strong>
+    </div>
+    <div class="day-row">
+      <span>購入件数</span>
+      <strong>${items.length}件</strong>
+    </div>
+  `;
+}
+
+/* =====================================
+   月別集計
+===================================== */
+
+function renderMonthly() {
+  const month = $("monthSelect").value || currentMonth();
+  const items = monthItems(month);
+
+  const days = {};
+
+  items.forEach(x=>{
+    days[x.purchase_date] =
+      (days[x.purchase_date] || 0) + Number(x.price);
+  });
+
+  const sorted = Object.entries(days).sort((a,b)=>
+    a[0].localeCompare(b[0])
+  );
+
+  let html = `
+    <div class="total-row">
+      <span>${escapeHTML(month)}の合計</span>
+      <span class="blue">${yen(sum(items))}</span>
+    </div>
+    <div class="day-row">
+      <span>支出日数</span>
+      <strong>${sorted.length}日</strong>
+    </div>
+  `;
+
+  sorted.forEach(([date,total])=>{
+    html += `
+      <div class="day-row">
+        <span>${escapeHTML(date)}</span>
+        <strong>${yen(total)}</strong>
+      </div>
+    `;
+  });
+
+  if (!sorted.length) {
+    html += `<div class="empty">この月の支出はありません。</div>`;
+  }
+
+  $("monthlySummary").innerHTML = html;
+}
+
+/* =====================================
+   支出履歴
+===================================== */
+
+function renderHistory() {
+  const month = $("historyMonth").value || currentMonth();
+  const items = monthItems(month);
+
+  $("historyTotal").textContent = yen(sum(items));
+
+  if (!items.length) {
+    $("historyBody").innerHTML = `
+      <tr><td colspan="5" class="empty">
+        支出履歴がありません。
+      </td></tr>
+    `;
+    return;
+  }
+
+  $("historyBody").innerHTML = items.map(x=>`
+    <tr>
+      <td>${escapeHTML(x.purchase_date)}</td>
+      <td>${escapeHTML(x.product_name)}</td>
+      <td>${escapeHTML(x.purchase_place)}</td>
+      <td class="money">${yen(x.price)}</td>
+      <td class="no-print">
+        <button class="btn secondary small"
+          onclick="editExpense('${x.id}')">編集</button>
+        <button class="btn danger small"
+          onclick="deleteExpense('${x.id}')">削除</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+/* =====================================
+   A4印刷
+===================================== */
+
+function printReport() {
+  const month = $("historyMonth").value || currentMonth();
+  const items = monthItems(month);
+
+  if (!items.length) {
+    alert("印刷する支出データがありません。");
+    return;
+  }
+
+  const days = {};
+
+  items.forEach(x=>{
+    days[x.purchase_date] =
+      (days[x.purchase_date] || 0) + Number(x.price);
+  });
+
+  const sorted = [...items].sort((a,b)=>
+    a.purchase_date.localeCompare(b.purchase_date) ||
+    String(a.id).localeCompare(String(b.id),undefined,{numeric:true})
+  );
+
+  $("printMonth").textContent = "対象年月：" + month;
+  $("printDate").textContent =
+    "印刷日：" + today();
+
+  $("printStats").innerHTML = `
+    <p>支出件数：${items.length}件　
+    支出日数：${Object.keys(days).length}日</p>
+  `;
+
+  $("printBody").innerHTML = sorted.map(x=>`
+    <tr>
+      <td>${escapeHTML(x.purchase_date)}</td>
+      <td>${escapeHTML(x.product_name)}</td>
+      <td>${escapeHTML(x.purchase_place)}</td>
+      <td style="text-align:right">${yen(x.price)}</td>
+    </tr>
+  `).join("");
+
+  $("printTotal").textContent =
+    "月間支出合計：" + yen(sum(items));
+
+  $("printDaily").innerHTML =
+    Object.entries(days)
+      .sort((a,b)=>a[0].localeCompare(b[0]))
+      .map(([date,total])=>`
+        <div style="display:flex;justify-content:space-between;
+        border-bottom:1px solid #bbb;padding:5px">
+          <span>${escapeHTML(date)}</span>
+          <strong>${yen(total)}</strong>
+        </div>
+      `).join("");
+
+  window.print();
+}
+
+/* =====================================
+   共通処理
+===================================== */
+
+function showMessage(text,error=false) {
+  $("message").textContent = text;
+  $("message").style.color =
+    error ? "#dc2626" : "#15803d";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+/* =====================================
+   画面更新イベント
+===================================== */
+
+$("dailyDate").addEventListener("change",renderDaily);
+$("monthSelect").addEventListener("change",render);
+$("historyMonth").addEventListener("change",renderHistory);
+
+/* =====================================
+   ログイン状態の確認
+===================================== */
+
+client.auth.onAuthStateChange((event,session)=>{
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+    $("logoutBtn").classList.add("hidden");
+  }
+});
+
+(async()=>{
+  const {data} = await client.auth.getSession();
+
+  if (data.session) {
+    await initialize();
+  }
+})();
+</script>
+
+</body>
+</html>
