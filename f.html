@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -5,61 +6,322 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>GATE SQUARE | STAFF</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-:root{--red:#c90024;--black:#111;--line:#dedede}
-body{margin:0;background:#fff;color:#111;font-family:Arial,"Noto Sans JP",sans-serif}
-header{border-bottom:3px solid var(--red);padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-weight:900;letter-spacing:3px;font-size:22px}
-.brand small{display:block;font-size:10px;letter-spacing:2px;margin-top:5px}
-main{max-width:1250px;margin:28px auto;padding:0 18px 70px}
-.panel{border:1px solid var(--line);padding:22px;margin:0 0 18px;background:#fff}
+
+:root{
+  --red:#c90024;
+  --black:#111;
+  --line:#dedede;
+  --white:#fff;
+}
+
+body{
+  margin:0;
+  background:#fff;
+  color:#111;
+  font-family:Arial,"Noto Sans JP",sans-serif;
+}
+
+header{
+  border-bottom:3px solid var(--red);
+  padding:22px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.brand{
+  font-weight:900;
+  letter-spacing:3px;
+  font-size:22px;
+}
+
+.brand small{
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+
+main{
+  max-width:1250px;
+  margin:28px auto;
+  padding:0 18px 70px;
+}
+
+.panel{
+  border:1px solid var(--line);
+  padding:22px;
+  margin:0 0 18px;
+  background:#fff;
+}
+
 h1{font-size:25px;margin:0 0 8px}
 h2{font-size:19px;margin:0 0 15px}
 h3{font-size:16px}
+
 p{line-height:1.7}
-.muted,.help{font-size:12px;color:#555;line-height:1.7}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #aaa;border-radius:0;background:#fff;color:#111;font-size:15px}
-textarea{min-height:85px;resize:vertical}
-button{border:1px solid #111;background:#111;color:#fff;padding:11px 16px;font-weight:700;cursor:pointer}
-button:hover{background:var(--red);border-color:var(--red)}
-button.secondary{background:#fff;color:#111}
-button.secondary:hover{background:#111;color:#fff}
-button.danger{background:var(--red);border-color:var(--red)}
-button:disabled{opacity:.5;cursor:not-allowed}
+
+.muted,.help{
+  font-size:12px;
+  color:#555;
+  line-height:1.7;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin:12px 0 6px;
+}
+
+input,textarea,select{
+  width:100%;
+  padding:11px;
+  border:1px solid #aaa;
+  border-radius:0;
+  background:#fff;
+  color:#111;
+  font-size:15px;
+}
+
+input[type="checkbox"]{
+  width:18px;
+  height:18px;
+  vertical-align:middle;
+}
+
+textarea{
+  min-height:85px;
+  resize:vertical;
+}
+
+button{
+  border:1px solid #111;
+  background:#111;
+  color:#fff;
+  padding:11px 16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+button:hover{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+button.secondary{
+  background:#fff;
+  color:#111;
+}
+
+button.secondary:hover{
+  background:#111;
+  color:#fff;
+}
+
+button.danger{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.tabs{display:flex;gap:0;flex-wrap:wrap;border-bottom:2px solid #111;margin-bottom:18px}
-.tabs button{border:1px solid #111;border-bottom:0;background:#fff;color:#111}
-.tabs button.active{background:#111;color:#fff}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.tabs{
+  display:flex;
+  gap:0;
+  flex-wrap:wrap;
+  border-bottom:2px solid #111;
+  margin-bottom:18px;
+}
+
+.tabs button{
+  border:1px solid #111;
+  border-bottom:0;
+  background:#fff;
+  color:#111;
+}
+
+.tabs button.active{
+  background:#111;
+  color:#fff;
+}
+
 .tab{display:none}
 .tab.active{display:block}
-.status{padding:12px;border:1px solid #111;margin:12px 0;white-space:pre-wrap;font-size:13px}
-.status.error{border-color:var(--red);color:var(--red)}
-.status.success{border-color:#111;color:#111}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:760px}
-th,td{padding:10px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;vertical-align:top}
-th{background:#111;color:#fff;white-space:nowrap}
-.editor-item,.detail{border:1px solid var(--line);padding:14px;margin:12px 0}
-.answer{border-bottom:1px solid var(--line);padding:12px 0;font-size:13px;line-height:1.7}
-@media(max-width:680px){
- header{align-items:flex-start;flex-direction:column}
- .grid{grid-template-columns:1fr}
- .panel{padding:15px}
- main{padding:0 10px}
+
+.status{
+  padding:12px;
+  border:1px solid #111;
+  margin:12px 0;
+  white-space:pre-wrap;
+  font-size:13px;
 }
+
+.status.error{
+  border-color:var(--red);
+  color:var(--red);
+}
+
+.status.success{
+  border-color:#111;
+  color:#111;
+}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:760px;
+}
+
+th,td{
+  padding:10px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+  text-align:left;
+  vertical-align:middle;
+}
+
+th{
+  background:#111;
+  color:#fff;
+  white-space:nowrap;
+}
+
+.editor-item,.detail{
+  border:1px solid var(--line);
+  padding:14px;
+  margin:12px 0;
+}
+
+.answer{
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.redline{
+  border-left:4px solid var(--red);
+  padding:8px 12px;
+  margin:12px 0;
+}
+
+/* 予約確認 */
+
+.reservation-toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:end;
+  margin:15px 0;
+}
+
+.reservation-date{
+  max-width:250px;
+}
+
+.reservation-count{
+  font-size:14px;
+  font-weight:700;
+  margin:15px 0;
+}
+
+.reservation-select{
+  width:55px;
+  text-align:center;
+}
+
+.reservation-select input{
+  width:18px;
+  height:18px;
+}
+
+.reservation-table{
+  min-width:850px;
+}
+
+.reservation-empty{
+  text-align:center;
+  padding:25px;
+}
+
+@media(max-width:680px){
+  header{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .panel{
+    padding:15px;
+  }
+
+  main{
+    padding:0 10px 50px;
+  }
+
+  .reservation-toolbar button{
+    width:100%;
+  }
+}
+
 @media print{
- header,.no-print,.tabs{display:none!important}
- body{background:#fff}
- main{margin:0;padding:0}
- .panel{border:0;padding:0;break-inside:avoid}
- table{min-width:0}
- th,td{font-size:9px;padding:5px}
+  header,.no-print,.tabs{
+    display:none!important;
+  }
+
+  body{background:#fff}
+
+  main{
+    margin:0;
+    padding:0;
+  }
+
+  .panel{
+    border:0;
+    padding:0;
+    break-inside:avoid;
+  }
+
+  table{
+    min-width:0;
+  }
+
+  th,td{
+    font-size:9px;
+    padding:5px;
+  }
 }
 </style>
 </head>
@@ -71,21 +333,40 @@ th{background:#111;color:#fff;white-space:nowrap}
     GATE SQUARE
     <small>STAFF ADMINISTRATION</small>
   </div>
-  <button id="logoutButton" class="secondary hidden" onclick="logout()">ログアウト</button>
+
+  <button
+    id="logoutButton"
+    class="secondary hidden"
+    onclick="logout()"
+  >
+    ログアウト
+  </button>
 </header>
 
 <main>
 
 <!-- ログイン -->
+
 <section id="loginPanel" class="panel">
   <h1>スタッフログイン</h1>
-  <p class="muted">GATE SQUAREの管理者アカウントでログインしてください。</p>
+
+  <p class="muted">
+    GATE SQUAREの管理者アカウントでログインしてください。
+  </p>
 
   <label>メールアドレス</label>
-  <input id="email" type="email" autocomplete="username">
+  <input
+    id="email"
+    type="email"
+    autocomplete="username"
+  >
 
   <label>パスワード</label>
-  <input id="password" type="password" autocomplete="current-password">
+  <input
+    id="password"
+    type="password"
+    autocomplete="current-password"
+  >
 
   <div class="actions">
     <button onclick="login()">ログイン</button>
@@ -94,46 +375,96 @@ th{background:#111;color:#fff;white-space:nowrap}
   <div id="loginMessage"></div>
 </section>
 
+
 <!-- 管理画面 -->
+
 <section id="dashboard" class="hidden">
 
   <div class="panel">
     <h1>スタッフ管理</h1>
-    <p class="muted">ORBiS TEST・ポータルサイト・予約情報を管理します。</p>
+
+    <p class="muted">
+      ORBiS TEST・ポータルサイト・予約情報を管理します。
+    </p>
+
     <div id="globalMessage"></div>
   </div>
 
+
+  <!-- タブ -->
+
   <nav class="tabs no-print">
-    <button class="active" onclick="showTab('orbis',this)">ORBiS TEST管理</button>
-    <button onclick="showTab('portal',this)">ポータル編集</button>
-    <button onclick="showTab('reservations',this)">予約確認</button>
+
+    <button
+      class="active"
+      onclick="showTab('orbis',this)"
+    >
+      ORBiS TEST管理
+    </button>
+
+    <button
+      onclick="showTab('portal',this)"
+    >
+      ポータル編集
+    </button>
+
+    <button
+      onclick="showTab('reservations',this)"
+    >
+      予約確認
+    </button>
+
   </nav>
 
+
   <!-- ORBiS TEST -->
+
   <section id="orbis" class="tab active">
 
     <div class="panel no-print">
+
+      <h2>成績管理</h2>
+
       <div class="actions">
-        <button onclick="loadResults()">成績を再読み込み</button>
-        <button class="secondary" onclick="window.print()">成績一覧を印刷</button>
+        <button onclick="loadResults()">
+          成績を再読み込み
+        </button>
+
+        <button
+          class="secondary"
+          onclick="window.print()"
+        >
+          成績一覧を印刷
+        </button>
       </div>
 
       <div class="grid">
+
         <div>
           <label>試験名</label>
-          <select id="examFilter" onchange="renderResults()">
+          <select
+            id="examFilter"
+            onchange="renderResults()"
+          >
             <option value="">すべて</option>
           </select>
         </div>
 
         <div>
           <label>受験番号・氏名</label>
-          <input id="memberFilter" oninput="renderResults()" placeholder="検索">
+          <input
+            id="memberFilter"
+            oninput="renderResults()"
+            placeholder="検索"
+          >
         </div>
+
       </div>
     </div>
 
+
     <div class="panel">
+
       <h2>受験結果一覧</h2>
 
       <div class="table-wrap">
@@ -150,27 +481,34 @@ th{background:#111;color:#fff;white-space:nowrap}
               <th class="no-print">操作</th>
             </tr>
           </thead>
+
           <tbody id="resultsBody"></tbody>
         </table>
       </div>
 
       <p id="emptyResults" class="muted"></p>
+
     </div>
 
     <div id="attemptDetail"></div>
+
   </section>
 
+
   <!-- ポータル編集 -->
+
   <section id="portal" class="tab">
 
     <div class="panel">
       <h2>トップページ</h2>
+
       <label>トップタイトル</label>
       <input id="heroTitle">
 
       <label>トップ説明文</label>
       <textarea id="heroDescription"></textarea>
     </div>
+
 
     <div class="panel">
       <h2>バナー</h2>
@@ -182,114 +520,238 @@ th{background:#111;color:#fff;white-space:nowrap}
       <textarea id="bannerSubtitle"></textarea>
 
       <div class="grid">
+
         <div>
           <label>ボタン文字</label>
           <input id="bannerButtonText">
         </div>
+
         <div>
           <label>リンク先</label>
           <input id="bannerButtonUrl">
         </div>
+
       </div>
     </div>
+
 
     <div class="panel">
       <h2>会社概要</h2>
 
       <div class="grid">
+
         <div>
           <label>会社名</label>
           <input id="companyName">
         </div>
+
         <div>
           <label>代表者</label>
           <input id="companyRepresentative">
         </div>
+
         <div>
           <label>所在地</label>
           <input id="companyAddress">
         </div>
+
         <div>
           <label>設立年月日</label>
           <input id="companyEstablished">
         </div>
+
       </div>
     </div>
+
 
     <div class="panel">
       <h2>ニュース・お知らせ</h2>
+
       <div id="newsEditor"></div>
-      <button class="secondary" onclick="addItem('news')">＋ お知らせを追加</button>
+
+      <button
+        class="secondary"
+        onclick="addItem('news')"
+      >
+        ＋ お知らせを追加
+      </button>
     </div>
+
 
     <div class="panel">
       <h2>事業案内</h2>
+
       <div id="businessEditor"></div>
-      <button class="secondary" onclick="addItem('businesses')">＋ 事業を追加</button>
+
+      <button
+        class="secondary"
+        onclick="addItem('businesses')"
+      >
+        ＋ 事業を追加
+      </button>
     </div>
+
 
     <div class="panel">
       <h2>サービス</h2>
-      <p class="help">GATE MESSAGEは提供終了のため、初期サービス一覧には含めていません。</p>
+
+      <p class="help">
+        GATE MESSAGEは提供終了のため、初期サービス一覧には含めていません。
+      </p>
+
       <div id="serviceEditor"></div>
-      <button class="secondary" onclick="addItem('services')">＋ サービスを追加</button>
+
+      <button
+        class="secondary"
+        onclick="addItem('services')"
+      >
+        ＋ サービスを追加
+      </button>
     </div>
+
 
     <div class="panel">
       <h2>変更を保存</h2>
+
       <div class="actions">
-        <button id="savePortalButton" onclick="savePortal()">すべての変更を保存</button>
-        <button class="secondary" onclick="loadPortal()">再読み込み</button>
+
+        <button
+          id="savePortalButton"
+          onclick="savePortal()"
+        >
+          すべての変更を保存
+        </button>
+
+        <button
+          class="secondary"
+          onclick="loadPortal()"
+        >
+          再読み込み
+        </button>
+
       </div>
+
       <div id="portalMessage"></div>
     </div>
 
   </section>
 
+
   <!-- 予約確認 -->
+
   <section id="reservations" class="tab">
 
     <div class="panel">
-      <h2>予約検索</h2>
+
+      <h2>予約確認</h2>
+
       <p class="muted">
-        予約番号または予約時に入力したメールアドレスで検索できます。
-        ここでは予約データの確認のみ行います。
+        日付を選択すると、その日の予約が一覧表示されます。
+        印刷したい予約を選択できます。
       </p>
 
-      <label>予約番号 / メールアドレス</label>
-      <input id="reservationQuery" type="text" placeholder="予約番号 または example@mail.com">
+      <div class="reservation-toolbar no-print">
 
-      <div class="actions">
-        <button onclick="searchReservations()">検索</button>
+        <div class="reservation-date">
+          <label>予約日</label>
+
+          <input
+            type="date"
+            id="reservationDate"
+          >
+        </div>
+
+        <button onclick="loadReservations()">
+          この日の予約を表示
+        </button>
+
       </div>
 
       <div id="reservationMessage"></div>
+
+      <div class="reservation-count">
+        <span id="reservationCount">予約件数：0件</span>
+      </div>
+
+      <div class="actions no-print">
+
+        <button
+          class="secondary"
+          onclick="selectAllReservations(true)"
+        >
+          すべて選択
+        </button>
+
+        <button
+          class="secondary"
+          onclick="selectAllReservations(false)"
+        >
+          すべて解除
+        </button>
+
+        <button onclick="printSelectedReservations()">
+          選択した予約を印刷
+        </button>
+
+        <button
+          class="secondary"
+          onclick="printAllReservations()"
+        >
+          当日の全予約を印刷
+        </button>
+
+      </div>
+
     </div>
 
+
     <div class="panel">
-      <h2>予約情報</h2>
+
+      <h2>予約一覧</h2>
 
       <div class="table-wrap">
-        <table>
+
+        <table class="reservation-table">
+
           <thead>
             <tr>
-              <th>予約番号</th>
-              <th>予約日</th>
-              <th>開始時刻</th>
-              <th>氏名</th>
+              <th class="reservation-select no-print">
+                選択
+              </th>
+
+              <th>予約時間</th>
+              <th>予約者名</th>
               <th>メールアドレス</th>
+              <th>予約番号</th>
               <th>予約登録日時</th>
-              <th>予約ID</th>
             </tr>
           </thead>
-          <tbody id="reservationResults"></tbody>
+
+          <tbody id="reservationResults">
+
+            <tr>
+              <td
+                colspan="6"
+                class="reservation-empty"
+              >
+                日付を選択してください。
+              </td>
+            </tr>
+
+          </tbody>
+
         </table>
+
       </div>
+
     </div>
 
   </section>
+
 </section>
+
 </main>
+
 
 <script>
 "use strict";
@@ -309,114 +771,130 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+
+/* =====================================
+   共通データ
+===================================== */
+
 let attempts = [];
 let questions = [];
+
 let portalData = {
   news: [],
   businesses: [],
   services: []
 };
+
 let saving = false;
 let deletedNewsIds = [];
 
-/* =====================================
-   初期データ
-===================================== */
+let reservationData = [];
+
 
 const DEFAULT_BUSINESSES = [
   {
-    title: "デジタルサービス事業",
-    description: "オンラインサービス・会員向けシステムの企画と運営。"
+    title:"デジタルサービス事業",
+    description:"オンラインサービス・会員向けシステムの企画と運営。"
   },
   {
-    title: "学習・教育支援事業",
-    description: "ORBiS TESTなどの学習・試験システムの運営。"
+    title:"学習・教育支援事業",
+    description:"ORBiS TESTなどの学習・試験システムの運営。"
   },
   {
-    title: "会員向けサービス事業",
-    description: "予約・会員向けサービスの提供。"
+    title:"会員向けサービス事業",
+    description:"予約・会員向けサービスの提供。"
   }
 ];
 
+
 const DEFAULT_SERVICES = [
   {
-    title: "STOCK POINT",
-    short_title: "KABU",
-    description: "株式売買・ポイント管理ゲーム",
-    url: "https://itzy2.github.io/kabu/"
+    title:"STOCK POINT",
+    short_title:"KABU",
+    description:"株式売買・ポイント管理ゲーム",
+    url:"https://itzy2.github.io/kabu/"
   },
   {
-    title: "ORBiS TEST",
-    short_title: "ORBiS",
-    description: "オンライン試験・成績確認",
-    url: "https://itzy2.github.io/test/"
+    title:"ORBiS TEST",
+    short_title:"ORBiS",
+    description:"オンライン試験・成績確認",
+    url:"https://itzy2.github.io/test/"
   },
   {
-    title: "単語学習",
-    short_title: "TANGO",
-    description: "単語学習・語彙力向上サービス",
-    url: "https://itzy2.github.io/tango/"
+    title:"単語学習",
+    short_title:"TANGO",
+    description:"単語学習・語彙力向上サービス",
+    url:"https://itzy2.github.io/tango/"
   },
   {
-    title: "予約システム",
-    short_title: "RESERVE",
-    description: "予約・スケジュール管理",
-    url: "https://itzy2.github.io/gatesquare_Official/"
+    title:"予約システム",
+    short_title:"RESERVE",
+    description:"予約・スケジュール管理",
+    url:"https://itzy2.github.io/gatesquare_Official/"
   }
 ];
+
 
 /* =====================================
    共通関数
 ===================================== */
 
-function el(id) {
+function el(id){
   return document.getElementById(id);
 }
 
-function msg(id, text, type = "") {
-  el(id).className = type
+function msg(id,text,type=""){
+  const box = el(id);
+
+  box.className = type
     ? "status " + type
     : "status";
 
-  el(id).textContent = text;
+  box.textContent = text;
 }
 
-function esc(value) {
-  return String(value ?? "").replace(
-    /[&<>"']/g,
-    c => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[c])
-  );
+function esc(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
 }
 
-function showTab(id, button) {
-  document.querySelectorAll(".tab").forEach(x => {
+function showTab(id,button){
+
+  document.querySelectorAll(".tab").forEach(x=>{
     x.classList.remove("active");
   });
 
   el(id).classList.add("active");
 
-  document.querySelectorAll(".tabs button").forEach(x => {
+  document.querySelectorAll(".tabs button").forEach(x=>{
     x.classList.remove("active");
   });
 
   button.classList.add("active");
+
+  if(id === "reservations"){
+    if(!el("reservationDate").value){
+      el("reservationDate").value = localDateString();
+    }
+  }
 }
 
+
 /* =====================================
-   ログイン
+   ログイン・管理者認証
 ===================================== */
 
-async function login() {
+async function login(){
+
   const email = el("email").value.trim();
   const password = el("password").value;
 
-  if (!email || !password) {
+  if(!email || !password){
     return msg(
       "loginMessage",
       "メールアドレスとパスワードを入力してください。",
@@ -424,12 +902,12 @@ async function login() {
     );
   }
 
-  const { error } = await db.auth.signInWithPassword({
+  const {error} = await db.auth.signInWithPassword({
     email,
     password
   });
 
-  if (error) {
+  if(error){
     return msg(
       "loginMessage",
       "ログインできません：" + error.message,
@@ -440,15 +918,15 @@ async function login() {
   await checkAdmin();
 }
 
-/* =====================================
-   管理者確認
-===================================== */
 
-async function checkAdmin() {
-  const { data, error } =
-    await db.rpc("gs_admin_is_admin");
+async function checkAdmin(){
 
-  if (error || data !== true) {
+  const {data,error} = await db.rpc(
+    "gs_admin_is_admin"
+  );
+
+  if(error || data !== true){
+
     await db.auth.signOut();
 
     el("dashboard").classList.add("hidden");
@@ -472,17 +950,22 @@ async function checkAdmin() {
   ]);
 }
 
-async function logout() {
+
+async function logout(){
+
   await db.auth.signOut();
+
   location.reload();
 }
+
 
 /* =====================================
    ORBiS TEST 成績管理
 ===================================== */
 
-function countFor(a) {
-  if (a.admin_question_count_override != null) {
+function countFor(a){
+
+  if(a.admin_question_count_override != null){
     return Number(a.admin_question_count_override);
   }
 
@@ -493,8 +976,10 @@ function countFor(a) {
   return n || Number(a.total_questions || 0);
 }
 
-function scoreFor(a) {
-  if (a.admin_score_override != null) {
+
+function scoreFor(a){
+
+  if(a.admin_score_override != null){
     return Number(a.admin_score_override);
   }
 
@@ -505,36 +990,43 @@ function scoreFor(a) {
     : null;
 }
 
-function defaultComment(a) {
-  const s = scoreFor(a);
 
-  if (s == null) return "採点結果はまだありません。";
+function defaultComment(a){
 
-  if (s >= 90) {
+  const score = scoreFor(a);
+
+  if(score == null){
+    return "採点結果はまだありません。";
+  }
+
+  if(score >= 90){
     return "非常に素晴らしい結果です。間違えた問題も確認し、さらに高い目標に挑戦しましょう。";
   }
 
-  if (s >= 80) {
+  if(score >= 80){
     return "よく頑張りました。間違えた問題を振り返り、理解を深めましょう。";
   }
 
-  if (s >= 60) {
+  if(score >= 60){
     return "間違えた問題を見直し、解き方を説明できるようにしましょう。";
   }
 
   return "基本事項から一つずつ確認し、繰り返し練習しましょう。";
 }
 
-async function loadResults() {
+
+async function loadResults(){
+
   msg(
     "globalMessage",
     "ORBiS TESTの結果を読み込んでいます..."
   );
 
-  const { data, error } =
-    await db.rpc("admin_get_results");
+  const {data,error} = await db.rpc(
+    "admin_get_results"
+  );
 
-  if (error) {
+  if(error){
     msg(
       "globalMessage",
       "ORBiS TEST読み込みエラー：" + error.message,
@@ -547,14 +1039,14 @@ async function loadResults() {
   questions = data?.questions || [];
 
   const filter = el("examFilter");
-  const previous = filter.value;
+  const oldValue = filter.value;
 
   filter.innerHTML =
     '<option value="">すべて</option>';
 
   const examMap = new Map();
 
-  attempts.forEach(a => {
+  attempts.forEach(a=>{
     examMap.set(
       a.exam_code || "",
       a.admin_exam_title_override ||
@@ -563,14 +1055,17 @@ async function loadResults() {
     );
   });
 
-  examMap.forEach((title, code) => {
+  examMap.forEach((value,key)=>{
+
     const option = document.createElement("option");
-    option.value = code;
-    option.textContent = title;
+
+    option.value = key;
+    option.textContent = value;
+
     filter.append(option);
   });
 
-  filter.value = previous;
+  filter.value = oldValue;
 
   renderResults();
 
@@ -581,49 +1076,77 @@ async function loadResults() {
   );
 }
 
-function renderResults() {
+
+function renderResults(){
+
   const exam = el("examFilter").value;
-  const keyword = el("memberFilter").value.trim().toLowerCase();
 
-  const list = attempts.filter(a => {
-    const matchExam = !exam || a.exam_code === exam;
+  const key = el("memberFilter")
+    .value
+    .trim()
+    .toLowerCase();
 
-    const searchText =
-      `${a.member_number || ""} ${a.full_name || ""}`
-      .toLowerCase();
+  const list = attempts.filter(a=>{
 
-    return matchExam && searchText.includes(keyword);
+    const matchExam =
+      !exam || a.exam_code === exam;
+
+    const matchMember =
+      (`${a.member_number || ""} ${a.full_name || ""}`)
+      .toLowerCase()
+      .includes(key);
+
+    return matchExam && matchMember;
   });
 
   const body = el("resultsBody");
+
   body.replaceChildren();
 
-  el("emptyResults").textContent = list.length
-    ? ""
-    : "該当する受験記録はありません。";
+  el("emptyResults").textContent =
+    list.length
+      ? ""
+      : "該当する受験記録はありません。";
 
-  list.forEach(a => {
+  list.forEach(a=>{
+
     const tr = document.createElement("tr");
 
     const score = scoreFor(a);
     const total = countFor(a);
+
     const title =
       a.admin_exam_title_override ||
       a.exam_title ||
       "-";
 
+    const submitted =
+      !!a.submitted_at ||
+      a.status === "submitted";
+
     tr.innerHTML = `
       <td>${esc(a.member_number || "-")}</td>
+
       <td>${esc(a.full_name || "-")}</td>
+
       <td>${esc(title)}</td>
+
       <td>${esc(a.correct_count ?? "-")}</td>
+
       <td>${total}</td>
-      <td>${score == null ? "-" : score + "点／100点"}</td>
-      <td>${a.submitted_at || a.status === "submitted"
-        ? "提出済み"
-        : "受験中"}</td>
+
+      <td>
+        ${score == null ? "-" : score + "点／100点"}
+      </td>
+
+      <td>
+        ${submitted ? "提出済み" : "受験中"}
+      </td>
+
       <td class="no-print">
-        <button onclick="showAttempt('${esc(a.attempt_id)}')">
+        <button
+          onclick="showAttempt('${esc(a.attempt_id)}')"
+        >
           詳細・編集
         </button>
       </td>
@@ -633,23 +1156,25 @@ function renderResults() {
   });
 }
 
-function selectedAnswer(a, q) {
-  const ans =
+
+function selectedAnswer(a,q){
+
+  const answers =
     a.answers && typeof a.answers === "object"
       ? a.answers
       : {};
 
-  let value = ans[q.question_id || q.id];
+  let value = answers[q.question_id || q.id];
 
-  if (value === undefined) {
-    value = ans[String(q.question_number)];
+  if(value === undefined){
+    value = answers[String(q.question_number)];
   }
 
-  if (value === undefined) {
-    value = ans[q.question_number - 1];
+  if(value === undefined){
+    value = answers[q.question_number - 1];
   }
 
-  if (value && typeof value === "object") {
+  if(value && typeof value === "object"){
     value =
       value.answer ??
       value.selected ??
@@ -660,45 +1185,82 @@ function selectedAnswer(a, q) {
   return value;
 }
 
-/* =====================================
-   受験詳細・編集
-===================================== */
 
-function showAttempt(id) {
+function toLocal(value){
+
+  if(!value) return "";
+
+  const d = new Date(value);
+
+  if(isNaN(d)) return "";
+
+  return (
+    `${d.getFullYear()}-` +
+    `${String(d.getMonth()+1).padStart(2,"0")}-` +
+    `${String(d.getDate()).padStart(2,"0")}T` +
+    `${String(d.getHours()).padStart(2,"0")}:` +
+    `${String(d.getMinutes()).padStart(2,"0")}`
+  );
+}
+
+
+function showAttempt(id){
+
   const a = attempts.find(
     x => String(x.attempt_id) === String(id)
   );
 
-  if (!a) return;
+  if(!a) return;
 
   const qs = questions
     .filter(q => q.exam_id === a.exam_id)
-    .sort(
-      (x, y) =>
-        Number(x.question_number) -
-        Number(y.question_number)
+    .sort((x,y)=>
+      Number(x.question_number) -
+      Number(y.question_number)
     );
 
   const answers = qs.length
-    ? qs.map(q => {
-        const value = selectedAnswer(a, q);
+    ? qs.map(q=>{
+
+        const value = selectedAnswer(a,q);
 
         return `
           <div class="answer">
+
             <b>問題${esc(q.question_number ?? "")}</b>
-            <p>${esc(q.question_text || q.question || q.content || "")}</p>
-            <p>受験者の回答：${esc(value ?? "未回答")}</p>
-            <p>正解：${esc(q.correct_answer ?? "-")}</p>
+
+            <p>
+              ${esc(
+                q.question_text ||
+                q.question ||
+                q.content ||
+                ""
+              )}
+            </p>
+
+            <p>
+              受験者の回答：${esc(value ?? "未回答")}
+            </p>
+
+            <p>
+              正解：${esc(q.correct_answer ?? "-")}
+            </p>
+
           </div>
         `;
-      }).join("")
-    : `<pre>${esc(JSON.stringify(a.answers || {}, null, 2))}</pre>`;
 
-  const html = `
-    <div class="detail">
+      }).join("")
+    : `<pre>${esc(JSON.stringify(a.answers || {},null,2))}</pre>`;
+
+
+  el("attemptDetail").innerHTML = `
+
+    <div class="panel detail">
+
       <h3>受験者情報・成績編集</h3>
 
       <div class="grid">
+
         <div>
           <label>氏名</label>
           <input id="edName" value="${esc(a.full_name || "")}">
@@ -711,205 +1273,276 @@ function showAttempt(id) {
 
         <div>
           <label>試験名</label>
-          <input id="edTitle"
-            value="${esc(a.admin_exam_title_override || a.exam_title || "")}">
+          <input
+            id="edTitle"
+            value="${esc(a.admin_exam_title_override || a.exam_title || "")}"
+          >
         </div>
 
         <div>
           <label>受験日時</label>
-          <input id="edDate" type="datetime-local"
-            value="${toLocal(a.admin_exam_datetime_override || a.started_at)}">
+          <input
+            id="edDate"
+            type="datetime-local"
+            value="${toLocal(a.admin_exam_datetime_override || a.started_at)}"
+          >
         </div>
 
         <div>
           <label>問題数</label>
-          <input id="edCount" type="number" min="0"
-            value="${countFor(a)}">
+          <input
+            id="edCount"
+            type="number"
+            min="0"
+            value="${countFor(a)}"
+          >
         </div>
 
         <div>
           <label>正解数</label>
-          <input id="edCorrect" type="number" min="0"
-            value="${Number(a.correct_count || 0)}">
+          <input
+            id="edCorrect"
+            type="number"
+            min="0"
+            value="${Number(a.correct_count || 0)}"
+          >
         </div>
 
         <div>
           <label>得点（100点満点）</label>
-          <input id="edScore" type="number" min="0" max="100"
-            value="${scoreFor(a) ?? 0}">
+          <input
+            id="edScore"
+            type="number"
+            min="0"
+            max="100"
+            value="${scoreFor(a) ?? 0}"
+          >
         </div>
 
         <div>
           <label>参考平均点</label>
-          <input id="edAverage" type="number" min="0" max="100"
-            value="${a.admin_reference_average ?? 70}">
+          <input
+            id="edAverage"
+            type="number"
+            min="0"
+            max="100"
+            value="${a.admin_reference_average ?? 70}"
+          >
         </div>
+
       </div>
 
       <label>講評・コメント</label>
-      <textarea id="edComment">${esc(a.admin_comment || defaultComment(a))}</textarea>
+
+      <textarea id="edComment">${esc(
+        a.admin_comment || defaultComment(a)
+      )}</textarea>
 
       <div class="actions no-print">
+
         <button onclick="saveAttempt('${esc(a.attempt_id)}')">
           成績を保存
         </button>
 
-        <button class="secondary"
-          onclick="printAttempt('${esc(a.attempt_id)}')">
+        <button
+          class="secondary"
+          onclick="printAttempt('${esc(a.attempt_id)}')"
+        >
           個人票を印刷
         </button>
+
       </div>
 
       <h3>回答内容</h3>
+
       ${answers}
+
     </div>
   `;
 
-  el("attemptDetail").innerHTML = html;
-
   el("attemptDetail").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+    behavior:"smooth",
+    block:"start"
   });
 }
 
-function toLocal(value) {
-  if (!value) return "";
 
-  const d = new Date(value);
+async function saveAttempt(id){
 
-  if (isNaN(d)) return "";
-
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}T${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
-}
-
-async function saveAttempt(id) {
   const a = attempts.find(
     x => String(x.attempt_id) === String(id)
   );
 
-  if (!a) return;
+  if(!a) return;
 
   const n = Number(el("edCount").value);
   const c = Number(el("edCorrect").value);
   const s = Number(el("edScore").value);
   const avg = Number(el("edAverage").value);
 
-  if (
-    !Number.isInteger(n) || n < 0 ||
-    !Number.isInteger(c) || c < 0 || c > n ||
-    !Number.isInteger(s) || s < 0 || s > 100 ||
-    !Number.isInteger(avg) || avg < 0 || avg > 100
-  ) {
-    return alert("問題数・正解数・得点・平均点を正しく入力してください。");
+  if(
+    !Number.isInteger(n) ||
+    n < 0 ||
+    !Number.isInteger(c) ||
+    c < 0 ||
+    c > n ||
+    !Number.isInteger(s) ||
+    s < 0 ||
+    s > 100 ||
+    !Number.isInteger(avg) ||
+    avg < 0 ||
+    avg > 100
+  ){
+    return alert(
+      "問題数・正解数・得点・平均点を正しく入力してください。"
+    );
   }
 
   const date = el("edDate").value
     ? new Date(el("edDate").value).toISOString()
     : null;
 
-  const { data, error } = await db.rpc(
+  const {data,error} = await db.rpc(
     "admin_update_attempt",
     {
-      p_attempt_id: a.attempt_id,
-      p_full_name: el("edName").value.trim(),
-      p_member_number: el("edNumber").value.trim(),
-      p_exam_title: el("edTitle").value.trim(),
-      p_exam_datetime: date,
-      p_question_count: n,
-      p_correct_count: c,
-      p_score: s,
-      p_reference_average: avg,
-      p_comment: el("edComment").value
+      p_attempt_id:a.attempt_id,
+      p_full_name:el("edName").value.trim(),
+      p_member_number:el("edNumber").value.trim(),
+      p_exam_title:el("edTitle").value.trim(),
+      p_exam_datetime:date,
+      p_question_count:n,
+      p_correct_count:c,
+      p_score:s,
+      p_reference_average:avg,
+      p_comment:el("edComment").value
     }
   );
 
-  if (error) {
+  if(error){
     return alert("保存できません：" + error.message);
   }
 
-  if (data && data.success === false) {
+  if(data && data.success === false){
     return alert(data.message || "保存できませんでした。");
   }
 
   alert("成績を保存しました。");
+
   await loadResults();
 }
 
-function printAttempt(id) {
+
+function printAttempt(id){
+
   const a = attempts.find(
     x => String(x.attempt_id) === String(id)
   );
 
-  if (!a) return;
+  if(!a) return;
 
-  const w = window.open("", "_blank");
+  const w = window.open("","_blank");
 
-  if (!w) {
+  if(!w){
     return alert("ポップアップを許可してください。");
   }
 
   w.document.write(`
+
+    <!DOCTYPE html>
     <html lang="ja">
-    <meta charset="UTF-8">
-    <title>成績個人票</title>
 
-    <style>
-      body{font-family:Arial,sans-serif;padding:30px;color:#111}
-      h1{border-bottom:3px solid #c90024;padding-bottom:10px}
-      p{line-height:1.8}
-      .comment{white-space:pre-wrap;border:1px solid #111;padding:15px}
-    </style>
+    <head>
+      <meta charset="UTF-8">
+      <title>ORBiS TEST 成績個人票</title>
 
-    <h1>ORBiS TEST 成績個人票</h1>
-    <p>氏名：${esc(a.full_name)}</p>
-    <p>受験番号：${esc(a.member_number)}</p>
-    <p>試験名：${esc(a.admin_exam_title_override || a.exam_title)}</p>
+      <style>
+        body{
+          font-family:Arial,sans-serif;
+          padding:30px;
+          color:#111;
+        }
 
-    <h2>${scoreFor(a) ?? "-"}点／100点</h2>
+        h1{
+          border-bottom:3px solid #c90024;
+          padding-bottom:10px;
+        }
 
-    <p>
-      正解数：${esc(a.correct_count ?? "-")}
-      問題数：${countFor(a)}
-    </p>
+        p{line-height:1.8}
 
-    <h3>講評</h3>
-    <div class="comment">
-      ${esc(a.admin_comment || defaultComment(a))}
-    </div>
+        .comment{
+          white-space:pre-wrap;
+          border:1px solid #111;
+          padding:15px;
+        }
+      </style>
+    </head>
 
-    <script>
-      window.onload=()=>window.print()
-    <\/script>
+    <body>
+
+      <h1>ORBiS TEST 成績個人票</h1>
+
+      <p>氏名：${esc(a.full_name)}</p>
+
+      <p>受験番号：${esc(a.member_number)}</p>
+
+      <p>
+        試験名：
+        ${esc(a.admin_exam_title_override || a.exam_title)}
+      </p>
+
+      <h2>
+        ${scoreFor(a) ?? "-"}点／100点
+      </h2>
+
+      <p>
+        正解数：${esc(a.correct_count ?? "-")}
+        問題数：${countFor(a)}
+      </p>
+
+      <h3>講評</h3>
+
+      <div class="comment">
+        ${esc(a.admin_comment || defaultComment(a))}
+      </div>
+
+      <script>
+        window.onload = () => window.print();
+      <\/script>
+
+    </body>
     </html>
+
   `);
 
   w.document.close();
 }
 
+
 /* =====================================
    ポータル編集
 ===================================== */
 
-function setVal(id, value) {
+function setVal(id,value){
   el(id).value = value ?? "";
 }
 
-function getVal(id) {
+function getVal(id){
   return el(id).value.trim();
 }
 
-async function loadPortal() {
+
+async function loadPortal(){
+
   msg(
     "portalMessage",
     "ポータル情報を読み込んでいます..."
   );
 
-  const { data, error } = await db
+  const {data,error} = await db
     .from("gs_portal_content")
     .select("content_key,content_value");
 
-  if (error) {
+  if(error){
     return msg(
       "portalMessage",
       "読み込みエラー：" + error.message,
@@ -917,55 +1550,55 @@ async function loadPortal() {
     );
   }
 
-  const values = {};
+  const v = {};
 
-  (data || []).forEach(row => {
-    values[row.content_key] = row.content_value;
+  (data || []).forEach(row=>{
+    v[row.content_key] = row.content_value;
   });
 
   portalData.hero_title =
-    typeof values.hero_title === "string"
-      ? values.hero_title
+    typeof v.hero_title === "string"
+      ? v.hero_title
       : "GATE SQUARE";
 
   portalData.hero_description =
-    typeof values.hero_description === "string"
-      ? values.hero_description
+    typeof v.hero_description === "string"
+      ? v.hero_description
       : "未来につながるサービスを提供します。";
 
   portalData.banner = {
-    title: "GATE SQUARE",
-    subtitle: "企業ポータル・総合サービス",
-    button_text: "会社概要を見る",
-    button_url: "#company",
-    ...(values.banner || {})
+    title:"GATE SQUARE",
+    subtitle:"企業ポータル・総合サービス",
+    button_text:"会社概要を見る",
+    button_url:"#company",
+    ...(v.banner || {})
   };
 
   portalData.company = {
-    company_name: "GATE SQUARE",
-    representative: "深海",
-    address: "岐阜県瑞浪市",
-    established: "2024年11月2日",
-    ...(values.company || {})
+    company_name:"GATE SQUARE",
+    representative:"深海",
+    address:"岐阜県瑞浪市",
+    established:"2024年11月2日",
+    ...(v.company || {})
   };
 
   portalData.businesses =
-    Array.isArray(values.businesses)
-      ? values.businesses
-      : DEFAULT_BUSINESSES.map(x => ({...x}));
+    Array.isArray(v.businesses)
+      ? v.businesses
+      : DEFAULT_BUSINESSES.map(x=>({...x}));
 
   portalData.services =
-    Array.isArray(values.services)
-      ? values.services
-      : DEFAULT_SERVICES.map(x => ({...x}));
+    Array.isArray(v.services)
+      ? v.services
+      : DEFAULT_SERVICES.map(x=>({...x}));
 
-  const { data: news, error: newsError } = await db
+  const {data:news,error:newsError} = await db
     .from("portal_news")
     .select("*")
-    .order("news_date", {ascending:false})
-    .order("created_at", {ascending:false});
+    .order("news_date",{ascending:false})
+    .order("created_at",{ascending:false});
 
-  if (newsError) {
+  if(newsError){
     return msg(
       "portalMessage",
       "ニュース読み込みエラー：" + newsError.message,
@@ -973,21 +1606,22 @@ async function loadPortal() {
     );
   }
 
-  portalData.news = (news || []).map(x => ({...x}));
+  portalData.news = (news || []).map(x=>({...x}));
+
   deletedNewsIds = [];
 
-  setVal("heroTitle", portalData.hero_title);
-  setVal("heroDescription", portalData.hero_description);
+  setVal("heroTitle",portalData.hero_title);
+  setVal("heroDescription",portalData.hero_description);
 
-  setVal("bannerTitle", portalData.banner.title);
-  setVal("bannerSubtitle", portalData.banner.subtitle);
-  setVal("bannerButtonText", portalData.banner.button_text);
-  setVal("bannerButtonUrl", portalData.banner.button_url);
+  setVal("bannerTitle",portalData.banner.title);
+  setVal("bannerSubtitle",portalData.banner.subtitle);
+  setVal("bannerButtonText",portalData.banner.button_text);
+  setVal("bannerButtonUrl",portalData.banner.button_url);
 
-  setVal("companyName", portalData.company.company_name);
-  setVal("companyRepresentative", portalData.company.representative);
-  setVal("companyAddress", portalData.company.address);
-  setVal("companyEstablished", portalData.company.established);
+  setVal("companyName",portalData.company.company_name);
+  setVal("companyRepresentative",portalData.company.representative);
+  setVal("companyAddress",portalData.company.address);
+  setVal("companyEstablished",portalData.company.established);
 
   renderEditors();
 
@@ -998,156 +1632,191 @@ async function loadPortal() {
   );
 }
 
-function renderEditors() {
-  renderList("news", "newsEditor");
-  renderList("businesses", "businessEditor");
-  renderList("services", "serviceEditor");
+
+function renderEditors(){
+
+  renderList("news","newsEditor");
+  renderList("businesses","businessEditor");
+  renderList("services","serviceEditor");
 }
 
-function renderList(type, id) {
+
+function renderList(type,id){
+
   const box = el(id);
+
   box.replaceChildren();
 
-  portalData[type].forEach((item, index) => {
-    const div = document.createElement("div");
-    div.className = "editor-item";
-    div.dataset.id = item.id || "";
+  portalData[type].forEach((item,index)=>{
 
-    let fields;
+    const d = document.createElement("div");
 
-    if (type === "news") {
-      fields = [
-        ["title", "タイトル", "input"],
-        ["news_date", "掲載日", "date"],
-        ["category", "カテゴリー", "input"]
-      ];
-    } else if (type === "services") {
-      fields = [
-        ["title", "サービス名", "input"],
-        ["short_title", "短縮表示", "input"],
-        ["description", "説明文", "textarea"],
-        ["url", "リンク先", "input"]
-      ];
-    } else {
-      fields = [
-        ["title", "事業名", "input"],
-        ["description", "説明文", "textarea"],
-        ["url", "リンク先（任意）", "input"]
-      ];
-    }
+    d.className = "editor-item";
+    d.dataset.id = item.id || "";
 
-    fields.forEach(([key, title, tag]) => {
+    const fields =
+      type === "news"
+        ? [
+            ["title","タイトル","input"],
+            ["news_date","掲載日","date"],
+            ["category","カテゴリー","input"]
+          ]
+        : type === "services"
+        ? [
+            ["title","サービス名","input"],
+            ["short_title","短縮表示","input"],
+            ["description","説明文","textarea"],
+            ["url","リンク先","input"]
+          ]
+        : [
+            ["title","事業名","input"],
+            ["description","説明文","textarea"],
+            ["url","リンク先（任意）","input"]
+          ];
+
+    fields.forEach(([key,caption,tag])=>{
+
       const label = document.createElement("label");
-      label.textContent = title;
+      label.textContent = caption;
 
       const input = document.createElement(tag);
+
       input.dataset.field = key;
       input.value = item[key] || "";
 
-      if (tag === "date") {
+      if(tag === "date"){
         input.type = "date";
       }
 
-      div.append(label, input);
+      d.append(label,input);
     });
 
-    if (type === "news") {
+
+    if(type === "news"){
+
       [
-        ["is_new", "NEW表示"],
-        ["is_published", "公開する"]
-      ].forEach(([key, title]) => {
+        ["is_new","NEW表示"],
+        ["is_published","公開する"]
+      ].forEach(([key,caption])=>{
+
         const label = document.createElement("label");
         const input = document.createElement("input");
 
         input.type = "checkbox";
         input.dataset.field = key;
-        input.checked = key === "is_published"
-          ? item[key] !== false
-          : !!item[key];
 
-        label.textContent = title + " ";
+        input.checked =
+          key === "is_published"
+            ? item[key] !== false
+            : !!item[key];
+
+        label.textContent = caption + " ";
         label.append(input);
-        div.append(label);
+
+        d.append(label);
       });
 
       const color = document.createElement("select");
+
       color.dataset.field = "category_color";
 
       const option = document.createElement("option");
+
       option.value = "red";
       option.textContent = "赤";
+
       color.append(option);
 
       color.value = "red";
-      div.append(color);
+
+      d.append(color);
     }
 
+
     const del = document.createElement("button");
+
     del.className = "danger";
     del.textContent = "この項目を削除";
 
-    del.onclick = () => {
-      if (!confirm("この項目を削除しますか？")) return;
+    del.onclick = ()=>{
 
-      if (type === "news" && item.id) {
+      if(!confirm("この項目を削除しますか？")){
+        return;
+      }
+
+      if(type === "news" && item.id){
         deletedNewsIds.push(item.id);
       }
 
-      portalData[type].splice(index, 1);
+      portalData[type].splice(index,1);
+
       renderEditors();
     };
 
-    div.append(del);
-    box.append(div);
+    d.append(del);
+
+    box.append(d);
   });
 }
 
-function addItem(type) {
+
+function addItem(type){
+
   let item;
 
-  if (type === "news") {
+  if(type === "news"){
+
     item = {
-      id: null,
-      title: "",
-      news_date: new Date().toLocaleDateString("sv-SE"),
-      category: "お知らせ",
-      category_color: "red",
-      is_new: false,
-      is_published: true
+      id:null,
+      title:"",
+      news_date:localDateString(),
+      category:"お知らせ",
+      category_color:"red",
+      is_new:false,
+      is_published:true
     };
-  } else if (type === "services") {
+
+  }else if(type === "services"){
+
     item = {
-      title: "",
-      short_title: "",
-      description: "",
-      url: ""
+      title:"",
+      short_title:"",
+      description:"",
+      url:""
     };
-  } else {
+
+  }else{
+
     item = {
-      title: "",
-      description: "",
-      url: ""
+      title:"",
+      description:"",
+      url:""
     };
   }
 
   portalData[type].push(item);
+
   renderEditors();
 }
 
-function readList(type, id) {
-  return [...el(id).children].map(div => {
+
+function readList(type,id){
+
+  return [...el(id).children].map(d=>{
+
     const obj = {};
 
-    div.querySelectorAll("[data-field]").forEach(input => {
+    d.querySelectorAll("[data-field]").forEach(input=>{
+
       obj[input.dataset.field] =
         input.type === "checkbox"
           ? input.checked
           : input.value.trim();
     });
 
-    if (type === "news") {
-      obj.id = div.dataset.id
-        ? Number(div.dataset.id)
+    if(type === "news"){
+      obj.id = d.dataset.id
+        ? Number(d.dataset.id)
         : null;
     }
 
@@ -1155,69 +1824,73 @@ function readList(type, id) {
   });
 }
 
-/* =====================================
-   ポータル保存
-===================================== */
 
-async function savePortal() {
-  if (saving) return;
+async function savePortal(){
+
+  if(saving) return;
 
   saving = true;
-  el("savePortalButton").disabled = true;
 
-  try {
+  el("savePortalButton").disabled = true;
+  el("savePortalButton").textContent = "保存中...";
+
+  try{
+
     portalData.hero_title = getVal("heroTitle");
     portalData.hero_description = getVal("heroDescription");
 
     portalData.banner = {
-      title: getVal("bannerTitle"),
-      subtitle: getVal("bannerSubtitle"),
-      button_text: getVal("bannerButtonText"),
-      button_url: getVal("bannerButtonUrl")
+      title:getVal("bannerTitle"),
+      subtitle:getVal("bannerSubtitle"),
+      button_text:getVal("bannerButtonText"),
+      button_url:getVal("bannerButtonUrl")
     };
 
     portalData.company = {
-      company_name: getVal("companyName"),
-      representative: getVal("companyRepresentative"),
-      address: getVal("companyAddress"),
-      established: getVal("companyEstablished")
+      company_name:getVal("companyName"),
+      representative:getVal("companyRepresentative"),
+      address:getVal("companyAddress"),
+      established:getVal("companyEstablished")
     };
 
     portalData.businesses =
-      readList("businesses", "businessEditor");
+      readList("businesses","businessEditor");
 
     portalData.services =
-      readList("services", "serviceEditor");
+      readList("services","serviceEditor");
 
-    const news = readList("news", "newsEditor");
+    const news = readList("news","newsEditor");
 
-    if (!portalData.hero_title) {
+
+    if(!portalData.hero_title){
       throw new Error("トップタイトルを入力してください。");
     }
 
-    /* ニュース削除 */
-    if (deletedNewsIds.length) {
+
+    if(deletedNewsIds.length){
+
       const del = await db
         .from("portal_news")
         .delete()
-        .in("id", deletedNewsIds);
+        .in("id",deletedNewsIds);
 
-      if (del.error) throw del.error;
+      if(del.error) throw del.error;
     }
 
-    /* ニュース保存 */
-    for (const n of news) {
-      if (!n.title) {
+
+    for(const n of news){
+
+      if(!n.title){
         throw new Error("ニュースのタイトルを入力してください。");
       }
 
       const payload = {
-        title: n.title,
-        category: n.category || "お知らせ",
-        category_color: "red",
-        news_date: n.news_date || null,
-        is_new: !!n.is_new,
-        is_published: !!n.is_published
+        title:n.title,
+        category:n.category || "お知らせ",
+        category_color:"red",
+        news_date:n.news_date || null,
+        is_new:!!n.is_new,
+        is_published:!!n.is_published
       };
 
       const result = n.id
@@ -1225,36 +1898,37 @@ async function savePortal() {
             .from("portal_news")
             .update({
               ...payload,
-              updated_at: new Date().toISOString()
+              updated_at:new Date().toISOString()
             })
-            .eq("id", n.id)
+            .eq("id",n.id)
         : await db
             .from("portal_news")
             .insert(payload);
 
-      if (result.error) throw result.error;
+      if(result.error) throw result.error;
     }
 
-    /* ポータル情報保存 */
+
     const rows = [
-      ["hero_title", portalData.hero_title],
-      ["hero_description", portalData.hero_description],
-      ["banner", portalData.banner],
-      ["company", portalData.company],
-      ["businesses", portalData.businesses],
-      ["services", portalData.services]
-    ].map(([content_key, content_value]) => ({
+      ["hero_title",portalData.hero_title],
+      ["hero_description",portalData.hero_description],
+      ["banner",portalData.banner],
+      ["company",portalData.company],
+      ["businesses",portalData.businesses],
+      ["services",portalData.services]
+    ].map(([content_key,content_value])=>({
       content_key,
       content_value
     }));
 
-    const { error } = await db
+
+    const {error} = await db
       .from("gs_portal_content")
-      .upsert(rows, {
-        onConflict: "content_key"
+      .upsert(rows,{
+        onConflict:"content_key"
       });
 
-    if (error) throw error;
+    if(error) throw error;
 
     await loadPortal();
 
@@ -1264,133 +1938,531 @@ async function savePortal() {
       "success"
     );
 
-  } catch (error) {
+  }catch(error){
+
     msg(
       "portalMessage",
       "保存エラー：" + error.message,
       "error"
     );
 
-  } finally {
+  }finally{
+
     saving = false;
+
     el("savePortalButton").disabled = false;
+    el("savePortalButton").textContent = "すべての変更を保存";
   }
 }
 
+
 /* =====================================
    予約確認
-   実際のテーブル列名を使用
+   日付別一覧・選択・印刷
 ===================================== */
 
-async function searchReservations() {
-  const q = el("reservationQuery").value.trim();
+
+/* ローカル日付 */
+
+function localDateString(){
+
+  const d = new Date();
+
+  const year = d.getFullYear();
+
+  const month = String(
+    d.getMonth()+1
+  ).padStart(2,"0");
+
+  const day = String(
+    d.getDate()
+  ).padStart(2,"0");
+
+  return `${year}-${month}-${day}`;
+}
+
+
+/* 時刻表示 */
+
+function formatReservationTime(value){
+
+  if(!value) return "";
+
+  return String(value).slice(0,5);
+}
+
+
+/* 登録日時表示 */
+
+function formatCreatedAt(value){
+
+  if(!value) return "";
+
+  const d = new Date(value);
+
+  if(isNaN(d)) return String(value);
+
+  return d.toLocaleString("ja-JP");
+}
+
+
+/* 日付を初期設定 */
+
+function initializeReservationDate(){
+
+  const input = el("reservationDate");
+
+  if(input && !input.value){
+    input.value = localDateString();
+  }
+}
+
+
+/* 日付別予約を読み込む */
+
+async function loadReservations(){
+
+  const date = el("reservationDate").value;
+
   const body = el("reservationResults");
 
   body.replaceChildren();
 
-  if (!q) {
-    return msg(
+  reservationData = [];
+
+  el("reservationCount").textContent =
+    "予約件数：0件";
+
+  if(!date){
+
+    msg(
       "reservationMessage",
-      "予約番号またはメールアドレスを入力してください。",
+      "予約日を選択してください。",
       "error"
     );
+
+    return;
   }
 
-  msg("reservationMessage", "検索しています...");
-
-  let query = db
-    .from("time_slot_reservations")
-    .select(`
-      id,
-      reservation_date,
-      slot_start,
-      user_id,
-      display_name,
-      created_at,
-      guest_email,
-      reservation_number
-    `);
-
-  if (q.includes("@")) {
-    query = query
-      .eq("guest_email", q)
-      .order("reservation_date", {ascending:false})
-      .order("slot_start", {ascending:true});
-  } else {
-    query = query.eq("reservation_number", q);
-  }
-
-  const { data, error } = await query;
-
-  if (error) {
-    return msg(
-      "reservationMessage",
-      "予約検索に失敗しました：" + error.message,
-      "error"
-    );
-  }
-
-  if (!data || !data.length) {
-    return msg(
-      "reservationMessage",
-      "該当する予約はありませんでした。",
-      "error"
-    );
-  }
-
-  data.forEach(r => {
-    const tr = document.createElement("tr");
-
-    [
-      r.reservation_number,
-      r.reservation_date,
-      String(r.slot_start).slice(0, 5),
-      r.display_name,
-      r.guest_email || "（登録なし）",
-      new Date(r.created_at).toLocaleString("ja-JP"),
-      r.id
-    ].forEach(value => {
-      const td = document.createElement("td");
-      td.textContent = String(value ?? "");
-      tr.append(td);
-    });
-
-    body.append(tr);
-  });
 
   msg(
     "reservationMessage",
-    `${data.length}件の予約が見つかりました。`,
-    "success"
+    "予約を読み込んでいます..."
+  );
+
+
+  body.innerHTML = `
+    <tr>
+      <td colspan="6" class="reservation-empty">
+        読み込み中...
+      </td>
+    </tr>
+  `;
+
+
+  try{
+
+    const {data,error} = await db
+      .from("time_slot_reservations")
+      .select(`
+        id,
+        reservation_date,
+        slot_start,
+        user_id,
+        display_name,
+        created_at,
+        guest_email,
+        reservation_number
+      `)
+      .eq("reservation_date",date)
+      .order("slot_start",{
+        ascending:true
+      });
+
+
+    if(error) throw error;
+
+
+    reservationData = data || [];
+
+
+    if(reservationData.length === 0){
+
+      body.innerHTML = `
+        <tr>
+          <td colspan="6" class="reservation-empty">
+            この日の予約はありません。
+          </td>
+        </tr>
+      `;
+
+      el("reservationCount").textContent =
+        "予約件数：0件";
+
+      msg(
+        "reservationMessage",
+        `${date} の予約はありません。`,
+        "success"
+      );
+
+      return;
+    }
+
+
+    body.innerHTML = reservationData
+      .map((item,index)=>`
+
+        <tr>
+
+          <td class="reservation-select no-print">
+            <input
+              type="checkbox"
+              class="reservation-checkbox"
+              data-index="${index}"
+              checked
+            >
+          </td>
+
+          <td>
+            ${esc(formatReservationTime(item.slot_start))}
+          </td>
+
+          <td>
+            ${esc(item.display_name)}
+          </td>
+
+          <td>
+            ${esc(item.guest_email || "未登録")}
+          </td>
+
+          <td>
+            ${esc(item.reservation_number)}
+          </td>
+
+          <td>
+            ${esc(formatCreatedAt(item.created_at))}
+          </td>
+
+        </tr>
+
+      `).join("");
+
+
+    el("reservationCount").textContent =
+      `予約件数：${reservationData.length}件`;
+
+
+    msg(
+      "reservationMessage",
+      `${date} の予約を ${reservationData.length} 件表示しています。`,
+      "success"
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    reservationData = [];
+
+    body.innerHTML = `
+      <tr>
+        <td colspan="6" class="reservation-empty">
+          予約を読み込めませんでした。
+        </td>
+      </tr>
+    `;
+
+    msg(
+      "reservationMessage",
+      "予約の読み込みに失敗しました：" + error.message,
+      "error"
+    );
+  }
+}
+
+
+/* 全選択・全解除 */
+
+function selectAllReservations(checked){
+
+  document
+    .querySelectorAll(".reservation-checkbox")
+    .forEach(input=>{
+      input.checked = checked;
+    });
+}
+
+
+/* 選択中の予約を取得 */
+
+function getSelectedReservations(){
+
+  const checkboxes = document.querySelectorAll(
+    ".reservation-checkbox:checked"
+  );
+
+  return Array.from(checkboxes)
+    .map(input=>{
+      return reservationData[
+        Number(input.dataset.index)
+      ];
+    })
+    .filter(Boolean);
+}
+
+
+/* 印刷 */
+
+function printReservations(items,title){
+
+  if(!items || items.length === 0){
+
+    alert("印刷する予約がありません。");
+
+    return;
+  }
+
+
+  const date = el("reservationDate").value;
+
+  const rows = items.map((item,index)=>`
+
+    <tr>
+      <td>${index+1}</td>
+
+      <td>
+        ${esc(formatReservationTime(item.slot_start))}
+      </td>
+
+      <td>
+        ${esc(item.display_name)}
+      </td>
+
+      <td>
+        ${esc(item.guest_email || "未登録")}
+      </td>
+
+      <td>
+        ${esc(item.reservation_number)}
+      </td>
+
+      <td>
+        ${esc(formatCreatedAt(item.created_at))}
+      </td>
+    </tr>
+
+  `).join("");
+
+
+  const printWindow = window.open("","_blank");
+
+  if(!printWindow){
+
+    alert(
+      "印刷画面を開けませんでした。ブラウザのポップアップを許可してください。"
+    );
+
+    return;
+  }
+
+
+  printWindow.document.write(`
+
+    <!DOCTYPE html>
+    <html lang="ja">
+
+    <head>
+
+      <meta charset="UTF-8">
+
+      <title>GATE SQUARE 予約一覧</title>
+
+      <style>
+
+        body{
+          font-family:Arial,"Noto Sans JP",sans-serif;
+          color:#000;
+          padding:25px;
+        }
+
+        h1{
+          font-size:23px;
+          border-bottom:3px solid #c90024;
+          padding-bottom:12px;
+        }
+
+        .info{
+          margin:18px 0;
+          line-height:1.8;
+        }
+
+        table{
+          width:100%;
+          border-collapse:collapse;
+        }
+
+        th,td{
+          border:1px solid #000;
+          padding:9px 7px;
+          text-align:left;
+          font-size:11px;
+        }
+
+        th{
+          background:#eee;
+        }
+
+        .footer{
+          margin-top:25px;
+          font-size:11px;
+        }
+
+        @media print{
+          body{
+            padding:0;
+          }
+        }
+
+      </style>
+
+    </head>
+
+    <body>
+
+      <h1>GATE SQUARE 予約一覧</h1>
+
+      <div class="info">
+
+        <div>
+          対象日：${esc(date)}
+        </div>
+
+        <div>
+          印刷内容：${esc(title)}
+        </div>
+
+        <div>
+          予約件数：${items.length}件
+        </div>
+
+      </div>
+
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>No.</th>
+            <th>予約時間</th>
+            <th>予約者名</th>
+            <th>メールアドレス</th>
+            <th>予約番号</th>
+            <th>登録日時</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+          ${rows}
+        </tbody>
+
+      </table>
+
+
+      <div class="footer">
+        GATE SQUARE 予約管理
+      </div>
+
+
+      <script>
+        window.onload = function(){
+          window.print();
+        };
+      <\/script>
+
+    </body>
+
+    </html>
+
+  `);
+
+
+  printWindow.document.close();
+}
+
+
+/* 選択した予約だけ印刷 */
+
+function printSelectedReservations(){
+
+  const selected = getSelectedReservations();
+
+  printReservations(
+    selected,
+    "選択した予約"
   );
 }
+
+
+/* 当日の全予約を印刷 */
+
+function printAllReservations(){
+
+  printReservations(
+    reservationData,
+    "当日の全予約"
+  );
+}
+
 
 /* =====================================
    初期化
 ===================================== */
 
-async function initialize() {
-  const { data, error } = await db.auth.getSession();
+async function initialize(){
 
-  if (error) {
-    return msg("loginMessage", error.message, "error");
+  initializeReservationDate();
+
+  const {data,error} = await db.auth.getSession();
+
+  if(error){
+
+    msg(
+      "loginMessage",
+      error.message,
+      "error"
+    );
+
+    return;
   }
 
-  if (data.session) {
+  if(data.session){
     await checkAdmin();
   }
 
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT" || !session) {
-      el("dashboard").classList.add("hidden");
-      el("loginPanel").classList.remove("hidden");
-      el("logoutButton").classList.add("hidden");
+  db.auth.onAuthStateChange(
+    (event,session)=>{
+
+      if(
+        event === "SIGNED_OUT" ||
+        !session
+      ){
+
+        el("dashboard").classList.add("hidden");
+
+        el("loginPanel").classList.remove("hidden");
+
+        el("logoutButton").classList.add("hidden");
+      }
     }
-  });
+  );
 }
+
 
 initialize();
 
 </script>
+
 </body>
 </html>
