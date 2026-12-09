@@ -86,6 +86,20 @@ td{vertical-align:middle}
 .progress div{height:100%;background:#22d3ee;width:0%;transition:width .5s}
 .notice{padding:12px;background:#eff6ff;border:1px solid #bfdbfe;
   color:#1e40af;border-radius:8px;font-size:13px;margin-bottom:14px}
+.schedule-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.schedule-stat{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:9px;padding:12px}
+.schedule-stat small{display:block;color:#64748b;font-size:11px}
+.schedule-stat strong{display:block;font-size:24px;margin-top:4px}
+.schedule-edit{display:flex;gap:6px;align-items:center;min-width:150px}
+.schedule-edit input{width:112px;min-width:112px;padding:7px}
+.schedule-table td{white-space:nowrap}
+.schedule-route-label{font-weight:800;font-size:15px}
+@media(max-width:750px){
+ .schedule-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .schedule-stat{padding:9px 7px}
+ .schedule-stat strong{font-size:20px}
+ .schedule-stat small{font-size:10px}
+}
 #loginPanel{max-width:420px;margin:70px auto}
 #loginPanel .panel{padding:25px}
 #loginPanel input{width:100%;margin:7px 0}
@@ -175,21 +189,32 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
   <h1>時刻表管理</h1>
   <p class="sub">1編成で折り返し運転する時刻表を自動作成します。</p>
   <div class="panel">
-    <h2>自動時刻表作成</h2>
-    <div class="notice">駅間の標準所要時間は2分、途中駅の停車時間は1分、終点での折り返し時間は2分です。作成すると、選択した路線の既存時刻表を置き換えます。</div>
+    <h2>自動時刻表作成・運行時間設定</h2>
+    <div class="notice">1編成が始発駅から終点まで走り、折り返し時間を取って反対方向へ運転します。設定した時刻と所要時間から本数を自動計算します。作成すると選択路線の既存時刻表を置き換えます。</div>
     <div class="form">
       <select id="scheduleRoute"></select>
-      <input id="serviceStart" type="time" value="06:00">
-      <input id="serviceEnd" type="time" value="22:00">
+      <label>運行開始<input id="serviceStart" type="time" value="06:00"></label>
+      <label>運行終了<input id="serviceEnd" type="time" value="22:00"></label>
+      <label>駅間走行（分）<input id="segmentMinutes" type="number" min="1" max="60" value="2" style="width:100px"></label>
+      <label>途中駅停車（分）<input id="dwellMinutes" type="number" min="0" max="30" value="1" style="width:100px"></label>
+      <label>終点折返し（分）<input id="turnbackMinutes" type="number" min="0" max="60" value="2" style="width:100px"></label>
       <button id="generateSchedule">時刻表を自動作成</button>
     </div>
+    <p class="sub">※時刻表作成後も、管理者は各列車の発車時刻を個別に変更できます。変更した列車の各駅時刻も連動します。</p>
   </div>
   <div class="panel">
     <div class="spread"><h2>時刻表一覧</h2><button class="secondary" id="reloadSchedules">再読み込み</button></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>路線</th><th>列車番号</th><th>方向</th><th>始発</th><th>終着</th></tr></thead>
+    <div id="scheduleSummary" class="schedule-summary">
+      <div class="schedule-stat"><small>合計本数</small><strong>0本</strong></div>
+      <div class="schedule-stat"><small>下り</small><strong>0本</strong></div>
+      <div class="schedule-stat"><small>上り</small><strong>0本</strong></div>
+    </div>
+    <div id="scheduleRouteCaption" class="schedule-route-label"></div>
+    <div class="table-wrap"><table class="schedule-table">
+      <thead><tr><th>No.</th><th>発車時刻</th><th>路線</th><th>列車番号</th><th>方向</th><th>始発駅</th><th>終着駅</th><th>到着時刻</th><th>時刻変更</th></tr></thead>
       <tbody id="scheduleRows"></tbody>
     </table></div>
+    <p class="sub">表示本数は選択中の路線の全時刻表です。発車時刻の変更は管理者ログイン後に保存できます。</p>
   </div>
 </section>
 
@@ -413,6 +438,7 @@ function updateAuthUI(){
   });
   if(isAdmin) startSimulation();
   else stopSimulation();
+  if(typeof renderSchedules==="function")renderSchedules();
 }
 
 // ========================================================
@@ -635,104 +661,190 @@ $("addTrain").onclick=async()=>{
 // ========================================================
 // 時刻表
 // ========================================================
-function renderSchedules(){
-  $("scheduleRows").innerHTML=schedules.map(s=>`
-    <tr>
-      <td>${esc(routeName(s.route_id))}</td>
-      <td>${esc(s.train_number)}</td>
-      <td>${esc(s.direction)}</td>
-      <td>${String(s.departure_time).slice(0,5)}</td>
-      <td>${String(s.arrival_time).slice(0,5)}</td>
-    </tr>`).join("")||'<tr><td colspan="5" class="empty">時刻表がありません。</td></tr>';
-}
-
 function timeString(totalMinutes){
   totalMinutes=((totalMinutes%1440)+1440)%1440;
   return String(Math.floor(totalMinutes/60)).padStart(2,"0")+":"+
     String(totalMinutes%60).padStart(2,"0")+":00";
 }
 function toMinutes(value){
-  const [h,m]=value.split(":").map(Number);
+  const [h,m]=String(value||"00:00").split(":").map(Number);
   return h*60+m;
 }
+function timeInputValue(value){
+  return String(value||"00:00").slice(0,5);
+}
+function scheduleStopsFor(scheduleId){
+  return (window.scheduleStopsCache?.[scheduleId]||[])
+    .slice().sort((a,b)=>Number(a.stop_order)-Number(b.stop_order));
+}
+function renderSchedules(){
+  const routeId=$("scheduleRoute").value;
+  const selected=schedules.filter(s=>!routeId||s.route_id===routeId)
+    .slice().sort((a,b)=>String(a.departure_time).localeCompare(String(b.departure_time)));
+  const down=selected.filter(s=>s.direction==="下り").length;
+  const up=selected.filter(s=>s.direction==="上り").length;
+  $("scheduleSummary").innerHTML=`
+    <div class="schedule-stat"><small>合計本数</small><strong>${selected.length}本</strong></div>
+    <div class="schedule-stat"><small>下り</small><strong>${down}本</strong></div>
+    <div class="schedule-stat"><small>上り</small><strong>${up}本</strong></div>`;
+  $("scheduleRouteCaption").textContent=routeId
+    ? `${routeName(routeId)}　全${selected.length}本`
+    : `全路線　全${selected.length}本`;
+
+  $("scheduleRows").innerHTML=selected.map((s,index)=>{
+    const stops=scheduleStopsFor(s.id);
+    const first=stops[0];
+    const last=stops[stops.length-1];
+    const editable=isAdmin?`
+      <div class="schedule-edit">
+        <input type="time" value="${timeInputValue(s.departure_time)}"
+          data-schedule-time="${esc(s.id)}" aria-label="発車時刻">
+        <button data-save-schedule="${esc(s.id)}">保存</button>
+      </div>`:"管理者のみ";
+    return `<tr>
+      <td>${index+1}</td>
+      <td><strong>${timeInputValue(s.departure_time)}</strong></td>
+      <td>${esc(routeName(s.route_id))}</td>
+      <td>${esc(s.train_number||"-")}</td>
+      <td><span class="badge ${s.direction==="下り"?"blue":"orange"}">${esc(s.direction)}</span></td>
+      <td>${esc(first?stationName(first.station_id):"未設定")}</td>
+      <td>${esc(last?stationName(last.station_id):"未設定")}</td>
+      <td>${timeInputValue(s.arrival_time)}</td>
+      <td>${editable}</td>
+    </tr>`;
+  }).join("")||'<tr><td colspan="9" class="empty">この路線の時刻表はありません。</td></tr>';
+}
+$("scheduleRoute").addEventListener("change",renderSchedules);
+
+async function saveScheduleDeparture(scheduleId){
+  if(!requireAdmin())return;
+  const input=[...document.querySelectorAll("[data-schedule-time]")]
+    .find(el=>el.dataset.scheduleTime===scheduleId);
+  if(!input||!input.value){toast("変更後の発車時刻を入力してください。");return;}
+  const schedule=schedules.find(x=>x.id===scheduleId);
+  if(!schedule){toast("対象の時刻表が見つかりません。");return;}
+  const oldDeparture=toMinutes(timeInputValue(schedule.departure_time));
+  const newDeparture=toMinutes(input.value);
+  let delta=newDeparture-oldDeparture;
+  if(delta>720)delta-=1440;
+  if(delta<-720)delta+=1440;
+  if(delta===0){toast("時刻に変更はありません。");return;}
+
+  let stopList=scheduleStopsFor(scheduleId);
+  if(!stopList.length){
+    const result=await sb.from("railway_schedule_stops")
+      .select("*").eq("schedule_id",scheduleId).order("stop_order");
+    if(result.error){toast("停車駅の取得に失敗しました: "+result.error.message);return;}
+    stopList=result.data||[];
+  }
+  const newArrival=timeString(toMinutes(timeInputValue(schedule.arrival_time))+delta);
+
+  for(const stop of stopList){
+    const update={
+      arrival_time:timeString(toMinutes(timeInputValue(stop.arrival_time))+delta),
+      departure_time:timeString(toMinutes(timeInputValue(stop.departure_time))+delta)
+    };
+    const result=await sb.from("railway_schedule_stops").update(update).eq("id",stop.id);
+    if(result.error){
+      toast("駅時刻の更新に失敗しました: "+result.error.message+"（一部更新済みの可能性があります）");
+      await loadAll();await loadScheduleStops();return;
+    }
+  }
+  const result=await sb.from("railway_schedules").update({
+    departure_time:timeString(newDeparture),
+    arrival_time:newArrival
+  }).eq("id",scheduleId);
+  if(result.error){toast("時刻表の更新に失敗しました: "+result.error.message);return;}
+  toast("発車時刻と各駅の時刻を変更しました。");
+  await loadAll();
+  await loadScheduleStops();
+}
+$("scheduleRows").addEventListener("click",e=>{
+  const id=e.target?.dataset?.saveSchedule;
+  if(id)saveScheduleDeparture(id);
+});
 
 $("generateSchedule").onclick=async()=>{
   if(!requireAdmin())return;
   const routeId=$("scheduleRoute").value;
   if(!routeId){toast("路線を選択してください。");return;}
   const routeStations=stations.filter(s=>s.route_id===routeId)
-    .sort((a,b)=>a.station_order-b.station_order);
+    .sort((a,b)=>Number(a.station_order)-Number(b.station_order));
   const train=trainForRoute(routeId);
   if(!train){toast("先にこの路線の車両を登録してください。");return;}
   if(routeStations.length<2){toast("時刻表作成には2駅以上必要です。");return;}
 
   const start=toMinutes($("serviceStart").value);
   const end=toMinutes($("serviceEnd").value);
+  const runMinutes=Number($("segmentMinutes").value);
+  const dwellMinutes=Number($("dwellMinutes").value);
+  const turnbackMinutes=Number($("turnbackMinutes").value);
   if(end<=start){toast("終了時刻は開始時刻より後にしてください。");return;}
-
-  if(!confirm("この路線の既存時刻表を削除し、新しい時刻表を作成しますか？"))return;
-
-  const old=await sb.from("railway_schedules").delete().eq("route_id",routeId);
-  if(old.error){toast(old.error.message);return;}
-
-  let current=start;
-  let trip=1;
-  let inserted=0;
-  const tripDuration=(routeStations.length-1)*2+
-    (routeStations.length-2)*1+2;
-
-  while(current<=end && trip<500){
-    for(const dir of [1,-1]){
-      if(current>end)break;
-      const ordered=dir===1?[...routeStations]:[...routeStations].reverse();
-      const departure=current;
-      const stops=[];
-      let clock=current;
-
-      for(let i=0;i<ordered.length;i++){
-        const station=ordered[i];
-        const arrival=clock;
-        const dwell=i===ordered.length-1?0:(i===0?0:1);
-        const departureAt=arrival+dwell;
-        stops.push({
-          station_id:station.id,
-          stop_order:i+1,
-          arrival_time:timeString(arrival),
-          departure_time:timeString(departureAt),
-          is_stop:true
-        });
-        if(i<ordered.length-1)clock=departureAt+2;
-      }
-
-      const arrival=clock;
-      const {data:sch,error}=await sb.from("railway_schedules").insert({
-        route_id:routeId,
-        train_id:train.id,
-        train_number:train.train_code,
-        train_type:train.train_type,
-        direction:dir===1?"下り":"上り",
-        departure_time:timeString(departure),
-        arrival_time:timeString(arrival),
-        is_active:true
-      }).select().single();
-
-      if(error){toast("時刻表作成エラー: "+error.message);return;}
-      const stopResult=await sb.from("railway_schedule_stops").insert(
-        stops.map(s=>({...s,schedule_id:sch.id}))
-      );
-      if(stopResult.error){toast(stopResult.error.message);return;}
-      inserted++;
-      current=arrival+2;
-      if(current>end)break;
-    }
-    trip++;
+  if(!Number.isInteger(runMinutes)||runMinutes<1||runMinutes>60||
+     !Number.isInteger(dwellMinutes)||dwellMinutes<0||dwellMinutes>30||
+     !Number.isInteger(turnbackMinutes)||turnbackMinutes<0||turnbackMinutes>60){
+    toast("走行・停車・折り返し時間を正しく入力してください。");return;
   }
 
-  toast(`${inserted}本の時刻表を作成しました。`);
+  const estimatedTrip=(routeStations.length-1)*runMinutes+
+    Math.max(0,routeStations.length-2)*dwellMinutes;
+  if(!confirm(`${routeName(routeId)}の時刻表を作成します。\n開始 ${$("serviceStart").value}／終了 ${$("serviceEnd").value}\n駅間 ${runMinutes}分・途中停車 ${dwellMinutes}分・折返し ${turnbackMinutes}分\n片道所要 ${estimatedTrip}分\n既存の時刻表は置き換わります。よろしいですか？`))return;
+
+  const old=await sb.from("railway_schedules").delete().eq("route_id",routeId);
+  if(old.error){toast("既存時刻表の削除に失敗しました: "+old.error.message);return;}
+
+  let current=start;
+  let direction=1;
+  let inserted=0;
+  const maxRows=500;
+  while(current<=end && inserted<maxRows){
+    const ordered=direction===1?[...routeStations]:[...routeStations].reverse();
+    const departure=current;
+    let clock=current;
+    const stopRows=[];
+    for(let i=0;i<ordered.length;i++){
+      const station=ordered[i];
+      const arrival=clock;
+      const isTerminal=i===ordered.length-1;
+      const dwell=(!isTerminal&&i>0)?dwellMinutes:0;
+      const leave=arrival+dwell;
+      stopRows.push({
+        station_id:station.id,
+        stop_order:i+1,
+        arrival_time:timeString(arrival),
+        departure_time:timeString(leave),
+        is_stop:true
+      });
+      if(!isTerminal)clock=leave+runMinutes;
+    }
+    const arrival=clock;
+    const payload={
+      route_id:routeId,
+      train_id:train.id,
+      train_number:train.train_code,
+      train_type:train.train_type,
+      direction:direction===1?"下り":"上り",
+      departure_time:timeString(departure),
+      arrival_time:timeString(arrival),
+      is_active:true
+    };
+    const created=await sb.from("railway_schedules").insert(payload).select().single();
+    if(created.error){toast("時刻表作成エラー: "+created.error.message);return;}
+    const stopResult=await sb.from("railway_schedule_stops").insert(
+      stopRows.map(x=>({...x,schedule_id:created.data.id}))
+    );
+    if(stopResult.error){toast("停車駅登録エラー: "+stopResult.error.message);return;}
+    inserted++;
+    current=arrival+turnbackMinutes;
+    direction=direction===1?-1:1;
+  }
+  if(inserted>=maxRows){toast("500本に達したため作成を停止しました。時間設定を確認してください。");}
+  else toast(`${routeName(routeId)}の時刻表を${inserted}本作成しました。`);
   await loadAll();
+  await loadScheduleStops();
 };
 
-$("reloadSchedules").onclick=loadAll;
+$("reloadSchedules").onclick=async()=>{await loadAll();await loadScheduleStops();};
 
 // ========================================================
 // 駅掲示板
@@ -740,25 +852,20 @@ $("reloadSchedules").onclick=loadAll;
 // 路線ごとに表示を許可する行先を固定する。
 // 実際の終着駅名が一致しない場合は時刻表の方向で判定する。
 const BOARD_DESTINATIONS = [
-  { keys:["中央線"], names:["台所","玄関"] },
-  { keys:["キッチン"], names:["納戸ゲートウェイ","台所"] },
-  { keys:["沢坂線","沢坂"], names:["白坂","白沢"] },
-  { keys:["納戸線","納戸"], names:["リビング","白坂"] }
+  { keys:["中央線"], names:{ "下り":"台所行", "上り":"玄関行" } },
+  { keys:["キッチン線","キッチン"], names:{ "下り":"納戸ゲートウェイ行", "上り":"台所行" } },
+  { keys:["沢坂線","沢坂"], names:{ "下り":"白坂行", "上り":"白沢行" } },
+  { keys:["納戸線","納戸"], names:{ "下り":"リビング行", "上り":"白坂行" } }
 ];
 
-function getBoardDestination(routeId,schedule,stopList){
-  const name=routeName(routeId);
-  const config=BOARD_DESTINATIONS.find(x=>x.keys.some(k=>name.includes(k)));
+function getBoardDestination(routeId,schedule){
+  const route=routes.find(x=>x.id===routeId);
+  const routeText=((route?.route_name||"")+" "+(route?.route_code||"")).toUpperCase();
+  const config=BOARD_DESTINATIONS.find(x=>
+    x.keys.some(key=>routeText.includes(key.toUpperCase()))
+  );
   if(!config)return "行先未設定";
-
-  const ordered=stopList.slice().sort((a,b)=>a.stop_order-b.stop_order);
-  const last=ordered[ordered.length-1];
-  const actual=last?stationName(last.station_id):"";
-  const matched=config.names.find(dest=>actual.includes(dest));
-  if(matched)return matched+"行";
-
-  const index=schedule.direction==="下り"?0:1;
-  return config.names[index]+"行";
+  return config.names[schedule.direction]||"行先未設定";
 }
 
 function renderBoard(){
@@ -792,7 +899,7 @@ function renderBoard(){
     const last=directionStops[directionStops.length-1];
     rows.push({
       minutes,diff,dep,
-      destination:getBoardDestination(routeId,schedule,directionStops),
+      destination:getBoardDestination(routeId,schedule),
       direction:schedule.direction,
       number:schedule.train_number,
       type:schedule.train_type
@@ -819,6 +926,7 @@ async function loadScheduleStops(){
     (window.scheduleStopsCache[s.schedule_id] ||= []).push(s);
   });
   renderBoard();
+  renderSchedules();
 }
 $("refreshBoard").onclick=async()=>{await loadAll();await loadScheduleStops();};
 
