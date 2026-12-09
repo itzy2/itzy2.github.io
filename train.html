@@ -5,1694 +5,1044 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>RAILWAY CONTROL | 鉄道運行システム</title>
-
+<title>RAILWAY CONTROL | 鉄道運行管理</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 :root{
-  --bg:#f3f5f9;
-  --panel:#ffffff;
-  --ink:#182230;
-  --muted:#758195;
-  --line:#e5eaf1;
-  --navy:#101827;
-  --blue:#2563eb;
-  --green:#16a36a;
-  --red:#dc3545;
-  --yellow:#e8a317;
+  --bg:#f3f5f8;--panel:#fff;--nav:#101827;--text:#172033;
+  --muted:#718096;--line:#e5e9f0;--blue:#2563eb;
+  --green:#0d9668;--red:#dc3545;--orange:#e58b16;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-button,input,select{
-  font:inherit;
-}
-button{
-  cursor:pointer;
-  border:0;
-  border-radius:9px;
-  padding:10px 15px;
-  background:var(--blue);
-  color:white;
-  font-weight:650;
-}
-button.secondary{background:#e9eef6;color:#26364a}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,"Noto Sans JP",sans-serif}
+header{height:64px;background:var(--nav);color:white;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;position:sticky;top:0;z-index:5}
+.brand{font-size:19px;font-weight:800;letter-spacing:1px}
+.brand span{color:#60a5fa}
+.header-right{display:flex;align-items:center;gap:12px;font-size:12px}
+nav{background:#1a2639;display:flex;gap:5px;padding:8px 14px;
+  overflow-x:auto}
+nav button{background:transparent;color:#cbd5e1;border:0;
+  padding:11px 15px;border-radius:7px;white-space:nowrap;cursor:pointer}
+nav button.active,nav button:hover{background:#33445f;color:white}
+main{max-width:1250px;margin:auto;padding:22px}
+.page{display:none}.page.active{display:block}
+h1{font-size:23px;margin:5px 0 18px}
+h2{font-size:17px;margin:0 0 14px}
+p.sub{color:var(--muted);font-size:13px;margin-top:-10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:17px;box-shadow:0 2px 8px #17203308}
+.metric{font-size:28px;font-weight:800;margin-top:9px}
+.metric-label{font-size:12px;color:var(--muted)}
+.panel{margin-bottom:17px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}
+button,.btn{border:0;border-radius:7px;background:var(--blue);color:white;
+  padding:10px 14px;font-weight:700;cursor:pointer;font-size:13px}
+button.secondary{background:#e9eef6;color:#26364c}
 button.danger{background:var(--red)}
 button.success{background:var(--green)}
+button.warning{background:var(--orange)}
 button:disabled{opacity:.45;cursor:not-allowed}
-input,select{
-  width:100%;
-  padding:11px;
-  border:1px solid #dce3ed;
-  border-radius:9px;
-  background:white;
-  color:var(--ink);
-}
-label{
-  display:block;
-  font-size:13px;
-  color:var(--muted);
-  margin-bottom:6px;
-}
-small,.muted{color:var(--muted)}
-header{
-  background:var(--navy);
-  color:white;
-  padding:17px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-.brand{
-  font-size:18px;
-  font-weight:850;
-  letter-spacing:.5px;
-}
-.brand small{
-  display:block;
-  color:#aab8cb;
-  font-size:11px;
-  font-weight:500;
-}
-.header-right{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-.status-dot{
-  display:inline-block;
-  width:8px;height:8px;
-  border-radius:50%;
-  background:#20c77a;
-  margin-right:6px;
-}
-nav{
-  display:flex;
-  gap:5px;
-  padding:10px 18px;
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  overflow-x:auto;
-}
-nav button{
-  background:transparent;
-  color:#536174;
-  white-space:nowrap;
-}
-nav button.active{
-  color:var(--blue);
-  background:#edf3ff;
-}
-main{
-  max-width:1450px;
-  margin:auto;
-  padding:22px;
-}
-.page{display:none}
-.page.active{display:block}
-.page-title{
-  font-size:23px;
-  font-weight:850;
-  margin:0 0 5px;
-}
-.page-subtitle{
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:20px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:17px;
-  min-width:0;
-}
-.card h3{
-  margin:0 0 13px;
-  font-size:15px;
-}
-.stat-label{color:var(--muted);font-size:12px}
-.stat-value{font-size:27px;font-weight:850;margin-top:7px}
-.stat-note{font-size:12px;color:var(--muted);margin-top:4px}
-.section{margin-top:17px}
-.row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.between{justify-content:space-between}
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.field{min-width:0}
-.field.full{grid-column:1/-1}
+input,select{padding:10px;border:1px solid #d8dee8;border-radius:7px;
+  background:white;color:var(--text);font-size:14px;max-width:100%}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+.form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.form input,.form select{flex:1;min-width:130px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f8fafc;color:#64748b;font-weight:700}
+td{vertical-align:middle}
 .table-wrap{overflow-x:auto}
-table{
-  border-collapse:collapse;
-  width:100%;
-  min-width:600px;
-  font-size:13px;
-}
-th,td{
-  padding:12px 10px;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-}
-th{
-  color:var(--muted);
-  font-weight:650;
-  background:#fafbfd;
-}
-.tag{
-  display:inline-block;
-  padding:4px 9px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:750;
-  background:#edf1f6;
-}
-.tag.green{background:#e4f8ee;color:#087b48}
-.tag.red{background:#fde9eb;color:#b42332}
-.tag.yellow{background:#fff4d9;color:#946200}
-.tag.blue{background:#e7efff;color:#1d4ed8}
-.empty{
-  text-align:center;
-  padding:35px 15px;
-  color:var(--muted);
-}
-.board{
-  background:#07111e;
-  color:#f4f7fc;
-  border-radius:14px;
-  padding:18px;
-  overflow:hidden;
-}
-.board-head{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  border-bottom:1px solid #314056;
-  padding-bottom:12px;
-  margin-bottom:5px;
-}
-.board-row{
-  display:grid;
-  grid-template-columns:70px 1fr 85px 100px;
-  gap:10px;
-  align-items:center;
-  padding:13px 5px;
-  border-bottom:1px solid #26364b;
-  font-weight:700;
-}
-.board-time{color:#f7d66b;font-variant-numeric:tabular-nums}
-.board-dest{font-size:16px}
-.board-platform{text-align:center;color:#c6d3e4}
-.board-status{text-align:right;color:#8ee0b2;font-size:13px}
-.signal{
-  display:inline-block;
-  width:14px;height:14px;
-  border-radius:50%;
-  margin-right:7px;
-  vertical-align:middle;
-}
-.signal.green{background:#21c77a;box-shadow:0 0 9px #21c77a}
-.signal.yellow{background:#f4c542;box-shadow:0 0 9px #f4c542}
-.signal.red{background:#ed4657;box-shadow:0 0 9px #ed4657}
-.cab{
-  background:#111d2d;
-  color:white;
-  border-radius:16px;
-  padding:20px;
-}
-.speed{
-  font-size:64px;
-  font-weight:900;
-  line-height:1;
-  font-variant-numeric:tabular-nums;
-}
-.speed small{font-size:17px;color:#9eacc0}
-.cab-meter{
-  height:9px;
-  background:#2d3a4c;
-  border-radius:10px;
-  overflow:hidden;
-  margin:13px 0;
-}
-.cab-meter div{
-  height:100%;
-  background:#36c88a;
-  width:0%;
-  transition:width .2s;
-}
-.cab-controls{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  margin-top:18px;
-}
-.cab-controls button{width:100%}
-.cab-value{font-size:22px;font-weight:800}
-.notice{
-  padding:12px 14px;
-  border-radius:10px;
-  background:#edf3ff;
-  color:#214d9b;
-  font-size:13px;
-  margin:12px 0;
-}
-.notice.warn{background:#fff4d9;color:#815900}
-.notice.error{background:#fde9eb;color:#a32130}
-.login-box{
-  max-width:420px;
-  margin:45px auto;
-}
-.login-box .card{padding:25px}
-.login-box h2{margin-top:0}
-.login-box .field{margin:14px 0}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:11px;
-}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:600px){
-  main{padding:13px}
-  header{padding:14px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .card{padding:13px}
-  .stat-value{font-size:22px}
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .board-row{
-    grid-template-columns:58px 1fr 55px;
-  }
-  .board-status{display:none}
-  .speed{font-size:52px}
+.badge{display:inline-block;border-radius:20px;padding:4px 9px;
+  font-size:11px;font-weight:700;background:#e8edf5;color:#34445b}
+.badge.green{background:#dcfce7;color:#166534}
+.badge.red{background:#fee2e2;color:#991b1b}
+.badge.orange{background:#ffedd5;color:#9a3412}
+.badge.blue{background:#dbeafe;color:#1e40af}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.board{background:#101827;color:white;border-radius:12px;padding:18px;
+  overflow:hidden}
+.board-title{font-size:13px;color:#9db4d4;margin-bottom:13px}
+.board-row{display:grid;grid-template-columns:85px 1fr 100px 75px;
+  gap:10px;padding:13px 5px;border-bottom:1px solid #34445f;
+  align-items:center}
+.board-time{font-size:23px;font-weight:800;color:#facc15}
+.board-dest{font-size:17px;font-weight:700}
+.board-type{font-size:12px;color:#cbd5e1}
+.board-track{font-size:12px;color:#93c5fd;text-align:right}
+.cab{background:#111c2d;color:white;border-radius:13px;padding:20px}
+.cab-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cab-speed{font-size:48px;font-weight:800;color:#67e8f9}
+.cab-unit{font-size:13px;color:#9fb1c9}
+.cab-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.cab-box{background:#1c2c43;padding:14px;border-radius:9px}
+.cab-box small{color:#9fb1c9}
+.cab-box strong{display:block;font-size:17px;margin-top:7px}
+.progress{height:9px;background:#34445f;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#22d3ee;width:0%;transition:width .5s}
+.notice{padding:12px;background:#eff6ff;border:1px solid #bfdbfe;
+  color:#1e40af;border-radius:8px;font-size:13px;margin-bottom:14px}
+#loginPanel{max-width:420px;margin:70px auto}
+#loginPanel .panel{padding:25px}
+#loginPanel input{width:100%;margin:7px 0}
+#loginPanel button{width:100%;margin-top:10px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#172033;color:white;padding:12px 20px;border-radius:9px;
+  display:none;z-index:20;font-size:13px;max-width:90%}
+footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
+@media(max-width:750px){
+ main{padding:13px}.grid{grid-template-columns:repeat(2,1fr)}
+ .board-row{grid-template-columns:65px 1fr 70px}
+ .board-track{display:none}.cab-info{grid-template-columns:1fr 1fr}
+ header{padding:0 13px}.brand{font-size:16px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="brand">
-    RAILWAY CONTROL
-    <small>鉄道運行管理・運転シミュレーションシステム</small>
-  </div>
+  <div class="brand">RAILWAY <span>CONTROL</span></div>
   <div class="header-right">
-    <span><span class="status-dot"></span><span id="connection">接続確認中</span></span>
-    <span id="loginState" class="muted">一般閲覧</span>
-    <button id="loginButton" onclick="showPage('login')">管理者ログイン</button>
-    <button id="logoutButton" class="secondary" style="display:none" onclick="logout()">ログアウト</button>
+    <span id="connection">接続確認中</span>
+    <button class="secondary" id="loginButton">管理者ログイン</button>
   </div>
 </header>
 
 <nav>
-  <button class="active" data-page="dashboard" onclick="showPage('dashboard')">運行状況</button>
-  <button data-page="board" onclick="showPage('board')">電光掲示板</button>
-  <button data-page="timetable" onclick="showPage('timetable')">時刻表</button>
-  <button data-page="drive" onclick="showPage('drive')">運転台</button>
-  <button data-page="routes" onclick="showPage('routes')">路線・駅管理</button>
-  <button data-page="trains" onclick="showPage('trains')">車両管理</button>
-  <button data-page="history" onclick="showPage('history')">運行履歴</button>
+  <button class="active" data-page="dashboard">運行状況</button>
+  <button data-page="board">駅掲示板</button>
+  <button data-page="timetable">時刻表</button>
+  <button data-page="driver">運転台</button>
+  <button data-page="routes">路線・駅</button>
+  <button data-page="trains">車両</button>
+  <button data-page="history">運行履歴</button>
 </nav>
 
-<main>
+<div id="loginPanel" style="display:none">
+  <div class="panel">
+    <h2>管理者ログイン</h2>
+    <p class="sub">登録済みの管理者アカウントでログインしてください。</p>
+    <input id="loginEmail" type="email" placeholder="メールアドレス">
+    <input id="loginPassword" type="password" placeholder="パスワード">
+    <button id="doLogin">ログイン</button>
+    <button class="secondary" id="cancelLogin">戻る</button>
+    <p id="loginError" style="color:#dc3545;font-size:12px"></p>
+  </div>
+</div>
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="page active">
-  <h1 class="page-title">運行状況</h1>
-  <div class="page-subtitle">全路線の運行状態をリアルタイムで表示します。</div>
+<main id="app">
 
+<section class="page active" id="dashboard">
+  <h1>運行状況</h1>
+  <p class="sub">路線全体の運行状況を確認できます。</p>
   <div class="grid">
-    <div class="card">
-      <div class="stat-label">登録路線</div>
-      <div class="stat-value" id="statRoutes">0</div>
-      <div class="stat-note">運行対象路線</div>
-    </div>
-    <div class="card">
-      <div class="stat-label">登録車両</div>
-      <div class="stat-value" id="statTrains">0</div>
-      <div class="stat-note">1路線につき1編成</div>
-    </div>
-    <div class="card">
-      <div class="stat-label">走行中</div>
-      <div class="stat-value" id="statRunning">0</div>
-      <div class="stat-note">現在走行している列車</div>
-    </div>
-    <div class="card">
-      <div class="stat-label">遅延・運休</div>
-      <div class="stat-value" id="statTrouble">0</div>
-      <div class="stat-note">要確認の運行</div>
-    </div>
+    <div class="card"><div class="metric-label">登録路線</div><div class="metric" id="metricRoutes">0</div></div>
+    <div class="card"><div class="metric-label">稼働車両</div><div class="metric" id="metricTrains">0</div></div>
+    <div class="card"><div class="metric-label">運転中</div><div class="metric" id="metricRunning">0</div></div>
+    <div class="card"><div class="metric-label">登録駅</div><div class="metric" id="metricStations">0</div></div>
   </div>
-
-  <div class="section card">
-    <div class="row between">
-      <h3>路線別運行状況</h3>
-      <button class="secondary" onclick="loadAll()">更新</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>路線</th><th>車両</th><th>方向</th>
-            <th>現在駅</th><th>速度</th><th>状態</th>
-          </tr>
-        </thead>
-        <tbody id="dashboardRows"></tbody>
-      </table>
-    </div>
+  <div class="panel">
+    <div class="spread"><h2>路線別運行状況</h2><span class="badge blue" id="adminStatus">閲覧モード</span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>路線</th><th>車両</th><th>現在地</th><th>次駅</th><th>状態</th><th>速度</th></tr></thead>
+      <tbody id="dashboardRows"></tbody>
+    </table></div>
   </div>
-
-  <div class="section notice">
-    運行ルール：各路線に配置できる車両は1編成です。同じ路線の上下線は、その1編成が折り返して運転します。
-  </div>
+  <div class="notice">運転制御は管理者がログインした端末で実行します。ほかの端末では運行状況をリアルタイムで確認できます。</div>
 </section>
 
-<!-- BOARD -->
-<section id="board" class="page">
-  <h1 class="page-title">駅の電光掲示板</h1>
-  <div class="page-subtitle">駅ごとの発車案内を自動表示します。一般利用者も閲覧できます。</div>
-
-  <div class="card section">
-    <div class="form-grid">
-      <div class="field">
-        <label>路線</label>
-        <select id="boardRoute" onchange="updateBoardStations()"></select>
-      </div>
-      <div class="field">
-        <label>駅</label>
-        <select id="boardStation" onchange="renderBoard()"></select>
-      </div>
+<section class="page" id="board">
+  <h1>駅電光掲示板</h1>
+  <p class="sub">駅を選択すると、その駅の発車案内を表示します。</p>
+  <div class="panel">
+    <div class="form">
+      <select id="boardRoute"></select>
+      <select id="boardStation"></select>
+      <button id="refreshBoard">更新</button>
     </div>
-  </div>
-
-  <div class="section board">
-    <div class="board-head">
-      <div>
-        <strong id="boardStationName">駅名</strong>
-        <div class="muted">DEPARTURES / 発車案内</div>
-      </div>
-      <div id="boardClock">--:--:--</div>
-    </div>
-    <div id="boardRows"></div>
-  </div>
-
-  <div class="section card">
-    <h3>現在の列車位置</h3>
-    <div id="boardCurrent" class="empty">運行情報はありません。</div>
-  </div>
-</section>
-
-<!-- TIMETABLE -->
-<section id="timetable" class="page">
-  <h1 class="page-title">時刻表管理</h1>
-  <div class="page-subtitle">1編成で上下方向を交互に運転するダイヤを自動作成します。</div>
-
-  <div class="card">
-    <div class="form-grid">
-      <div class="field">
-        <label>対象路線</label>
-        <select id="scheduleRoute"></select>
-      </div>
-      <div class="field">
-        <label>始発時刻</label>
-        <input type="time" id="scheduleStart" value="06:00">
-      </div>
-      <div class="field">
-        <label>運行終了時刻</label>
-        <input type="time" id="scheduleEnd" value="22:00">
-      </div>
-      <div class="field">
-        <label>駅間の所要時間（分）</label>
-        <input type="number" id="scheduleInterval" value="2" min="1">
-      </div>
-      <div class="field">
-        <label>各駅停車時間（分）</label>
-        <input type="number" id="scheduleDwell" value="1" min="0">
-      </div>
-      <div class="field">
-        <label>折り返し時間（分）</label>
-        <input type="number" id="scheduleTurn" value="2" min="1">
-      </div>
-      <div class="field full">
-        <div class="notice warn">
-          1編成で運転できる範囲で、終点到着・折り返し・反対方向の発車を計算します。駅数や所要時間によって本数は変わります。
-        </div>
-        <button onclick="generateTimetable()">自動で時刻表を作成</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="section card">
-    <div class="row between">
-      <h3>作成された時刻表</h3>
-      <button class="secondary" onclick="loadTimetable()">再読み込み</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>列車番号</th><th>方向</th><th>始発駅</th>
-            <th>発車時刻</th><th>終点駅</th><th>到着時刻</th>
-          </tr>
-        </thead>
-        <tbody id="timetableRows"></tbody>
-      </table>
+    <div class="board">
+      <div class="board-title" id="boardHeading">発車案内 / DEPARTURES</div>
+      <div id="boardRows"></div>
     </div>
   </div>
 </section>
 
-<!-- DRIVE -->
-<section id="drive" class="page">
-  <h1 class="page-title">運転台</h1>
-  <div class="page-subtitle">管理者専用の運転シミュレーターです。</div>
-
-  <div id="driveLoginNotice" class="notice warn">
-    運転するには管理者ログインが必要です。
-  </div>
-
-  <div class="card section">
-    <div class="form-grid">
-      <div class="field">
-        <label>運転する路線</label>
-        <select id="driveRoute" onchange="loadDriveOperation()"></select>
-      </div>
-      <div class="field">
-        <label>運転車両</label>
-        <div id="driveTrainName" class="cab-value">未選択</div>
-      </div>
-    </div>
-    <div class="notice">
-      1路線1編成です。新しい列車を追加して並行運転することはできません。
+<section class="page" id="timetable">
+  <h1>時刻表管理</h1>
+  <p class="sub">1編成で折り返し運転する時刻表を自動作成します。</p>
+  <div class="panel">
+    <h2>自動時刻表作成</h2>
+    <div class="notice">駅間の標準所要時間は2分、途中駅の停車時間は1分、終点での折り返し時間は2分です。作成すると、選択した路線の既存時刻表を置き換えます。</div>
+    <div class="form">
+      <select id="scheduleRoute"></select>
+      <input id="serviceStart" type="time" value="06:00">
+      <input id="serviceEnd" type="time" value="22:00">
+      <button id="generateSchedule">時刻表を自動作成</button>
     </div>
   </div>
-
-  <div class="section cab">
-    <div class="row between">
-      <div>
-        <div class="muted">SPEED</div>
-        <div class="speed"><span id="speedValue">0</span><small> km/h</small></div>
-      </div>
-      <div>
-        <div class="muted">信号</div>
-        <div class="cab-value" id="signalValue">
-          <span class="signal green"></span>進行
-        </div>
-        <div class="muted" style="margin-top:12px">運転状態</div>
-        <div class="cab-value" id="driveState">待機</div>
-      </div>
-    </div>
-
-    <div class="cab-meter"><div id="speedMeter"></div></div>
-
-    <div class="grid" style="margin-top:17px">
-      <div>
-        <div class="muted">現在駅</div>
-        <div class="cab-value" id="currentStation">---</div>
-      </div>
-      <div>
-        <div class="muted">次駅</div>
-        <div class="cab-value" id="nextStation">---</div>
-      </div>
-      <div>
-        <div class="muted">進行方向</div>
-        <div class="cab-value" id="driveDirection">---</div>
-      </div>
-      <div>
-        <div class="muted">残り距離</div>
-        <div class="cab-value" id="remainingDistance">---</div>
-      </div>
-    </div>
-
-    <div class="cab-controls">
-      <div>
-        <div class="muted">マスコン</div>
-        <div class="cab-value" id="throttleValue">0</div>
-        <input type="range" id="throttle" min="0" max="5" value="0"
-          oninput="changeControlLabel()">
-        <div class="row">
-          <button onclick="setThrottle()">設定</button>
-        </div>
-      </div>
-      <div>
-        <div class="muted">ブレーキ</div>
-        <div class="cab-value" id="brakeValue">0</div>
-        <input type="range" id="brake" min="0" max="8" value="0"
-          oninput="changeControlLabel()">
-        <div class="row">
-          <button onclick="setBrake()">設定</button>
-        </div>
-      </div>
-    </div>
-
-    <hr style="border-color:#34445a">
-
-    <div class="row">
-      <button class="success" onclick="startOperation()">発車・運転開始</button>
-      <button class="secondary" onclick="stopOperation()">停車</button>
-      <button class="danger" onclick="emergencyBrake()">非常ブレーキ</button>
-      <button class="secondary" onclick="reverseDirection()">折り返し</button>
-    </div>
+  <div class="panel">
+    <div class="spread"><h2>時刻表一覧</h2><button class="secondary" id="reloadSchedules">再読み込み</button></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>路線</th><th>列車番号</th><th>方向</th><th>始発</th><th>終着</th></tr></thead>
+      <tbody id="scheduleRows"></tbody>
+    </table></div>
   </div>
 </section>
 
-<!-- ROUTES -->
-<section id="routes" class="page">
-  <h1 class="page-title">路線・駅管理</h1>
-  <div class="page-subtitle">路線と駅の登録・編集を行います。</div>
-
-  <div class="notice warn">路線・駅の編集は管理者専用です。駅の順番が運転方向とダイヤ作成に使用されます。</div>
-
-  <div class="grid section" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    <div class="card">
-      <h3>路線を追加</h3>
-      <div class="field">
-        <label>路線コード</label>
-        <input id="routeCode" placeholder="LINE01">
-      </div>
-      <div class="field" style="margin-top:10px">
-        <label>路線名</label>
-        <input id="routeName" placeholder="中央本線">
-      </div>
-      <div class="field" style="margin-top:10px">
-        <label>路線カラー</label>
-        <input id="routeColor" type="color" value="#2563eb">
-      </div>
-      <button class="section" onclick="addRoute()">路線を登録</button>
+<section class="page" id="driver">
+  <h1>運転台</h1>
+  <p class="sub">列車の出発・停止・折り返しを操作します。</p>
+  <div class="panel">
+    <div class="form">
+      <select id="driverRoute"></select>
+      <button id="selectDriverRoute">選択</button>
     </div>
-
-    <div class="card">
-      <h3>駅を追加</h3>
-      <div class="field">
-        <label>路線</label>
-        <select id="stationRoute"></select>
+    <div class="cab">
+      <div class="cab-top">
+        <div><div class="cab-unit">SPEED / 速度</div><div class="cab-speed"><span id="cabSpeed">0</span><span class="cab-unit"> km/h</span></div></div>
+        <div><div class="cab-unit">TRAIN / 列車番号</div><strong id="cabTrain">---</strong></div>
+        <div><div class="cab-unit">SIGNAL / 信号</div><strong id="cabSignal">進行</strong></div>
       </div>
-      <div class="field" style="margin-top:10px">
-        <label>駅コード</label>
-        <input id="stationCode" placeholder="ST01">
+      <div class="cab-info">
+        <div class="cab-box"><small>現在駅</small><strong id="cabCurrent">---</strong></div>
+        <div class="cab-box"><small>次駅</small><strong id="cabNext">---</strong></div>
+        <div class="cab-box"><small>運転状態</small><strong id="cabState">停止</strong></div>
       </div>
-      <div class="field" style="margin-top:10px">
-        <label>駅名</label>
-        <input id="stationName" placeholder="新成田">
+      <div class="cab-unit">駅間進行状況</div>
+      <div class="progress"><div id="cabProgress"></div></div>
+      <div class="row">
+        <button class="success" id="departTrain">出発</button>
+        <button class="warning" id="brakeTrain">停止</button>
+        <button class="secondary" id="reverseTrain">折り返し</button>
       </div>
-      <div class="field" style="margin-top:10px">
-        <label>駅順</label>
-        <input id="stationOrder" type="number" min="1" value="1">
-      </div>
-      <div class="field" style="margin-top:10px">
-        <label>停車時間（分）</label>
-        <input id="stationDwell" type="number" min="0" value="1">
-      </div>
-      <label style="margin-top:10px">
-        <input id="stationTransfer" type="checkbox" style="width:auto">
-        乗換駅
-      </label>
-      <button class="section" onclick="addStation()">駅を登録</button>
     </div>
   </div>
+  <div class="notice">出発後は、駅間を標準120秒で走行します。駅に到着すると停止します。次の駅への出発は、運転台から操作してください。</div>
+</section>
 
-  <div class="section card">
-    <h3>登録路線</h3>
-    <div id="routeList"></div>
+<section class="page" id="routes">
+  <h1>路線・駅管理</h1>
+  <div class="panel admin-only">
+    <h2>路線を追加</h2>
+    <div class="form">
+      <input id="routeCode" placeholder="路線コード 例: R01">
+      <input id="routeName" placeholder="路線名">
+      <input id="routeColor" type="color" value="#2563eb" style="max-width:65px">
+      <button id="addRoute">路線を登録</button>
+    </div>
   </div>
-
-  <div class="section card">
-    <h3>駅一覧</h3>
-    <div class="field">
-      <label>路線を選択</label>
-      <select id="stationListRoute" onchange="renderStationList()"></select>
+  <div class="panel">
+    <h2>登録路線</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>コード</th><th>路線名</th><th>駅数</th><th>操作</th></tr></thead>
+      <tbody id="routeRows"></tbody>
+    </table></div>
+  </div>
+  <div class="panel">
+    <h2>駅を追加</h2>
+    <div class="form admin-only">
+      <select id="stationRoute"></select>
+      <input id="stationCode" placeholder="駅コード">
+      <input id="stationName" placeholder="駅名">
+      <input id="stationOrder" type="number" min="1" placeholder="駅順">
+      <label style="font-size:12px"><input id="stationTransfer" type="checkbox"> 乗換駅</label>
+      <button id="addStation">駅を登録</button>
     </div>
-    <div class="table-wrap section">
-      <table>
-        <thead>
-          <tr><th>順番</th><th>駅コード</th><th>駅名</th><th>停車時間</th><th>乗換</th><th>操作</th></tr>
-        </thead>
-        <tbody id="stationRows"></tbody>
-      </table>
-    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>路線</th><th>駅順</th><th>駅名</th><th>駅コード</th><th>乗換</th><th>操作</th></tr></thead>
+      <tbody id="stationRows"></tbody>
+    </table></div>
   </div>
 </section>
 
-<!-- TRAINS -->
-<section id="trains" class="page">
-  <h1 class="page-title">車両管理</h1>
-  <div class="page-subtitle">各路線に1編成だけ車両を割り当てます。</div>
-
-  <div class="notice warn">
-    既に有効な車両が割り当てられている路線には、2編成目を登録できません。
-  </div>
-
-  <div class="card section">
-    <h3>車両を登録</h3>
-    <div class="form-grid">
-      <div class="field">
-        <label>車両番号</label>
-        <input id="trainCode" placeholder="T001">
-      </div>
-      <div class="field">
-        <label>車両名</label>
-        <input id="trainName" placeholder="中央本線用車両">
-      </div>
-      <div class="field">
-        <label>割り当て路線</label>
-        <select id="trainRoute"></select>
-      </div>
-      <div class="field">
-        <label>列車種別</label>
-        <select id="trainType">
-          <option>普通</option>
-          <option>快速</option>
-          <option>急行</option>
-          <option>特急</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>両数</label>
-        <input id="trainCars" type="number" min="1" value="1">
-      </div>
-      <div class="field">
-        <label>最高速度（km/h）</label>
-        <input id="trainMaxSpeed" type="number" min="1" value="80">
-      </div>
-      <div class="field">
-        <label>定員</label>
-        <input id="trainCapacity" type="number" min="1" value="100">
-      </div>
+<section class="page" id="trains">
+  <h1>車両管理</h1>
+  <div class="panel admin-only">
+    <h2>車両を登録</h2>
+    <div class="notice">1路線につき有効な車両は1編成だけ登録できます。車両は1両編成を標準とします。</div>
+    <div class="form">
+      <select id="trainRoute"></select>
+      <input id="trainCode" placeholder="車両番号">
+      <input id="trainName" placeholder="車両名">
+      <select id="trainType"><option>普通</option><option>快速</option><option>急行</option><option>特急</option></select>
+      <input id="trainCars" type="number" min="1" value="1" placeholder="両数">
+      <input id="trainSpeed" type="number" min="1" value="60" placeholder="最高速度">
+      <button id="addTrain">車両を登録</button>
     </div>
-    <button class="section" onclick="addTrain()">車両を登録</button>
   </div>
-
-  <div class="section card">
-    <h3>車両一覧</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>車両番号</th><th>車両名</th><th>路線</th><th>両数</th><th>最高速度</th><th>状態</th><th>操作</th></tr>
-        </thead>
-        <tbody id="trainRows"></tbody>
-      </table>
-    </div>
+  <div class="panel">
+    <h2>車両一覧</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>路線</th><th>車両番号</th><th>車両名</th><th>種別</th><th>両数</th><th>最高速度</th><th>状態</th></tr></thead>
+      <tbody id="trainRows"></tbody>
+    </table></div>
   </div>
 </section>
 
-<!-- HISTORY -->
-<section id="history" class="page">
-  <h1 class="page-title">運行履歴</h1>
-  <div class="page-subtitle">発車・到着・停車・運転操作などの記録です。</div>
-  <div class="card">
-    <div class="row between">
-      <h3>運行記録</h3>
-      <button class="secondary" onclick="window.print()">印刷</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>日時</th><th>列車番号</th><th>イベント</th><th>内容</th></tr></thead>
-        <tbody id="historyRows"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- LOGIN -->
-<section id="login" class="page">
-  <div class="login-box">
-    <div class="card">
-      <h2>管理者ログイン</h2>
-      <p class="muted">運行管理・運転操作を行うにはログインしてください。</p>
-      <div class="field">
-        <label>メールアドレス</label>
-        <input type="email" id="email" autocomplete="username">
-      </div>
-      <div class="field">
-        <label>パスワード</label>
-        <input type="password" id="password" autocomplete="current-password">
-      </div>
-      <button style="width:100%;margin-top:8px" onclick="login()">ログイン</button>
-      <div id="loginMessage" class="notice" style="display:none"></div>
-    </div>
+<section class="page" id="history">
+  <h1>運行履歴</h1>
+  <div class="panel">
+    <div class="spread"><h2>運行イベント</h2><button class="secondary" id="reloadHistory">更新</button></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>日時</th><th>列車</th><th>イベント</th><th>内容</th></tr></thead>
+      <tbody id="historyRows"></tbody>
+    </table></div>
   </div>
 </section>
 
 </main>
-
-<footer>
-RAILWAY CONTROL SYSTEM · Supabase Realtime · 1 ROUTE / 1 TRAIN
-</footer>
+<footer>RAILWAY CONTROL SYSTEM</footer>
+<div id="toast"></div>
 
 <script>
-/* =====================================================
-   Supabase設定
-   必ず自分のプロジェクトの値に変更してください
-===================================================== */
-const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
+// ========================================================
+// Supabase設定
+// ========================================================
+const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
-let currentUser = null;
+let sb = null;
+let session = null;
 let isAdmin = false;
 let routes = [];
 let stations = [];
 let trains = [];
 let schedules = [];
 let operations = [];
-let blocks = [];
 let events = [];
-let currentOperation = null;
-let realtimeChannel = null;
+let selectedDriverRoute = null;
 let simulationTimer = null;
-let busy = false;
+let refreshTimer = null;
+let simulationBusy = false;
 
-const $ = id => document.getElementById(id);
+const routeName = id => routes.find(x=>x.id===id)?.route_name || "不明";
+const stationName = id => stations.find(x=>x.id===id)?.station_name || "未設定";
+const trainForRoute = id => trains.find(x=>x.route_id===id && x.is_active);
+const operationForRoute = id => operations.find(x=>x.route_id===id);
 
-function esc(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-function notify(message){
-  alert(message);
+function toast(message){
+  const el=$("toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.style.display="none",3000);
 }
 function requireAdmin(){
-  if(!isAdmin){
-    notify("この操作には管理者ログインが必要です。");
-    showPage("login");
-    return false;
-  }
+  if(!isAdmin){toast("管理者ログインが必要です。");return false;}
   return true;
 }
-function routeName(id){
-  return routes.find(x=>x.id===id)?.route_name || "不明";
-}
-function stationName(id){
-  return stations.find(x=>x.id===id)?.station_name || "未設定";
-}
-function trainName(id){
-  return trains.find(x=>x.id===id)?.train_name || "未設定";
-}
-function formatTime(value){
-  if(!value) return "--:--";
-  return String(value).slice(0,5);
-}
-function statusText(s){
-  return ({
-    standby:"待機",
-    stopped:"停車",
-    running:"運転中",
-    delayed:"遅延",
-    suspended:"運休",
-    arrived:"到着"
-  })[s] || s || "未設定";
-}
-function directionText(d){
-  return d==="up" ? "上り" : "下り";
-}
+function setConnection(text){$("connection").textContent=text;}
+
 function showPage(page){
   document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
-  $(page).classList.add("active");
+  $(page)?.classList.add("active");
+  document.querySelectorAll("nav button").forEach(x=>{
+    x.classList.toggle("active",x.dataset.page===page);
+  });
   if(page==="board") renderBoard();
-  if(page==="timetable") loadTimetable();
-  if(page==="drive") loadDriveOperation();
+  if(page==="timetable") renderSchedules();
+  if(page==="driver") renderCab();
   if(page==="history") renderHistory();
 }
-function setConnection(text){
-  $("connection").textContent=text;
-}
-function updateAuthUI(){
-  $("loginState").textContent=isAdmin ? "管理者ログイン中" : "一般閲覧";
-  $("loginButton").style.display=isAdmin ? "none" : "";
-  $("logoutButton").style.display=isAdmin ? "" : "none";
-  $("driveLoginNotice").style.display=isAdmin ? "none" : "";
-}
+document.querySelectorAll("nav button").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
 
-/* =====================================================
-   認証
-===================================================== */
-async function login(){
-  const email=$("email").value.trim();
-  const password=$("password").value;
-  if(!email || !password){
-    $("loginMessage").style.display="";
-    $("loginMessage").textContent="メールアドレスとパスワードを入力してください。";
-    return;
-  }
+function showLogin(){
+  $("loginPanel").style.display="block";
+  $("app").style.display="none";
+  $("loginEmail").focus();
+}
+function hideLogin(){
+  $("loginPanel").style.display="none";
+  $("app").style.display="block";
+}
+$("loginButton").onclick=()=>{
+  if(session) logout();
+  else showLogin();
+};
+$("cancelLogin").onclick=hideLogin;
+
+$("doLogin").onclick=async()=>{
+  $("loginError").textContent="";
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
+  if(!email||!password){$("loginError").textContent="メールアドレスとパスワードを入力してください。";return;}
   const {data,error}=await sb.auth.signInWithPassword({email,password});
-  if(error){
-    $("loginMessage").style.display="";
-    $("loginMessage").textContent=error.message;
-    return;
-  }
-  await checkAuth();
-  if(isAdmin){
-    notify("管理者としてログインしました。");
-    showPage("dashboard");
-  }else{
-    await sb.auth.signOut();
-    await checkAuth();
-    notify("このアカウントは管理者登録されていません。");
-  }
-}
-async function logout(){
-  await sb.auth.signOut();
-  await checkAuth();
-  showPage("dashboard");
-}
-async function checkAuth(){
-  const {data}=await sb.auth.getSession();
-  currentUser=data.session?.user || null;
-  isAdmin=false;
+  if(error){$("loginError").textContent=error.message;return;}
+  session=data.session;
+  await checkAdmin();
+  hideLogin();
+  await loadAll();
+};
 
-  if(currentUser){
-    const {data:admin,error}=await sb
-      .from("railway_admins")
-      .select("user_id")
-      .eq("user_id",currentUser.id)
-      .maybeSingle();
-    isAdmin=!!admin && !error;
+async function logout(){
+  stopSimulation();
+  await sb.auth.signOut();
+  session=null;isAdmin=false;
+  updateAuthUI();
+  toast("ログアウトしました。");
+  await loadAll();
+}
+
+async function checkAdmin(){
+  isAdmin=false;
+  if(session){
+    const {data,error}=await sb.from("railway_admins")
+      .select("user_id").eq("user_id",session.user.id).maybeSingle();
+    isAdmin=!error&&!!data;
   }
   updateAuthUI();
 }
-sb.auth.onAuthStateChange(async ()=>{
-  setTimeout(async()=>{await checkAuth();},0);
-});
 
-/* =====================================================
-   データ読み込み
-===================================================== */
-async function getRows(table,orderColumn){
-  const query=sb.from(table).select("*");
-  const result=orderColumn ? await query.order(orderColumn) : await query;
-  if(result.error) throw result.error;
-  return result.data || [];
+function updateAuthUI(){
+  $("loginButton").textContent=session?"ログアウト":"管理者ログイン";
+  $("adminStatus").textContent=isAdmin?"管理者モード":"閲覧モード";
+  $("adminStatus").className=isAdmin?"badge green":"badge blue";
+  document.querySelectorAll(".admin-only").forEach(el=>{
+    el.style.display=isAdmin?"flex":"none";
+  });
+  if(isAdmin) startSimulation();
+  else stopSimulation();
 }
+
+// ========================================================
+// データ読み込み
+// ========================================================
 async function loadAll(){
+  if(!sb)return;
   try{
-    setConnection("同期中");
     const results=await Promise.all([
-      getRows("railway_routes","route_name"),
-      getRows("railway_stations","station_order"),
-      getRows("railway_trains","train_code"),
-      getRows("railway_schedules","departure_time"),
-      getRows("railway_operations","updated_at"),
-      getRows("railway_blocks",null),
-      getRows("railway_operation_events","event_time")
+      sb.from("railway_routes").select("*").order("route_code"),
+      sb.from("railway_stations").select("*").order("station_order"),
+      sb.from("railway_trains").select("*").order("train_code"),
+      sb.from("railway_schedules").select("*").eq("is_active",true).order("departure_time"),
+      sb.from("railway_operations").select("*"),
+      sb.from("railway_operation_events").select("*").order("event_time",{ascending:false}).limit(100)
     ]);
-    [routes,stations,trains,schedules,operations,blocks,events]=results;
-    setConnection("リアルタイム同期中");
+    for(const r of results) if(r.error) throw r.error;
+    [routes,stations,trains,schedules,operations,events]=results.map(r=>r.data||[]);
     renderAll();
-  }catch(error){
-    console.error(error);
+    setConnection("● 接続中");
+  }catch(e){
+    console.error(e);
     setConnection("接続エラー");
-    console.error("データ読み込みエラー:",error.message);
+    toast("データ読み込みエラー: "+e.message);
   }
 }
+
 function renderAll(){
   renderDashboard();
-  fillRouteSelects();
-  renderRouteList();
-  renderStationList();
-  renderTrainList();
-  renderBoard();
+  renderRoutes();
+  renderStations();
+  renderTrains();
+  renderSchedules();
+  renderCab();
   renderHistory();
-  loadDriveOperation();
+  fillSelectors();
 }
 
-/* =====================================================
-   Realtime
-===================================================== */
-function startRealtime(){
-  if(realtimeChannel) sb.removeChannel(realtimeChannel);
-
-  realtimeChannel=sb.channel("railway-live")
-    .on("postgres_changes",{event:"*",schema:"public",table:"railway_routes"},loadAll)
-    .on("postgres_changes",{event:"*",schema:"public",table:"railway_stations"},loadAll)
-    .on("postgres_changes",{event:"*",schema:"public",table:"railway_trains"},loadAll)
-    .on("postgres_changes",{event:"*",schema:"public",table:"railway_schedules"},loadAll)
-    .on("postgres_changes",{event:"*",schema:"public",table:"railway_schedule_stops"},loadAll)
-    .on("postgres_changes",{event:"*",schema:"public",table:"railway_operations"},loadAll)
-    .on("postgres_changes",{event:"*",schema:"public",table:"railway_blocks"},loadAll)
-    .on("postgres_changes",{event:"*",schema:"public",table:"railway_operation_events"},loadAll)
-    .subscribe(status=>{
-      if(status==="SUBSCRIBED") setConnection("リアルタイム接続済み");
-      if(status==="CHANNEL_ERROR") setConnection("同期エラー");
-    });
+function fillSelect(id,items,placeholder,selected){
+  const el=$(id);if(!el)return;
+  const old=selected||el.value;
+  el.innerHTML=`<option value="">${esc(placeholder)}</option>`+
+    items.map(x=>`<option value="${x.id}">${esc(x.route_name||x.station_name)}</option>`).join("");
+  if(items.some(x=>x.id===old))el.value=old;
 }
 
-/* =====================================================
-   選択欄
-===================================================== */
-function fillSelect(id,list,labelFn,placeholder="選択してください"){
-  const el=$(id);
-  if(!el) return;
-  const old=el.value;
-  el.innerHTML=`<option value="">${placeholder}</option>`+
-    list.map(x=>`<option value="${x.id}">${esc(labelFn(x))}</option>`).join("");
-  if(list.some(x=>x.id===old)) el.value=old;
-}
-function fillRouteSelects(){
-  ["boardRoute","scheduleRoute","driveRoute","stationRoute","stationListRoute","trainRoute"]
-    .forEach(id=>fillSelect(id,routes,x=>x.route_name));
-
-  if(!$("boardRoute").value && routes.length) $("boardRoute").value=routes[0].id;
-  if(!$("scheduleRoute").value && routes.length) $("scheduleRoute").value=routes[0].id;
-  if(!$("driveRoute").value && routes.length) $("driveRoute").value=routes[0].id;
-  if(!$("stationRoute").value && routes.length) $("stationRoute").value=routes[0].id;
-  if(!$("stationListRoute").value && routes.length) $("stationListRoute").value=routes[0].id;
-
+function fillSelectors(){
+  ["boardRoute","scheduleRoute","driverRoute","stationRoute","trainRoute"]
+    .forEach(id=>fillSelect(id,routes,"路線を選択"));
   updateBoardStations();
 }
+$("boardRoute").addEventListener("change",updateBoardStations);
 
-/* =====================================================
-   ダッシュボード
-===================================================== */
-function renderDashboard(){
-  $("statRoutes").textContent=routes.filter(x=>x.is_active).length;
-  $("statTrains").textContent=trains.filter(x=>x.is_active).length;
-  $("statRunning").textContent=operations.filter(x=>["running","delayed"].includes(x.state)).length;
-  $("statTrouble").textContent=operations.filter(x=>["delayed","suspended"].includes(x.state)).length;
-
-  $("dashboardRows").innerHTML=routes.map(route=>{
-    const train=trains.find(t=>t.route_id===route.id && t.is_active);
-    const op=operations.find(o=>o.route_id===route.id);
-    return `<tr>
-      <td><strong>${esc(route.route_name)}</strong></td>
-      <td>${esc(train?.train_name || "未配置")}</td>
-      <td>${op ? directionText(op.direction) : "---"}</td>
-      <td>${op ? esc(stationName(op.current_station_id)) : "---"}</td>
-      <td>${op ? Number(op.speed_kmh).toFixed(1)+" km/h" : "---"}</td>
-      <td><span class="tag ${op?.state==="running"?"green":op?.state==="suspended"?"red":"blue"}">${statusText(op?.state || "standby")}</span></td>
-    </tr>`;
-  }).join("") || `<tr><td colspan="6" class="empty">路線が登録されていません。</td></tr>`;
+function updateBoardStations(){
+  const routeId=$("boardRoute").value;
+  const list=stations.filter(s=>s.route_id===routeId);
+  const el=$("boardStation");
+  const old=el.value;
+  el.innerHTML='<option value="">駅を選択</option>'+
+    list.map(s=>`<option value="${s.id}">${esc(s.station_name)}</option>`).join("");
+  if(list.some(s=>s.id===old))el.value=old;
+  else if(list.length)el.value=list[0].id;
 }
 
-/* =====================================================
-   路線・駅管理
-===================================================== */
-async function addRoute(){
-  if(!requireAdmin()) return;
+// ========================================================
+// 運行状況
+// ========================================================
+function stateLabel(state){
+  return ({
+    stopped:"停止",running:"運転中",arrived:"到着",
+    reversing:"折り返し",emergency:"緊急停止"
+  })[state]||state||"未設定";
+}
+function stateBadge(state){
+  const cls=state==="running"?"green":state==="emergency"?"red":
+    state==="arrived"?"orange":"";
+  return `<span class="badge ${cls}">${esc(stateLabel(state))}</span>`;
+}
+
+function renderDashboard(){
+  $("metricRoutes").textContent=routes.length;
+  $("metricTrains").textContent=trains.filter(t=>t.is_active).length;
+  $("metricRunning").textContent=operations.filter(o=>o.state==="running").length;
+  $("metricStations").textContent=stations.length;
+  const rows=routes.map(r=>{
+    const t=trainForRoute(r.id);
+    const o=operationForRoute(r.id);
+    return `<tr>
+      <td><strong>${esc(r.route_name)}</strong><br><small>${esc(r.route_code)}</small></td>
+      <td>${t?esc(t.train_name):"未登録"}</td>
+      <td>${esc(stationName(o?.current_station_id))}</td>
+      <td>${esc(stationName(o?.next_station_id))}</td>
+      <td>${o?stateBadge(o.state):'<span class="badge">未設定</span>'}</td>
+      <td>${Number(o?.speed_kmh||0).toFixed(0)} km/h</td>
+    </tr>`;
+  }).join("");
+  $("dashboardRows").innerHTML=rows||'<tr><td colspan="6" class="empty">路線が登録されていません。</td></tr>';
+}
+
+// ========================================================
+// 路線管理
+// ========================================================
+function renderRoutes(){
+  $("routeRows").innerHTML=routes.map(r=>{
+    const count=stations.filter(s=>s.route_id===r.id).length;
+    return `<tr>
+      <td>${esc(r.route_code)}</td>
+      <td><strong style="color:${esc(r.color)}">${esc(r.route_name)}</strong></td>
+      <td>${count}駅</td>
+      <td>${isAdmin?`<button class="danger" data-delete-route="${r.id}">削除</button>`:"-"}</td>
+    </tr>`;
+  }).join("")||'<tr><td colspan="4" class="empty">路線がありません。</td></tr>';
+}
+
+$("addRoute").onclick=async()=>{
+  if(!requireAdmin())return;
   const route_code=$("routeCode").value.trim();
   const route_name=$("routeName").value.trim();
   const color=$("routeColor").value;
-  if(!route_code || !route_name) return notify("路線コードと路線名を入力してください。");
+  if(!route_code||!route_name){toast("路線コードと路線名を入力してください。");return;}
+  const {error}=await sb.from("railway_routes").insert({route_code,route_name,color});
+  if(error){toast(error.message);return;}
+  $("routeCode").value="";$("routeName").value="";
+  toast("路線を登録しました。");await loadAll();
+};
 
-  const {error}=await sb.from("railway_routes").insert({
-    route_code,route_name,color
-  });
-  if(error) return notify(error.message);
+$("routeRows").addEventListener("click",async e=>{
+  const id=e.target.dataset.deleteRoute;
+  if(!id||!requireAdmin())return;
+  if(!confirm("この路線と関連する駅・時刻表・運行情報を削除しますか？"))return;
+  const {error}=await sb.from("railway_routes").delete().eq("id",id);
+  if(error){toast(error.message);return;}
+  toast("路線を削除しました。");await loadAll();
+});
 
-  $("routeCode").value="";
-  $("routeName").value="";
-  await loadAll();
-  notify("路線を登録しました。");
+// ========================================================
+// 駅管理
+// ========================================================
+function renderStations(){
+  $("stationRows").innerHTML=stations.map(s=>`
+    <tr>
+      <td>${esc(routeName(s.route_id))}</td>
+      <td>${s.station_order}</td>
+      <td><strong>${esc(s.station_name)}</strong></td>
+      <td>${esc(s.station_code)}</td>
+      <td>${s.is_transfer?'<span class="badge blue">乗換駅</span>':"-"}</td>
+      <td>${isAdmin?`<button class="danger" data-delete-station="${s.id}">削除</button>`:"-"}</td>
+    </tr>`).join("")||'<tr><td colspan="6" class="empty">駅が登録されていません。</td></tr>';
 }
-async function addStation(){
-  if(!requireAdmin()) return;
+
+$("addStation").onclick=async()=>{
+  if(!requireAdmin())return;
   const route_id=$("stationRoute").value;
   const station_code=$("stationCode").value.trim();
   const station_name=$("stationName").value.trim();
   const station_order=Number($("stationOrder").value);
-  const dwell_minutes=Number($("stationDwell").value);
   const is_transfer=$("stationTransfer").checked;
-
-  if(!route_id || !station_code || !station_name || station_order<1)
-    return notify("路線・駅コード・駅名・駅順を入力してください。");
-
+  if(!route_id||!station_code||!station_name||!station_order){
+    toast("路線・駅コード・駅名・駅順を入力してください。");return;
+  }
   const {error}=await sb.from("railway_stations").insert({
-    route_id,station_code,station_name,station_order,dwell_minutes,is_transfer
+    route_id,station_code,station_name,station_order,
+    dwell_minutes:1,is_transfer
   });
-  if(error) return notify(error.message);
+  if(error){toast(error.message);return;}
+  $("stationCode").value="";$("stationName").value="";
+  $("stationOrder").value="";$("stationTransfer").checked=false;
+  toast("駅を登録しました。");await loadAll();
+};
 
-  $("stationCode").value="";
-  $("stationName").value="";
-  await loadAll();
-  notify("駅を登録しました。");
-}
-function renderRouteList(){
-  $("routeList").innerHTML=routes.map(r=>`
-    <div class="row between" style="padding:12px 0;border-bottom:1px solid var(--line)">
-      <div class="row">
-        <span style="width:12px;height:12px;border-radius:50%;background:${esc(r.color)}"></span>
-        <strong>${esc(r.route_name)}</strong>
-        <small>${esc(r.route_code)}</small>
-      </div>
-      <div class="actions">
-        <button class="secondary" onclick="editRoute('${r.id}')">編集</button>
-        <button class="danger" onclick="deleteRoute('${r.id}')">削除</button>
-      </div>
-    </div>`).join("") || `<div class="empty">路線がありません。</div>`;
-}
-async function editRoute(id){
-  if(!requireAdmin()) return;
-  const r=routes.find(x=>x.id===id);
-  if(!r) return;
-  const name=prompt("路線名",r.route_name);
-  if(name===null || !name.trim()) return;
-  const {error}=await sb.from("railway_routes").update({route_name:name.trim()}).eq("id",id);
-  if(error) return notify(error.message);
-  await loadAll();
-}
-async function deleteRoute(id){
-  if(!requireAdmin()) return;
-  if(!confirm("この路線と所属する駅・ダイヤ・運行データを削除しますか？")) return;
-  const {error}=await sb.from("railway_routes").delete().eq("id",id);
-  if(error) return notify(error.message);
-  await loadAll();
-}
-function renderStationList(){
-  const routeId=$("stationListRoute").value;
-  const list=stations.filter(s=>s.route_id===routeId).sort((a,b)=>a.station_order-b.station_order);
-  $("stationRows").innerHTML=list.map(s=>`
-    <tr>
-      <td>${s.station_order}</td>
-      <td>${esc(s.station_code)}</td>
-      <td>${esc(s.station_name)}</td>
-      <td>${s.dwell_minutes}分</td>
-      <td>${s.is_transfer?"乗換可":"-"}</td>
-      <td><button class="danger" onclick="deleteStation('${s.id}')">削除</button></td>
-    </tr>`).join("") || `<tr><td colspan="6" class="empty">駅がありません。</td></tr>`;
-}
-async function deleteStation(id){
-  if(!requireAdmin()) return;
-  if(!confirm("この駅を削除しますか？関連する時刻表・区間情報にも影響します。")) return;
+$("stationRows").addEventListener("click",async e=>{
+  const id=e.target.dataset.deleteStation;
+  if(!id||!requireAdmin())return;
+  if(!confirm("この駅を削除しますか？関連する時刻表の停車駅情報も削除されます。"))return;
   const {error}=await sb.from("railway_stations").delete().eq("id",id);
-  if(error) return notify(error.message);
-  await loadAll();
+  if(error){toast(error.message);return;}
+  toast("駅を削除しました。");await loadAll();
+});
+
+// ========================================================
+// 車両管理
+// ========================================================
+function renderTrains(){
+  $("trainRows").innerHTML=trains.map(t=>`
+    <tr>
+      <td>${esc(routeName(t.route_id))}</td>
+      <td>${esc(t.train_code)}</td>
+      <td><strong>${esc(t.train_name)}</strong></td>
+      <td>${esc(t.train_type)}</td>
+      <td>${t.car_count}両</td>
+      <td>${t.max_speed_kmh} km/h</td>
+      <td>${t.is_active?'<span class="badge green">稼働</span>':'<span class="badge">停止</span>'}</td>
+    </tr>`).join("")||'<tr><td colspan="7" class="empty">車両が登録されていません。</td></tr>';
 }
 
-/* =====================================================
-   車両管理
-===================================================== */
-async function addTrain(){
-  if(!requireAdmin()) return;
+$("addTrain").onclick=async()=>{
+  if(!requireAdmin())return;
   const route_id=$("trainRoute").value;
   const train_code=$("trainCode").value.trim();
   const train_name=$("trainName").value.trim();
+  const train_type=$("trainType").value;
+  const car_count=Number($("trainCars").value);
+  const max_speed_kmh=Number($("trainSpeed").value);
+  if(!route_id||!train_code||!train_name||car_count<1||max_speed_kmh<1){
+    toast("車両情報を正しく入力してください。");return;
+  }
+  if(trainForRoute(route_id)){
+    toast("この路線には既に稼働車両があります。1路線1編成です。");return;
+  }
+  const {error}=await sb.from("railway_trains").insert({
+    route_id,train_code,train_name,train_type,car_count,max_speed_kmh,
+    capacity:100,is_active:true
+  });
+  if(error){toast(error.message);return;}
+  $("trainCode").value="";$("trainName").value="";
+  toast("車両を登録しました。");await loadAll();
+  await ensureOperation(route_id);
+};
 
-  if(!route_id || !train_code || !train_name)
-    return notify("車両番号・車両名・路線を入力してください。");
-
-  const already=trains.some(t=>t.route_id===route_id && t.is_active);
-  if(already)
-    return notify("この路線には既に車両が1編成登録されています。2編成目は登録できません。");
-
-  const payload={
-    route_id,
-    train_code,
-    train_name,
-    train_type:$("trainType").value,
-    car_count:Number($("trainCars").value),
-    max_speed_kmh:Number($("trainMaxSpeed").value),
-    capacity:Number($("trainCapacity").value),
-    is_active:true
-  };
-
-  const {error}=await sb.from("railway_trains").insert(payload);
-  if(error) return notify(error.message);
-
-  $("trainCode").value="";
-  $("trainName").value="";
-  await loadAll();
-  notify("車両を登録しました。");
-}
-function renderTrainList(){
-  $("trainRows").innerHTML=trains.map(t=>`
+// ========================================================
+// 時刻表
+// ========================================================
+function renderSchedules(){
+  $("scheduleRows").innerHTML=schedules.map(s=>`
     <tr>
-      <td>${esc(t.train_code)}</td>
-      <td>${esc(t.train_name)}</td>
-      <td>${esc(routeName(t.route_id))}</td>
-      <td>${t.car_count}両</td>
-      <td>${t.max_speed_kmh} km/h</td>
-      <td>${t.is_active?"有効":"無効"}</td>
-      <td>
-        <button class="secondary" onclick="toggleTrain('${t.id}',${!t.is_active})">
-          ${t.is_active?"無効化":"有効化"}
-        </button>
-      </td>
-    </tr>`).join("") || `<tr><td colspan="7" class="empty">車両がありません。</td></tr>`;
-}
-async function toggleTrain(id,active){
-  if(!requireAdmin()) return;
-  const t=trains.find(x=>x.id===id);
-  if(!t) return;
-  if(active && trains.some(x=>x.route_id===t.route_id && x.is_active && x.id!==id))
-    return notify("この路線には既に別の有効車両があります。");
-  if(active && operations.some(o=>o.train_id===id && ["running","delayed"].includes(o.state)))
-    return notify("運転中の車両は無効化できません。先に停車してください。");
-
-  const {error}=await sb.from("railway_trains").update({is_active:active}).eq("id",id);
-  if(error) return notify(error.message);
-  await loadAll();
+      <td>${esc(routeName(s.route_id))}</td>
+      <td>${esc(s.train_number)}</td>
+      <td>${esc(s.direction)}</td>
+      <td>${String(s.departure_time).slice(0,5)}</td>
+      <td>${String(s.arrival_time).slice(0,5)}</td>
+    </tr>`).join("")||'<tr><td colspan="5" class="empty">時刻表がありません。</td></tr>';
 }
 
-/* =====================================================
-   時刻表作成
-   1編成が上り→折り返し→下りを繰り返す
-===================================================== */
-function minutesToTime(total){
-  total=((total%1440)+1440)%1440;
-  const h=Math.floor(total/60);
-  const m=total%60;
-  return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":00";
+function timeString(totalMinutes){
+  totalMinutes=((totalMinutes%1440)+1440)%1440;
+  return String(Math.floor(totalMinutes/60)).padStart(2,"0")+":"+
+    String(totalMinutes%60).padStart(2,"0")+":00";
 }
-function timeToMinutes(time){
-  const [h,m]=time.split(":").map(Number);
+function toMinutes(value){
+  const [h,m]=value.split(":").map(Number);
   return h*60+m;
 }
-function addMinutes(time,minutes){
-  return minutesToTime(timeToMinutes(time)+minutes);
-}
-async function generateTimetable(){
-  if(!requireAdmin()) return;
+
+$("generateSchedule").onclick=async()=>{
+  if(!requireAdmin())return;
   const routeId=$("scheduleRoute").value;
+  if(!routeId){toast("路線を選択してください。");return;}
   const routeStations=stations.filter(s=>s.route_id===routeId)
     .sort((a,b)=>a.station_order-b.station_order);
-  const train=trains.find(t=>t.route_id===routeId && t.is_active);
+  const train=trainForRoute(routeId);
+  if(!train){toast("先にこの路線の車両を登録してください。");return;}
+  if(routeStations.length<2){toast("時刻表作成には2駅以上必要です。");return;}
 
-  if(!routeId) return notify("路線を選択してください。");
-  if(routeStations.length<2) return notify("時刻表作成には2駅以上必要です。");
-  if(!train) return notify("この路線に車両が登録されていません。");
+  const start=toMinutes($("serviceStart").value);
+  const end=toMinutes($("serviceEnd").value);
+  if(end<=start){toast("終了時刻は開始時刻より後にしてください。");return;}
 
-  const start=timeToMinutes($("scheduleStart").value);
-  const end=timeToMinutes($("scheduleEnd").value);
-  const interval=Number($("scheduleInterval").value);
-  const dwell=Number($("scheduleDwell").value);
-  const turn=Number($("scheduleTurn").value);
-
-  if(end<=start || interval<1 || dwell<0 || turn<1)
-    return notify("時刻・所要時間の設定を確認してください。");
-
-  if(!confirm("この路線の既存ダイヤを削除して、新しい1編成用ダイヤを作成しますか？")) return;
+  if(!confirm("この路線の既存時刻表を削除し、新しい時刻表を作成しますか？"))return;
 
   const old=await sb.from("railway_schedules").delete().eq("route_id",routeId);
-  if(old.error) return notify(old.error.message);
-
-  const tripMinutes=(routeStations.length-1)*interval+
-    (routeStations.length-2)*dwell;
+  if(old.error){toast(old.error.message);return;}
 
   let current=start;
-  let direction="up";
-  let number=1;
-  const inserted=[];
+  let trip=1;
+  let inserted=0;
+  const tripDuration=(routeStations.length-1)*2+
+    (routeStations.length-2)*1+2;
 
-  while(current<=end){
-    const ordered=direction==="up" ? routeStations : [...routeStations].reverse();
-    const departure=current;
-    const arrival=departure+tripMinutes;
+  while(current<=end && trip<500){
+    for(const dir of [1,-1]){
+      if(current>end)break;
+      const ordered=dir===1?[...routeStations]:[...routeStations].reverse();
+      const departure=current;
+      const stops=[];
+      let clock=current;
 
-    const {data:schedule,error}=await sb.from("railway_schedules").insert({
-      route_id:routeId,
-      train_id:train.id,
-      train_number:"R"+String(number).padStart(3,"0"),
-      train_type:train.train_type || "普通",
-      direction,
-      departure_time:minutesToTime(departure),
-      arrival_time:minutesToTime(arrival)
-    }).select().single();
+      for(let i=0;i<ordered.length;i++){
+        const station=ordered[i];
+        const arrival=clock;
+        const dwell=i===ordered.length-1?0:(i===0?0:1);
+        const departureAt=arrival+dwell;
+        stops.push({
+          station_id:station.id,
+          stop_order:i+1,
+          arrival_time:timeString(arrival),
+          departure_time:timeString(departureAt),
+          is_stop:true
+        });
+        if(i<ordered.length-1)clock=departureAt+2;
+      }
 
-    if(error) return notify("ダイヤ登録エラー: "+error.message);
+      const arrival=clock;
+      const {data:sch,error}=await sb.from("railway_schedules").insert({
+        route_id:routeId,
+        train_id:train.id,
+        train_number:train.train_code,
+        train_type:train.train_type,
+        direction:dir===1?"下り":"上り",
+        departure_time:timeString(departure),
+        arrival_time:timeString(arrival),
+        is_active:true
+      }).select().single();
 
-    const stops=[];
-    let t=departure;
-
-    for(let i=0;i<ordered.length;i++){
-      const st=ordered[i];
-      stops.push({
-        schedule_id:schedule.id,
-        station_id:st.id,
-        stop_order:i+1,
-        arrival_time:minutesToTime(t),
-        departure_time:minutesToTime(t+(i===ordered.length-1?0:dwell)),
-        is_stop:true
-      });
-      if(i<ordered.length-1) t+=dwell+interval;
+      if(error){toast("時刻表作成エラー: "+error.message);return;}
+      const stopResult=await sb.from("railway_schedule_stops").insert(
+        stops.map(s=>({...s,schedule_id:sch.id}))
+      );
+      if(stopResult.error){toast(stopResult.error.message);return;}
+      inserted++;
+      current=arrival+2;
+      if(current>end)break;
     }
-
-    const stopResult=await sb.from("railway_schedule_stops").insert(stops);
-    if(stopResult.error) return notify("駅時刻登録エラー: "+stopResult.error.message);
-
-    inserted.push(schedule);
-    number++;
-
-    current=arrival+turn;
-    direction=direction==="up"?"down":"up";
+    trip++;
   }
 
+  toast(`${inserted}本の時刻表を作成しました。`);
   await loadAll();
-  await loadTimetable();
-  notify(`${inserted.length}本のダイヤを作成しました。\n1編成が交互に折り返すダイヤです。`);
-}
-async function loadTimetable(){
-  const routeId=$("scheduleRoute").value;
-  if(!routeId){
-    $("timetableRows").innerHTML=`<tr><td colspan="6" class="empty">路線を選択してください。</td></tr>`;
-    return;
-  }
-  const list=schedules.filter(s=>s.route_id===routeId)
-    .sort((a,b)=>String(a.departure_time).localeCompare(String(b.departure_time)));
+};
 
-  const rows=[];
-  for(const s of list){
-    const {data:stops}=await sb.from("railway_schedule_stops")
-      .select("*").eq("schedule_id",s.id).order("stop_order");
-    const first=stops?.[0];
-    const last=stops?.[stops.length-1];
-    rows.push(`<tr>
-      <td><strong>${esc(s.train_number)}</strong></td>
-      <td>${directionText(s.direction)}</td>
-      <td>${esc(stationName(first?.station_id))}</td>
-      <td>${formatTime(s.departure_time)}</td>
-      <td>${esc(stationName(last?.station_id))}</td>
-      <td>${formatTime(s.arrival_time)}</td>
-    </tr>`);
-  }
-  $("timetableRows").innerHTML=rows.join("") ||
-    `<tr><td colspan="6" class="empty">ダイヤがありません。</td></tr>`;
-}
+$("reloadSchedules").onclick=loadAll;
 
-/* =====================================================
-   電光掲示板
-===================================================== */
-function updateBoardStations(){
+// ========================================================
+// 駅掲示板
+// ========================================================
+function renderBoard(){
   const routeId=$("boardRoute").value;
-  const list=stations.filter(s=>s.route_id===routeId)
-    .sort((a,b)=>a.station_order-b.station_order);
-  fillSelect("boardStation",list,x=>x.station_name,"駅を選択");
-  if(list.length && !$("boardStation").value) $("boardStation").value=list[0].id;
-  renderBoard();
-}
-async function renderBoard(){
   const stationId=$("boardStation").value;
   const station=stations.find(s=>s.id===stationId);
-  $("boardStationName").textContent=station?.station_name || "駅名";
-  $("boardClock").textContent=new Date().toLocaleTimeString("ja-JP");
+  $("boardHeading").textContent=
+    (station?station.station_name+"駅":"駅")+
+    "　発車案内 / DEPARTURES";
 
-  if(!station){
-    $("boardRows").innerHTML=`<div class="empty">駅を選択してください。</div>`;
-    return;
-  }
-
-  const {data:stops,error}=await sb.from("railway_schedule_stops")
-    .select("*, railway_schedules(*)")
-    .eq("station_id",stationId)
-    .order("departure_time");
-
-  if(error){
-    $("boardRows").innerHTML=`<div class="empty">掲示板データを取得できません。</div>`;
+  if(!routeId||!stationId){
+    $("boardRows").innerHTML='<div class="empty" style="color:white">路線と駅を選択してください。</div>';
     return;
   }
 
   const now=new Date();
   const nowMinutes=now.getHours()*60+now.getMinutes();
+  const rows=[];
 
-  const upcoming=(stops||[])
-    .filter(x=>x.is_stop && x.departure_time)
-    .map(x=>{
-      const schedule=x.railway_schedules;
-      return {stop:x,schedule};
-    })
-    .filter(x=>x.schedule && x.schedule.is_active)
-    .sort((a,b)=>String(a.stop.departure_time).localeCompare(String(b.stop.departure_time)))
-    .slice(0,8);
-
-  $("boardRows").innerHTML=upcoming.map(({stop,schedule})=>{
-    const op=operations.find(o=>o.route_id===schedule.route_id);
-    const status=op?.state==="delayed"?"遅延":op?.state==="suspended"?"運休":"定刻";
-    const cls=status==="遅延"?"yellow":status==="運休"?"red":"green";
-    const next=stations
-      .filter(s=>s.route_id===schedule.route_id)
-      .sort((a,b)=>a.station_order-b.station_order);
-    const dest=schedule.direction==="up" ? next[next.length-1] : next[0];
-
-    return `<div class="board-row">
-      <div class="board-time">${formatTime(stop.departure_time)}</div>
-      <div>
-        <div class="board-dest">${esc(dest?.station_name || "終点")</div>
-        <small>${esc(schedule.train_type)}　${esc(schedule.train_number)}　${directionText(schedule.direction)}</small>
-      </div>
-      <div class="board-platform">---</div>
-      <div class="board-status">${status}</div>
-    </div>`;
-  }).join("") || `<div class="empty" style="color:#aab8cb">発車予定はありません。</div>`;
-
-  const op=operations.find(o=>o.route_id===station.route_id);
-  $("boardCurrent").innerHTML=op ? `
-    <strong>${esc(trainName(op.train_id))}</strong>
-    <div>状態：${statusText(op.state)}</div>
-    <div>現在位置：${esc(stationName(op.current_station_id))}</div>
-    <div>速度：${Number(op.speed_kmh).toFixed(1)} km/h</div>
-  ` : "この路線の運行情報はありません。";
-}
-
-/* =====================================================
-   運転台・運行開始
-===================================================== */
-function getDriveRoute(){
-  return $("driveRoute").value;
-}
-function getDriveTrain(routeId){
-  return trains.find(t=>t.route_id===routeId && t.is_active);
-}
-function getRouteStations(routeId){
-  return stations.filter(s=>s.route_id===routeId)
-    .sort((a,b)=>a.station_order-b.station_order);
-}
-async function loadDriveOperation(){
-  const routeId=getDriveRoute();
-  if(!routeId) return;
-  const train=getDriveTrain(routeId);
-  $("driveTrainName").textContent=train?.train_name || "車両未登録";
-
-  currentOperation=operations.find(o=>o.route_id===routeId) || null;
-  renderDrive();
-}
-function renderDrive(){
-  const op=currentOperation;
-  if(!op){
-    $("speedValue").textContent="0";
-    $("speedMeter").style.width="0%";
-    $("driveState").textContent="運行未設定";
-    $("currentStation").textContent="---";
-    $("nextStation").textContent="---";
-    $("driveDirection").textContent="---";
-    $("remainingDistance").textContent="---";
-    $("signalValue").innerHTML='<span class="signal green"></span>進行';
-    return;
+  for(const schedule of schedules.filter(s=>s.route_id===routeId)){
+    const stopList=window.scheduleStopsCache?.[schedule.id]||[];
+    const stop=stopList.find(x=>x.station_id===stationId);
+    if(!stop)continue;
+    const dep=String(stop.departure_time).slice(0,5);
+    const [h,m]=dep.split(":").map(Number);
+    const minutes=h*60+m;
+    let diff=minutes-nowMinutes;
+    if(diff<0)diff+=1440;
+    if(diff>12*60)continue;
+    const directionStops=stopList.slice().sort((a,b)=>a.stop_order-b.stop_order);
+    const last=directionStops[directionStops.length-1];
+    rows.push({
+      minutes,diff,dep,
+      destination:stationName(last?.station_id),
+      direction:schedule.direction,
+      number:schedule.train_number,
+      type:schedule.train_type
+    });
   }
-  $("speedValue").textContent=Number(op.speed_kmh).toFixed(1);
-  $("speedMeter").style.width=Math.min(100,Number(op.speed_kmh)/120*100)+"%";
-  $("driveState").textContent=statusText(op.state);
-  $("currentStation").textContent=stationName(op.current_station_id);
-  $("nextStation").textContent=stationName(op.next_station_id);
-  $("driveDirection").textContent=directionText(op.direction);
-  $("remainingDistance").textContent=Number(op.distance_to_next_km).toFixed(2)+" km";
 
-  const sig=op.signal_state || "green";
-  const sigText={green:"進行",yellow:"注意",red:"停止"}[sig];
-  $("signalValue").innerHTML=`<span class="signal ${sig}"></span>${sigText}`;
-  $("throttleValue").textContent=op.throttle;
-  $("brakeValue").textContent=op.brake;
+  rows.sort((a,b)=>a.diff-b.diff);
+  $("boardRows").innerHTML=rows.slice(0,8).map(r=>`
+    <div class="board-row">
+      <div class="board-time">${r.dep}</div>
+      <div><div class="board-dest">${esc(r.destination)}</div>
+        <div class="board-type">${esc(r.type)}　${esc(r.direction)}</div></div>
+      <div class="board-type">${esc(r.number)}</div>
+      <div class="board-track">${r.diff===0?"まもなく":r.diff+"分後"}</div>
+    </div>`).join("")||'<div class="empty" style="color:white">発車予定はありません。</div>';
 }
-function changeControlLabel(){
-  $("throttleValue").textContent=$("throttle").value;
-  $("brakeValue").textContent=$("brake").value;
+
+async function loadScheduleStops(){
+  const {data,error}=await sb.from("railway_schedule_stops")
+    .select("*").order("stop_order");
+  if(error){console.error(error);return;}
+  window.scheduleStopsCache={};
+  (data||[]).forEach(s=>{
+    (window.scheduleStopsCache[s.schedule_id] ||= []).push(s);
+  });
+  renderBoard();
 }
+$("refreshBoard").onclick=async()=>{await loadAll();await loadScheduleStops();};
+
+// ========================================================
+// 運転操作・運行シミュレーション
+// ========================================================
 async function ensureOperation(routeId){
-  const train=getDriveTrain(routeId);
-  if(!train) throw new Error("この路線に車両が登録されていません。");
-
-  let op=operations.find(o=>o.route_id===routeId);
-  if(op) return op;
-
-  const list=getRouteStations(routeId);
-  if(list.length<2) throw new Error("駅を2つ以上登録してください。");
-
+  if(!requireAdmin())return null;
+  const existing=operationForRoute(routeId);
+  if(existing)return existing;
+  const train=trainForRoute(routeId);
+  const list=stations.filter(s=>s.route_id===routeId)
+    .sort((a,b)=>a.station_order-b.station_order);
+  if(!train||list.length<2){
+    toast("車両と2駅以上の駅が必要です。");return null;
+  }
   const {data,error}=await sb.from("railway_operations").insert({
-    route_id:routeId,
-    train_id:train.id,
-    train_number:train.train_code,
-    current_station_id:list[0].id,
-    next_station_id:list[1].id,
-    direction:"up",
-    state:"standby",
-    speed_kmh:0,
-    throttle:0,
-    brake:0,
-    signal_state:"green"
+    route_id:routeId,train_id:train.id,train_number:train.train_code,
+    current_station_id:list[0].id,next_station_id:list[1].id,
+    direction:"下り",state:"stopped",speed_kmh:0,
+    throttle:0,brake:100,signal_state:"進行",progress:0,
+    segment_seconds:120
   }).select().single();
-
-  if(error) throw error;
+  if(error){toast(error.message);return null;}
+  await addEvent(routeId,data.id,train.train_code,"運行準備",
+    "運行管理システムに車両を登録しました。");
   await loadAll();
   return data;
 }
-async function writeEvent(op,type,message){
-  await sb.from("railway_operation_events").insert({
-    route_id:op.route_id,
-    operation_id:op.id,
-    train_number:op.train_number,
-    event_type:type,
-    message,
-    operator_id:currentUser?.id || null
+
+async function addEvent(routeId,operationId,trainNumber,type,message){
+  if(!isAdmin)return;
+  const {error}=await sb.from("railway_operation_events").insert({
+    route_id:routeId,operation_id:operationId,
+    train_number:trainNumber,event_type:type,message,
+    operator_id:session?.user?.id||null
   });
+  if(error)console.error(error);
 }
-async function startOperation(){
-  if(!requireAdmin()) return;
-  if(busy) return;
-  busy=true;
-  try{
-    const routeId=getDriveRoute();
-    const op=await ensureOperation(routeId);
-    if(op.state==="suspended") throw new Error("運休中です。運休を解除してから運転してください。");
 
-    const sig=op.signal_state || "green";
-    if(sig==="red") throw new Error("信号が赤のため発車できません。");
+function currentDriverOperation(){
+  return operationForRoute(selectedDriverRoute||$("driverRoute").value);
+}
 
-    const {data,error}=await sb.from("railway_operations")
-      .update({
-        state:"running",
-        throttle:Number($("throttle").value),
-        brake:Number($("brake").value),
-        last_updated_by:currentUser.id
-      })
-      .eq("id",op.id)
-      .select().single();
+function renderCab(){
+  const routeId=selectedDriverRoute||$("driverRoute").value;
+  const op=operationForRoute(routeId);
+  const train=trainForRoute(routeId);
+  $("cabTrain").textContent=op?.train_number||train?.train_code||"---";
+  $("cabSpeed").textContent=Number(op?.speed_kmh||0).toFixed(0);
+  $("cabCurrent").textContent=stationName(op?.current_station_id);
+  $("cabNext").textContent=stationName(op?.next_station_id);
+  $("cabState").textContent=stateLabel(op?.state);
+  $("cabSignal").textContent=op?.signal_state||"進行";
+  $("cabProgress").style.width=Math.min(100,Number(op?.progress||0)*100)+"%";
+}
 
-    if(error) throw error;
-    currentOperation=data;
-    await writeEvent(data,"DEPARTURE","運転を開始しました。");
-    await loadAll();
-  }catch(e){
-    notify(e.message);
-  }finally{
-    busy=false;
+$("selectDriverRoute").onclick=()=>{
+  selectedDriverRoute=$("driverRoute").value;
+  renderCab();
+};
+
+async function prepareSelectedOperation(){
+  const routeId=selectedDriverRoute||$("driverRoute").value;
+  if(!routeId){toast("路線を選択してください。");return null;}
+  selectedDriverRoute=routeId;
+  return await ensureOperation(routeId);
+}
+
+$("departTrain").onclick=async()=>{
+  if(!requireAdmin())return;
+  const op=await prepareSelectedOperation();
+  if(!op)return;
+  if(op.state==="running"){toast("すでに運転中です。");return;}
+  if(!op.next_station_id){
+    toast("次駅がありません。終点で折り返し操作をしてください。");return;
   }
-}
-async function stopOperation(){
-  if(!requireAdmin()) return;
-  const op=currentOperation;
-  if(!op) return;
-  const {data,error}=await sb.from("railway_operations").update({
-    state:"stopped",speed_kmh:0,throttle:0,brake:8,
-    last_updated_by:currentUser.id
-  }).eq("id",op.id).select().single();
-  if(error) return notify(error.message);
-  currentOperation=data;
-  await writeEvent(data,"STOP","列車を停車させました。");
+  const {error}=await sb.from("railway_operations").update({
+    state:"running",throttle:70,brake:0,
+    signal_state:"進行",last_tick_at:new Date().toISOString(),
+    last_updated_by:session.user.id
+  }).eq("id",op.id);
+  if(error){toast(error.message);return;}
+  await addEvent(op.route_id,op.id,op.train_number,"出発",
+    stationName(op.current_station_id)+"駅を出発しました。");
   await loadAll();
-}
-async function emergencyBrake(){
-  if(!requireAdmin()) return;
-  const op=currentOperation;
-  if(!op) return;
-  const {data,error}=await sb.from("railway_operations").update({
-    state:"stopped",speed_kmh:0,throttle:0,brake:8,
-    signal_state:"red",last_updated_by:currentUser.id
-  }).eq("id",op.id).select().single();
-  if(error) return notify(error.message);
-  currentOperation=data;
-  await writeEvent(data,"EMERGENCY_BRAKE","非常ブレーキを操作しました。");
-  await loadAll();
-}
-async function setThrottle(){
-  if(!requireAdmin()) return;
-  if(!currentOperation) return notify("先に運行を開始してください。");
-  const value=Number($("throttle").value);
-  const {data,error}=await sb.from("railway_operations").update({
-    throttle:value,
-    brake:0,
-    last_updated_by:currentUser.id
-  }).eq("id",currentOperation.id).select().single();
-  if(error) return notify(error.message);
-  currentOperation=data;
-  renderDrive();
-}
-async function setBrake(){
-  if(!requireAdmin()) return;
-  if(!currentOperation) return notify("先に運行を開始してください。");
-  const value=Number($("brake").value);
-  const {data,error}=await sb.from("railway_operations").update({
-    brake:value,
-    throttle:0,
-    last_updated_by:currentUser.id
-  }).eq("id",currentOperation.id).select().single();
-  if(error) return notify(error.message);
-  currentOperation=data;
-  renderDrive();
-}
-async function reverseDirection(){
-  if(!requireAdmin()) return;
-  const op=currentOperation;
-  if(!op) return notify("運行状態がありません。");
-  if(Number(op.speed_kmh)>0 || op.state==="running")
-    return notify("折り返すには、先に列車を停車させてください。");
+};
 
-  const list=getRouteStations(op.route_id);
+$("brakeTrain").onclick=async()=>{
+  if(!requireAdmin())return;
+  const op=currentDriverOperation();
+  if(!op){toast("運行情報がありません。");return;}
+  const {error}=await sb.from("railway_operations").update({
+    state:"stopped",speed_kmh:0,throttle:0,brake:100,
+    signal_state:"停止",last_tick_at:null,
+    last_updated_by:session.user.id
+  }).eq("id",op.id);
+  if(error){toast(error.message);return;}
+  await addEvent(op.route_id,op.id,op.train_number,"停止","列車を停止しました。");
+  await loadAll();
+};
+
+$("reverseTrain").onclick=async()=>{
+  if(!requireAdmin())return;
+  const op=currentDriverOperation();
+  if(!op){toast("運行情報がありません。");return;}
+  if(op.state==="running"){toast("走行中は折り返しできません。先に停止してください。");return;}
+  const list=stations.filter(s=>s.route_id===op.route_id)
+    .sort((a,b)=>a.station_order-b.station_order);
   const currentIndex=list.findIndex(s=>s.id===op.current_station_id);
-  if(currentIndex!==0 && currentIndex!==list.length-1)
-    return notify("折り返しは路線の終点でのみ行えます。");
-
-  const direction=op.direction==="up"?"down":"up";
-  const nextIndex=direction==="up"?currentIndex+1:currentIndex-1;
-  if(nextIndex<0 || nextIndex>=list.length)
-    return notify("次の駅がありません。駅の登録順を確認してください。");
-
-  const {data,error}=await sb.from("railway_operations").update({
-    direction,
-    next_station_id:list[nextIndex].id,
-    progress:0,
-    distance_to_next_km:0,
-    state:"standby",
-    throttle:0,
-    brake:0,
-    speed_kmh:0,
-    last_updated_by:currentUser.id
-  }).eq("id",op.id).select().single();
-
-  if(error) return notify(error.message);
-  currentOperation=data;
-  await writeEvent(data,"TURNBACK","終点で折り返しました。");
-  await loadAll();
-}
-
-/* =====================================================
-   運転シミュレーション
-   ブラウザで開いている管理画面で動く簡易シミュレーション。
-   実時間の厳密な列車制御・安全保安装置ではありません。
-===================================================== */
-async function simulationStep(){
-  if(!isAdmin || !currentOperation || currentOperation.state!=="running") return;
-  if(busy) return;
-  busy=true;
-
-  try{
-    const op=currentOperation;
-    const list=getRouteStations(op.route_id);
-    const currentIndex=list.findIndex(s=>s.id===op.current_station_id);
-    const nextIndex=op.direction==="up"?currentIndex+1:currentIndex-1;
-
-    if(nextIndex<0 || nextIndex>=list.length){
-      await sb.from("railway_operations").update({
-        state:"arrived",speed_kmh:0,throttle:0,brake:8
-      }).eq("id",op.id);
-      await loadAll();
-      return;
-    }
-
-    const next=list[nextIndex];
-    const train=getDriveTrain(op.route_id);
-    const maxSpeed=Math.min(train?.max_speed_kmh || 80,120);
-    const throttle=Number(op.throttle);
-    const brake=Number(op.brake);
-
-    let speed=Number(op.speed_kmh);
-    const acceleration=0.5+throttle*0.5;
-    const deceleration=brake*1.2;
-
-    speed=Math.max(0,Math.min(maxSpeed,speed+acceleration-deceleration));
-    if(throttle===0 && brake===0) speed=Math.max(0,speed-0.15);
-
-    const distance=Number(op.distance_to_next_km || 2);
-    const moved=speed/3600;
-    let progress=Number(op.progress || 0)+(moved/Math.max(distance,0.1));
-
-    if(progress>=1){
-      const {data,error}=await sb.from("railway_operations").update({
-        current_station_id:next.id,
-        next_station_id:null,
-        speed_kmh:0,
-        progress:0,
-        distance_to_next_km:0,
-        state:"arrived",
-        throttle:0,
-        brake:2,
-        last_updated_by:currentUser.id
-      }).eq("id",op.id).select().single();
-
-      if(error) throw error;
-      currentOperation=data;
-      await writeEvent(data,"ARRIVAL",next.station_name+"に到着しました。");
-      await loadAll();
-      return;
-    }
-
-    const {data,error}=await sb.from("railway_operations").update({
-      speed_kmh:speed,
-      progress,
-      distance_to_next_km:Math.max(0,distance*(1-progress)),
-      last_updated_by:currentUser.id
-    }).eq("id",op.id).select().single();
-
-    if(error) throw error;
-    currentOperation=data;
-    renderDrive();
-  }catch(e){
-    console.error(e);
-  }finally{
-    busy=false;
+  if(currentIndex<0){toast("現在駅を確認できません。");return;}
+  const nextIndex=currentIndex===0?1:
+    currentIndex===list.length-1?list.length-2:
+    (op.direction==="下り"?currentIndex+1:currentIndex-1);
+  if(currentIndex===0||currentIndex===list.length-1){
+    const newDirection=op.direction==="下り"?"上り":"下り";
+    const nextStation=list[nextIndex];
+    const {error}=await sb.from("railway_operations").update({
+      next_station_id:nextStation.id,direction:newDirection,
+      state:"stopped",progress:0,speed_kmh:0,
+      signal_state:"進行",brake:100,throttle:0,
+      last_updated_by:session.user.id
+    }).eq("id",op.id);
+    if(error){toast(error.message);return;}
+    await addEvent(op.route_id,op.id,op.train_number,"折り返し",
+      stationName(op.current_station_id)+"駅で"+newDirection+"に折り返しました。");
+    await loadAll();
+  }else{
+    toast("折り返しは路線の終点でのみ実行できます。");
   }
+};
+
+function startSimulation(){
+  if(simulationTimer)return;
+  simulationTimer=setInterval(simulationStep,1000);
+}
+function stopSimulation(){
+  if(simulationTimer){clearInterval(simulationTimer);simulationTimer=null;}
 }
 
-/* =====================================================
-   履歴
-===================================================== */
+async function simulationStep(){
+  if(!isAdmin||simulationBusy)return;
+  const running=operations.filter(o=>o.state==="running");
+  if(!running.length)return;
+  simulationBusy=true;
+  try{
+    for(const op of running){
+      const train=trains.find(t=>t.id===op.train_id);
+      if(!train)continue;
+      const nextSpeed=Math.min(train.max_speed_kmh,
+        Number(op.speed_kmh||0)+3);
+      const nextProgress=Math.min(1,
+        Number(op.progress||0)+1/Math.max(30,Number(op.segment_seconds||120)));
+      if(nextProgress>=1){
+        const {error}=await sb.from("railway_operations").update({
+          current_station_id:op.next_station_id,
+          next_station_id:null,state:"arrived",
+          speed_kmh:0,progress:0,throttle:0,brake:100,
+          signal_state:"停止",last_tick_at:null,
+          last_updated_by:session.user.id
+        }).eq("id",op.id).eq("state","running");
+        if(!error){
+          await addEvent(op.route_id,op.id,op.train_number,"到着",
+            stationName(op.next_station_id)+"駅に到着しました。");
+          await loadAll();
+        }
+      }else{
+        const {error}=await sb.from("railway_operations").update({
+          speed_kmh:nextSpeed,progress:nextProgress,
+          last_tick_at:new Date().toISOString(),
+          last_updated_by:session.user.id
+        }).eq("id",op.id).eq("state","running");
+        if(error)console.error(error);
+      }
+    }
+    renderCab();
+  }catch(e){console.error(e);}
+  finally{simulationBusy=false;}
+}
+
+// ========================================================
+// 運行履歴
+// ========================================================
 function renderHistory(){
-  $("historyRows").innerHTML=events.slice().reverse().map(e=>`
+  $("historyRows").innerHTML=events.map(e=>`
     <tr>
       <td>${new Date(e.event_time).toLocaleString("ja-JP")}</td>
-      <td>${esc(e.train_number || "---")}</td>
-      <td>${esc(e.event_type)}</td>
+      <td>${esc(e.train_number||"---")}</td>
+      <td><span class="badge blue">${esc(e.event_type)}</span></td>
       <td>${esc(e.message)}</td>
-    </tr>`).join("") || `<tr><td colspan="4" class="empty">履歴がありません。</td></tr>`;
+    </tr>`).join("")||'<tr><td colspan="4" class="empty">履歴がありません。</td></tr>';
+}
+$("reloadHistory").onclick=loadAll;
+
+// ========================================================
+// Realtime
+// ========================================================
+function subscribeRealtime(){
+  sb.channel("railway-live-updates")
+    .on("postgres_changes",{event:"*",schema:"public",table:"railway_routes"},queueRefresh)
+    .on("postgres_changes",{event:"*",schema:"public",table:"railway_stations"},queueRefresh)
+    .on("postgres_changes",{event:"*",schema:"public",table:"railway_trains"},queueRefresh)
+    .on("postgres_changes",{event:"*",schema:"public",table:"railway_schedules"},queueRefresh)
+    .on("postgres_changes",{event:"*",schema:"public",table:"railway_schedule_stops"},queueRefresh)
+    .on("postgres_changes",{event:"*",schema:"public",table:"railway_operations"},queueRefresh)
+    .on("postgres_changes",{event:"*",schema:"public",table:"railway_operation_events"},queueRefresh)
+    .subscribe(status=>{
+      if(status==="SUBSCRIBED")setConnection("● リアルタイム接続中");
+    });
+}
+function queueRefresh(){
+  clearTimeout(refreshTimer);
+  refreshTimer=setTimeout(async()=>{
+    await loadAll();
+    await loadScheduleStops();
+  },500);
 }
 
-/* =====================================================
-   初期化
-===================================================== */
+// ========================================================
+// 初期化
+// ========================================================
 async function init(){
-  if(SUPABASE_URL.includes("YOUR_PROJECT") ||
+  if(SUPABASE_URL.includes("YOUR_PROJECT")||
      SUPABASE_ANON_KEY.includes("YOUR_SUPABASE")){
-    setConnection("Supabase設定が必要");
-    notify("index.html内のSUPABASE_URLとSUPABASE_ANON_KEYを設定してください。");
+    setConnection("Supabase設定が必要です");
+    toast("index.html内のSupabase URLと公開用キーを設定してください。");
     return;
   }
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data}=await sb.auth.getSession();
+  session=data.session;
+  if(session)await checkAdmin();
+  else updateAuthUI();
 
-  await checkAuth();
   await loadAll();
-  startRealtime();
+  await loadScheduleStops();
+  subscribeRealtime();
 
-  if(simulationTimer) clearInterval(simulationTimer);
-  simulationTimer=setInterval(simulationStep,1000);
-
+  sb.auth.onAuthStateChange(async(_event,newSession)=>{
+    session=newSession;
+    await checkAdmin();
+    hideLogin();
+    await loadAll();
+  });
   setInterval(()=>{
-    if($("board").classList.contains("active")){
-      $("boardClock").textContent=new Date().toLocaleTimeString("ja-JP");
-    }
-  },1000);
+    if($("board").classList.contains("active"))renderBoard();
+  },30000);
 }
-
 init();
 </script>
 </body>
