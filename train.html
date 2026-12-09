@@ -737,6 +737,30 @@ $("reloadSchedules").onclick=loadAll;
 // ========================================================
 // 駅掲示板
 // ========================================================
+// 路線ごとに表示を許可する行先を固定する。
+// 実際の終着駅名が一致しない場合は時刻表の方向で判定する。
+const BOARD_DESTINATIONS = [
+  { keys:["中央線"], names:["台所","玄関"] },
+  { keys:["キッチン"], names:["納戸ゲートウェイ","台所"] },
+  { keys:["沢坂線","沢坂"], names:["白坂","白沢"] },
+  { keys:["納戸線","納戸"], names:["リビング","白坂"] }
+];
+
+function getBoardDestination(routeId,schedule,stopList){
+  const name=routeName(routeId);
+  const config=BOARD_DESTINATIONS.find(x=>x.keys.some(k=>name.includes(k)));
+  if(!config)return "行先未設定";
+
+  const ordered=stopList.slice().sort((a,b)=>a.stop_order-b.stop_order);
+  const last=ordered[ordered.length-1];
+  const actual=last?stationName(last.station_id):"";
+  const matched=config.names.find(dest=>actual.includes(dest));
+  if(matched)return matched+"行";
+
+  const index=schedule.direction==="下り"?0:1;
+  return config.names[index]+"行";
+}
+
 function renderBoard(){
   const routeId=$("boardRoute").value;
   const stationId=$("boardStation").value;
@@ -768,7 +792,7 @@ function renderBoard(){
     const last=directionStops[directionStops.length-1];
     rows.push({
       minutes,diff,dep,
-      destination:stationName(last?.station_id),
+      destination:getBoardDestination(routeId,schedule,directionStops),
       direction:schedule.direction,
       number:schedule.train_number,
       type:schedule.train_type
@@ -814,8 +838,8 @@ async function ensureOperation(routeId){
   const {data,error}=await sb.from("railway_operations").insert({
     route_id:routeId,train_id:train.id,train_number:train.train_code,
     current_station_id:list[0].id,next_station_id:list[1].id,
-    direction:"下り",state:"stopped",speed_kmh:0,
-    throttle:0,brake:100,signal_state:"進行",progress:0,
+    direction:"down",state:"stopped",speed_kmh:0,
+    throttle:0,brake:8,signal_state:"green",progress:0,
     segment_seconds:120
   }).select().single();
   if(error){toast(error.message);return null;}
@@ -848,7 +872,7 @@ function renderCab(){
   $("cabCurrent").textContent=stationName(op?.current_station_id);
   $("cabNext").textContent=stationName(op?.next_station_id);
   $("cabState").textContent=stateLabel(op?.state);
-  $("cabSignal").textContent=op?.signal_state||"進行";
+  $("cabSignal").textContent=({red:"停止",yellow:"注意",green:"進行"})[op?.signal_state]||"停止";
   $("cabProgress").style.width=Math.min(100,Number(op?.progress||0)*100)+"%";
 }
 
@@ -873,8 +897,8 @@ $("departTrain").onclick=async()=>{
     toast("次駅がありません。終点で折り返し操作をしてください。");return;
   }
   const {error}=await sb.from("railway_operations").update({
-    state:"running",throttle:70,brake:0,
-    signal_state:"進行",last_tick_at:new Date().toISOString(),
+    state:"running",throttle:5,brake:0,
+    signal_state:"green",last_tick_at:new Date().toISOString(),
     last_updated_by:session.user.id
   }).eq("id",op.id);
   if(error){toast(error.message);return;}
@@ -888,8 +912,8 @@ $("brakeTrain").onclick=async()=>{
   const op=currentDriverOperation();
   if(!op){toast("運行情報がありません。");return;}
   const {error}=await sb.from("railway_operations").update({
-    state:"stopped",speed_kmh:0,throttle:0,brake:100,
-    signal_state:"停止",last_tick_at:null,
+    state:"stopped",speed_kmh:0,throttle:0,brake:8,
+    signal_state:"red",last_tick_at:null,
     last_updated_by:session.user.id
   }).eq("id",op.id);
   if(error){toast(error.message);return;}
@@ -908,14 +932,14 @@ $("reverseTrain").onclick=async()=>{
   if(currentIndex<0){toast("現在駅を確認できません。");return;}
   const nextIndex=currentIndex===0?1:
     currentIndex===list.length-1?list.length-2:
-    (op.direction==="下り"?currentIndex+1:currentIndex-1);
+    (op.direction==="down"?currentIndex+1:currentIndex-1);
   if(currentIndex===0||currentIndex===list.length-1){
-    const newDirection=op.direction==="下り"?"上り":"下り";
+    const newDirection=op.direction==="down"?"up":"down";
     const nextStation=list[nextIndex];
     const {error}=await sb.from("railway_operations").update({
       next_station_id:nextStation.id,direction:newDirection,
       state:"stopped",progress:0,speed_kmh:0,
-      signal_state:"進行",brake:100,throttle:0,
+      signal_state:"green",brake:8,throttle:0,
       last_updated_by:session.user.id
     }).eq("id",op.id);
     if(error){toast(error.message);return;}
@@ -949,11 +973,23 @@ async function simulationStep(){
       const nextProgress=Math.min(1,
         Number(op.progress||0)+1/Math.max(30,Number(op.segment_seconds||120)));
       if(nextProgress>=1){
+        const routeStationList=stations
+          .filter(s=>s.route_id===op.route_id)
+          .sort((a,b)=>a.station_order-b.station_order);
+        const arrivedIndex=routeStationList.findIndex(s=>s.id===op.next_station_id);
+        const followingIndex=op.direction==="down"
+          ? arrivedIndex+1
+          : arrivedIndex-1;
+        const followingStation=followingIndex>=0&&followingIndex<routeStationList.length
+          ? routeStationList[followingIndex]
+          : null;
+
         const {error}=await sb.from("railway_operations").update({
           current_station_id:op.next_station_id,
-          next_station_id:null,state:"arrived",
-          speed_kmh:0,progress:0,throttle:0,brake:100,
-          signal_state:"停止",last_tick_at:null,
+          next_station_id:followingStation?.id||null,
+          state:"arrived",
+          speed_kmh:0,progress:0,throttle:0,brake:8,
+          signal_state:"red",last_tick_at:null,
           last_updated_by:session.user.id
         }).eq("id",op.id).eq("state","running");
         if(!error){
