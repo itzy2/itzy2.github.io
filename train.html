@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b4e">
+<title>RAILWAY CONTROL | 鉄道運行管理システム</title>
+<style>
+:root {
+  --navy:#102b4e;
+  --blue:#1769aa;
+  --bg:#f3f6fa;
+  --line:#dce4ed;
+  --text:#172b43;
+  --green:#15966b;
+  --red:#d84949;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,"Noto Sans JP",sans-serif;
+}
+header{
+ background:var(--navy);color:white;padding:17px 22px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:19px;font-weight:800;letter-spacing:1px}
+.logo small{display:block;font-size:10px;font-weight:400;color:#b9cce0;margin-top:5px}
+.header-right{font-size:13px;text-align:right}
+nav{
+ background:white;display:flex;gap:5px;padding:9px 15px;
+ overflow-x:auto;border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:10;
+}
+nav button{
+ border:0;background:transparent;padding:11px 15px;
+ color:#52647a;border-radius:7px;white-space:nowrap;
+ cursor:pointer;font-weight:600;
+}
+nav button.active{background:#e9f2fc;color:var(--blue)}
+main{max-width:1250px;margin:auto;padding:22px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:21px;margin:0 0 18px}
+h3{font-size:15px;margin:0 0 13px}
+.muted{color:#7b8999;font-size:12px}
+.grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px;margin-bottom:18px;
+}
+.card{
+ background:white;border:1px solid var(--line);
+ border-radius:11px;padding:17px;
+ min-width:0;
+}
+.stat-label{font-size:12px;color:#78899c}
+.stat-value{font-size:27px;font-weight:800;margin-top:9px}
+.stat-sub{font-size:11px;color:#8391a1;margin-top:5px}
+.panel{background:white;border:1px solid var(--line);
+ border-radius:11px;padding:19px;margin-bottom:17px}
+.panel-head{display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+button,.btn{
+ cursor:pointer;border:0;border-radius:7px;
+ padding:10px 15px;font-weight:600;
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf0f7;color:var(--navy)}
+.danger{background:#fff0f0;color:var(--red)}
+.success{background:#e6f7ef;color:var(--green)}
+input,select,textarea{
+ border:1px solid #d6e0eb;border-radius:7px;
+ padding:10px;background:white;color:var(--text);
+ font:inherit;width:100%;min-width:0;
+}
+label{font-size:12px;color:#697b90;display:block;margin-bottom:6px}
+.field{margin-bottom:13px}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f2f6fa;color:#64778b;text-align:left}
+th,td{padding:12px 10px;border-bottom:1px solid #e8edf2}
+.table-wrap{overflow-x:auto}
+.status{font-size:11px;padding:4px 8px;border-radius:20px;
+ background:#e8f5ee;color:#16845b;white-space:nowrap}
+.status.stop{background:#edf0f4;color:#657489}
+.status.warn{background:#fff3dc;color:#a86c00}
+.route-item{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:12px;border:1px solid var(--line);border-radius:8px;
+ margin-bottom:8px;gap:10px;
+}
+.track{
+ display:flex;align-items:center;gap:0;overflow-x:auto;padding:20px 5px;
+}
+.station{
+ min-width:95px;text-align:center;position:relative;font-size:11px;
+}
+.station:before{
+ content:"";display:block;width:13px;height:13px;
+ background:var(--blue);border:3px solid white;
+ box-shadow:0 0 0 2px var(--blue);
+ border-radius:50%;margin:0 auto 10px;position:relative;z-index:1;
+}
+.station:not(:last-child):after{
+ content:"";height:3px;background:#a9c5e2;
+ position:absolute;left:50%;width:100%;top:5px;
+}
+.train-box{
+ background:#102b4e;color:white;border-radius:11px;padding:20px;
+}
+.train-speed{font-size:38px;font-weight:800}
+.train-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.control-btn{padding:17px 5px;font-size:14px}
+.board{
+ background:#101820;color:#e9f4ff;border-radius:10px;
+ padding:19px;overflow:hidden;
+}
+.board-title{color:#8fb8df;font-size:12px;letter-spacing:2px}
+.board-time{font-size:31px;font-weight:bold;margin:10px 0}
+.board-row{
+ display:grid;grid-template-columns:75px 1fr 100px;
+ gap:10px;padding:13px 5px;border-bottom:1px solid #34414d;
+ align-items:center;font-size:14px;
+}
+.board-row strong{font-size:18px;color:#ffdf65}
+.board-row small{color:#b5c5d5}
+.board-row .destination{text-align:right}
+.empty{padding:25px;text-align:center;color:#8998a9}
+footer{text-align:center;color:#9aa7b5;font-size:11px;padding:25px}
+input[type=range]{padding:0}
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .form-grid{grid-template-columns:1fr 1fr}
+ main{padding:13px}
+}
+@media(max-width:480px){
+ .form-grid{grid-template-columns:1fr}
+ .train-controls{grid-template-columns:repeat(2,1fr)}
+ header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">
+  RAILWAY CONTROL
+  <small>鉄道運行管理・運転シミュレーションシステム</small>
+ </div>
+ <div class="header-right">
+  <div id="clock">--:--:--</div>
+  <div id="operationStatus">運行準備中</div>
+ </div>
+</header>
+
+<nav>
+ <button class="active" data-page="home">運行ホーム</button>
+ <button data-page="timetable">ダイヤ作成</button>
+ <button data-page="drive">列車運転</button>
+ <button data-page="board">駅掲示板</button>
+ <button data-page="routes">路線・駅管理</button>
+ <button data-page="settings">設定</button>
+</nav>
+
+<main>
+
+<!-- 運行ホーム -->
+<section class="page active" id="home">
+ <h2>運行ホーム</h2>
+
+ <div class="grid">
+  <div class="card">
+   <div class="stat-label">登録路線</div>
+   <div class="stat-value" id="statRoutes">0</div>
+   <div class="stat-sub">路線</div>
+  </div>
+  <div class="card">
+   <div class="stat-label">登録駅</div>
+   <div class="stat-value" id="statStations">0</div>
+   <div class="stat-sub">駅</div>
+  </div>
+  <div class="card">
+   <div class="stat-label">登録列車</div>
+   <div class="stat-value" id="statTrains">0</div>
+   <div class="stat-sub">運行ダイヤ</div>
+  </div>
+  <div class="card">
+   <div class="stat-label">運転中</div>
+   <div class="stat-value" id="statRunning">0</div>
+   <div class="stat-sub">列車</div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head">
+   <h3>運行状況</h3>
+   <button class="secondary" onclick="renderHome()">更新</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>列車番号</th><th>路線</th><th>種別</th>
+     <th>現在位置</th><th>状態</th></tr>
+    </thead>
+    <tbody id="operationTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>路線図</h3>
+  <div id="network"></div>
+ </div>
+</section>
+
+<!-- ダイヤ作成 -->
+<section class="page" id="timetable">
+ <h2>自動ダイヤ作成</h2>
+
+ <div class="panel">
+  <h3>ダイヤ生成条件</h3>
+  <div class="form-grid">
+   <div class="field">
+    <label>対象路線</label>
+    <select id="ttRoute"></select>
+   </div>
+   <div class="field">
+    <label>始発時刻</label>
+    <input type="time" id="startTime" value="10:00">
+   </div>
+   <div class="field">
+    <label>運行終了時刻</label>
+    <input type="time" id="endTime" value="22:00">
+   </div>
+   <div class="field">
+    <label>発車間隔（分）</label>
+    <input type="number" id="interval" value="15" min="1" max="120">
+   </div>
+   <div class="field">
+    <label>駅間走行時間（分）</label>
+    <input type="number" id="travelTime" value="2" min="1" max="60">
+   </div>
+   <div class="field">
+    <label>停車時間（分）</label>
+    <input type="number" id="stopTime" value="1" min="0" max="30">
+   </div>
+   <div class="field">
+    <label>折返し時間（分）</label>
+    <input type="number" id="turnTime" value="3" min="1" max="60">
+   </div>
+   <div class="field">
+    <label>列車種別</label>
+    <select id="trainType">
+     <option>区間快速</option>
+     <option>快速</option>
+     <option>特急</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>運転方向</label>
+    <select id="direction">
+     <option value="both">上下線</option>
+     <option value="forward">上り方向</option>
+     <option value="reverse">下り方向</option>
+    </select>
+   </div>
+  </div>
+  <button class="primary" onclick="generateTimetable()">自動でダイヤを作成</button>
+  <button class="secondary" onclick="clearTimetable()">ダイヤ削除</button>
+  <p class="muted">※駅間時間・停車時間・折返し時間を使って計算します。上下線はそれぞれ独立した運行ダイヤとして作成します。</p>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head">
+   <h3>生成された時刻表</h3>
+   <button class="secondary" onclick="printTimetable()">印刷</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>列車番号</th><th>種別</th><th>方向</th>
+     <th>始発</th><th>終着</th><th>発車時刻</th></tr>
+    </thead>
+    <tbody id="timetableRows"></tbody>
+   </table>
+  </div>
+  <p class="muted" id="ttCount">ダイヤ未作成</p>
+ </div>
+
+ <div class="panel">
+  <h3>駅別時刻表</h3>
+  <div class="field">
+   <label>表示する駅</label>
+   <select id="stationTimetable" onchange="renderStationTimetable()"></select>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>列車</th><th>種別</th><th>到着</th><th>発車</th><th>行先</th></tr></thead>
+    <tbody id="stationTimetableRows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- 列車運転 -->
+<section class="page" id="drive">
+ <h2>列車運転シミュレーション</h2>
+
+ <div class="panel">
+  <div class="form-grid">
+   <div class="field">
+    <label>運転する列車</label>
+    <select id="driveTrain" onchange="selectTrain()"></select>
+   </div>
+   <div class="field">
+    <label>運転モード</label>
+    <select id="driveMode">
+     <option value="manual">手動運転</option>
+     <option value="auto">自動運転</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>シミュレーション速度</label>
+    <select id="simSpeed" onchange="setSimSpeed()">
+     <option value="1">1倍速</option>
+     <option value="5">5倍速</option>
+     <option value="10">10倍速</option>
+     <option value="30">30倍速</option>
+     <option value="60">60倍速</option>
+    </select>
+   </div>
+  </div>
+ </div>
+
+ <div class="train-box">
+  <div style="font-size:12px;color:#b8cce0">TRAIN OPERATION</div>
+  <div style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:15px">
+   <div>
+    <div id="driveNumber" style="font-size:17px;font-weight:bold">列車未選択</div>
+    <div id="drivePosition" style="font-size:13px;color:#c4d5e7;margin-top:9px">---</div>
+   </div>
+   <div>
+    <div class="train-speed"><span id="speedDisplay">0</span><span style="font-size:15px"> km/h</span></div>
+    <div style="font-size:11px;color:#b8cce0">現在速度</div>
+   </div>
+  </div>
+  <div style="margin-top:20px;background:#304961;height:8px;border-radius:10px">
+   <div id="speedBar" style="height:8px;width:0;background:#55c8a0;border-radius:10px"></div>
+  </div>
+  <div id="driveMessage" style="margin-top:15px;color:#c6d9eb;font-size:13px">列車を選択してください。</div>
+ </div>
+
+ <div class="panel">
+  <h3>運転操作</h3>
+  <div class="train-controls">
+   <button class="control-btn success" onclick="driveAction('start')">▶ 発車</button>
+   <button class="control-btn secondary" onclick="driveAction('accelerate')">＋ 加速</button>
+   <button class="control-btn secondary" onclick="driveAction('decelerate')">－ 減速</button>
+   <button class="control-btn danger" onclick="driveAction('brake')">■ 停車</button>
+   <button class="control-btn secondary" onclick="driveAction('pause')">Ⅱ 一時停止</button>
+   <button class="control-btn primary" onclick="driveAction('resume')">再開</button>
+  </div>
+  <p class="muted">手動運転では速度を操作できます。停車駅に到着すると自動的に停車します。</p>
+ </div>
+
+ <div class="panel">
+  <h3>車内案内モニター</h3>
+  <div class="board">
+   <div class="board-title">NEXT STATION / 次の停車駅</div>
+   <div class="board-time" id="nextStation">---</div>
+   <div id="insideDestination">行先：---</div>
+   <div style="margin-top:20px;border-top:1px solid #34414d;padding-top:13px">
+    <small>現在の駅・位置</small>
+    <div id="insideCurrent" style="font-size:18px;margin-top:5px">---</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 駅掲示板 -->
+<section class="page" id="board">
+ <h2>駅電光掲示板</h2>
+ <div class="panel">
+  <div class="form-grid">
+   <div class="field">
+    <label>路線</label>
+    <select id="boardRoute" onchange="updateBoardStations()"></select>
+   </div>
+   <div class="field">
+    <label>駅名</label>
+    <select id="boardStation" onchange="renderBoard()"></select>
+   </div>
+   <div class="field">
+    <label>表示行数</label>
+    <select id="boardCount" onchange="renderBoard()">
+     <option value="3">3列</option>
+     <option value="5" selected>5列</option>
+     <option value="8">8列</option>
+     <option value="10">10列</option>
+     <option value="15">15列</option>
+    </select>
+   </div>
+  </div>
+  <button class="primary" onclick="renderBoard()">掲示板を更新</button>
+  <button class="secondary" onclick="printBoard()">掲示板を印刷</button>
+ </div>
+
+ <div class="board" id="stationBoard">
+  <div class="board-title">DEPARTURES / 発車案内</div>
+  <div style="font-size:25px;margin-top:10px" id="boardStationName">駅名</div>
+  <div class="board-time" id="boardClock">--:--</div>
+  <div id="boardRows"></div>
+  <div style="font-size:11px;color:#8da6be;margin-top:15px">RAILWAY CONTROL SYSTEM</div>
+ </div>
+</section>
+
+<!-- 路線管理 -->
+<section class="page" id="routes">
+ <h2>路線・駅管理</h2>
+ <div class="panel">
+  <h3>路線一覧</h3>
+  <div id="routeList"></div>
+ </div>
+ <div class="panel">
+  <h3>新しい路線を追加</h3>
+  <div class="field">
+   <label>路線名</label>
+   <input id="newRouteName" placeholder="例：新幹線">
+  </div>
+  <div class="field">
+   <label>駅名（左から順番に入力・カンマ区切り）</label>
+   <textarea id="newRouteStations" rows="3" placeholder="駅A,駅B,駅C,駅D"></textarea>
+  </div>
+  <button class="primary" onclick="addRoute()">路線を追加</button>
+ </div>
+ <div class="panel">
+  <h3>駅を追加</h3>
+  <div class="field">
+   <label>対象路線</label>
+   <select id="editRoute"></select>
+  </div>
+  <div class="field">
+   <label>追加する駅名</label>
+   <input id="newStation" placeholder="駅名">
+  </div>
+  <div class="field">
+   <label>追加位置（何番目の駅の後ろか）</label>
+   <input type="number" id="stationPosition" min="0" value="1">
+  </div>
+  <button class="primary" onclick="addStation()">駅を追加</button>
+ </div>
+</section>
+
+<!-- 設定 -->
+<section class="page" id="settings">
+ <h2>システム設定</h2>
+ <div class="panel">
+  <h3>シミュレーション設定</h3>
+  <div class="field">
+   <label>初期シミュレーション時刻</label>
+   <input type="time" id="initialClock" value="10:00">
+  </div>
+  <button class="primary" onclick="resetClock()">時刻を設定</button>
+  <button class="secondary" onclick="toggleClock()">時計を開始・停止</button>
+  <p class="muted">シミュレーション時計は実際の時計とは別に管理されます。</p>
+ </div>
+ <div class="panel">
+  <h3>データ管理</h3>
+  <button class="secondary" onclick="exportData()">設定をバックアップ</button>
+  <button class="secondary" onclick="document.getElementById('importFile').click()">バックアップを復元</button>
+  <input type="file" id="importFile" accept=".json" hidden onchange="importData(event)">
+  <button class="danger" onclick="resetAll()">全データを初期化</button>
+  <p class="muted">初期化すると登録路線・時刻表・設定が消去されます。</p>
+ </div>
+ <div class="panel">
+  <h3>システム情報</h3>
+  <p>RAILWAY CONTROL</p>
+  <p class="muted">鉄道運行管理・運転シミュレーションシステム</p>
+  <p class="muted">Version 1.0.0</p>
+ </div>
+</section>
+
+</main>
+
+<footer>RAILWAY CONTROL SYSTEM</footer>
+
+<script>
+const STORAGE_KEY = "railway_control_v1";
+
+const defaultData = {
+ routes:[
+  {id:"central",name:"中央本線",
+   stations:["玄関","北玄関","納戸ゲートウェイ","リビング（2番線）","テレビ前","台所"]},
+  {id:"shirasawa",name:"白沢線",
+   stations:["白沢","パワードーム前","北玄関","廊下","白坂"]},
+  {id:"living",name:"リビング線",
+   stations:["白坂","錆","納戸","リビング（1番線）"]},
+  {id:"kitchen",name:"キッチン線",
+   stations:["リビング（2番線）","キッチン","台所（2番線）"]}
+ ],
+ trains:[],
+ clock:600,
+ clockRunning:true,
+ speed:1,
+ serial:1
+};
+
+let data = loadData();
+let simTimer = null;
+let currentTrain = null;
+
+function loadData(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(parsed.routes && parsed.trains) return parsed;
+  }
+ }catch(e){}
+ return structuredClone(defaultData);
+}
+
+function save(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function timeText(value){
+ value=((value%1440)+1440)%1440;
+ return String(Math.floor(value/60)).padStart(2,"0")+":"+
+        String(value%60).padStart(2,"0");
+}
+function parseTime(v){
+ const [h,m]=v.split(":").map(Number);
+ return h*60+m;
+}
+function route(id){return data.routes.find(r=>r.id===id)}
+function getTrain(id){return data.trains.find(t=>t.id===id)}
+
+function stationTimes(train){
+ const r=route(train.routeId);
+ if(!r)return [];
+ const stations=train.direction==="下り"
+  ? [...r.stations].reverse():[...r.stations];
+ return stations.map((name,i)=>({
+  name,
+  arrival:train.departure+i*(train.travel+train.stop),
+  departure:train.departure+i*(train.travel+train.stop)+
+    (i===stations.length-1?0:train.stop)
+ }));
+}
+
+function initialize(){
+ document.querySelectorAll("nav button").forEach(btn=>{
+  btn.onclick=()=>showPage(btn.dataset.page);
+ });
+ updateSelects();
+ renderAll();
+ startTimer();
+}
+
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelector(`[data-page="${page}"]`).classList.add("active");
+ renderAll();
+}
+
+function updateSelects(){
+ const options=data.routes.map(r=>
+  `<option value="${r.id}">${escapeHTML(r.name)}</option>`).join("");
+ ["ttRoute","boardRoute","editRoute"].forEach(id=>{
+  const el=document.getElementById(id);
+  const old=el.value;
+  el.innerHTML=options;
+  if(route(old))el.value=old;
+ });
+ updateBoardStations();
+ updateStationSelect();
+ updateDriveSelect();
+}
+
+function updateBoardStations(){
+ const r=route(document.getElementById("boardRoute").value);
+ const el=document.getElementById("boardStation");
+ el.innerHTML=r?r.stations.map(s=>`<option>${escapeHTML(s)}</option>`).join(""):"";
+ renderBoard();
+}
+
+function updateStationSelect(){
+ const el=document.getElementById("stationTimetable");
+ const old=el.value;
+ el.innerHTML=data.routes.flatMap(r=>r.stations.map(s=>
+  `<option value="${escapeHTML(r.id+"|"+s)}">${escapeHTML(r.name)} / ${escapeHTML(s)}</option>`
+ )).join("");
+ if([...el.options].some(o=>o.value===old))el.value=old;
+}
+
+function updateDriveSelect(){
+ const el=document.getElementById("driveTrain");
+ const old=el.value;
+ el.innerHTML=data.trains.map(t=>
+  `<option value="${t.id}">${escapeHTML(t.number)} / ${escapeHTML(route(t.routeId)?.name||"")}</option>`
+ ).join("");
+ if(getTrain(old))el.value=old;
+ if(!getTrain(el.value))currentTrain=null;
+}
+
+function generateTimetable(){
+ const r=route(document.getElementById("ttRoute").value);
+ if(!r || r.stations.length<2)return alert("駅が2つ以上必要です。");
+
+ const start=parseTime(document.getElementById("startTime").value);
+ const end=parseTime(document.getElementById("endTime").value);
+ const interval=Number(document.getElementById("interval").value);
+ const travel=Number(document.getElementById("travelTime").value);
+ const stop=Number(document.getElementById("stopTime").value);
+ const turn=Number(document.getElementById("turnTime").value);
+ const type=document.getElementById("trainType").value;
+ const direction=document.getElementById("direction").value;
+
+ if(end<=start || interval<1 || travel<1 || stop<0 || turn<1){
+  return alert("設定値を確認してください。");
+ }
+
+ data.trains=data.trains.filter(t=>t.routeId!==r.id);
+
+ let number=1;
+ const dirs=direction==="both"?["上り","下り"]:[direction==="forward"?"上り":"下り"];
+
+ dirs.forEach(dir=>{
+  for(let dep=start;dep<=end;dep+=interval){
+   const t={
+    id:"train_"+Date.now()+"_"+(data.serial++),
+    number:r.id.toUpperCase().slice(0,2)+String(number++).padStart(3,"0"),
+    routeId:r.id,
+    type,
+    direction:dir,
+    departure:dep,
+    travel,stop,turn,
+    speed:0,
+    position:0,
+    progress:0,
+    state:"待機",
+    paused:false,
+    tripStart:dep,
+    tripEnd:dep+(r.stations.length-1)*(travel+stop),
+    stationIndex:0
+   };
+   data.trains.push(t);
+  }
+ });
+
+ save();
+ updateSelects();
+ renderAll();
+ alert("ダイヤを作成しました。");
+}
+
+function clearTimetable(){
+ const id=document.getElementById("ttRoute").value;
+ if(!confirm("この路線のダイヤを削除しますか？"))return;
+ data.trains=data.trains.filter(t=>t.routeId!==id);
+ save();updateSelects();renderAll();
+}
+
+function renderTimetable(){
+ const rows=document.getElementById("timetableRows");
+ rows.innerHTML=data.trains.map(t=>`
+  <tr>
+   <td>${escapeHTML(t.number)}</td>
+   <td>${escapeHTML(t.type)}</td>
+   <td>${t.direction}</td>
+   <td>${escapeHTML(route(t.routeId)?.stations[0]||"")}</td>
+   <td>${escapeHTML(route(t.routeId)?.stations.slice(-1)[0]||"")}</td>
+   <td>${timeText(t.departure)}</td>
+  </tr>`).join("");
+ document.getElementById("ttCount").textContent=
+  "登録列車："+data.trains.length+"本";
+ renderStationTimetable();
+}
+
+function renderStationTimetable(){
+ const key=document.getElementById("stationTimetable").value;
+ const [rid,s]=key.split("|");
+ const r=route(rid);
+ const tbody=document.getElementById("stationTimetableRows");
+ if(!r){tbody.innerHTML="";return;}
+
+ let rows=[];
+ data.trains.forEach(t=>{
+  if(t.routeId!==rid)return;
+  const list=stationTimes(t);
+  const item=list.find(x=>x.name===s);
+  if(item)rows.push({t,item});
+ });
+ rows.sort((a,b)=>a.item.arrival-b.item.arrival);
+ tbody.innerHTML=rows.map(({t,item})=>`
+  <tr><td>${escapeHTML(t.number)}</td>
+  <td>${escapeHTML(t.type)}</td>
+  <td>${timeText(item.arrival)}</td>
+  <td>${timeText(item.departure)}</td>
+  <td>${escapeHTML(t.direction==="上り"?r.stations.at(-1):r.stations[0])}</td></tr>
+ `).join("")||'<tr><td colspan="5" class="empty">時刻表がありません</td></tr>';
+}
+
+function printTimetable(){
+ window.print();
+}
+
+function selectTrain(){
+ currentTrain=getTrain(document.getElementById("driveTrain").value);
+ renderDrive();
+}
+
+function driveAction(action){
+ if(!currentTrain){
+  alert("運転する列車を選択してください。");return;
+ }
+ const t=currentTrain;
+ if(action==="start" || action==="resume"){
+  if(t.state==="到着")return;
+  t.paused=false;t.state="運転中";
+  if(t.position===0)t.tripStart=data.clock;
+ }
+ if(action==="pause"){t.paused=true;t.state="一時停止";}
+ if(action==="accelerate"){
+  t.speed=Math.min(120,t.speed+10);
+  if(t.speed>0)t.state="運転中";
+ }
+ if(action==="decelerate"){
+  t.speed=Math.max(0,t.speed-10);
+  if(t.speed===0)t.state="停車";
+ }
+ if(action==="brake"){
+  t.speed=0;t.state="停車";
+ }
+ save();renderDrive();renderHome();
+}
+
+function setSimSpeed(){
+ data.speed=Number(document.getElementById("simSpeed").value);
+ save();
+}
+
+function advanceTrain(t,seconds){
+ if(t.state!=="運転中"||t.paused)return;
+ const r=route(t.routeId);
+ if(!r)return;
+ const list=stationTimes(t);
+ if(t.position>=list.length-1){
+  t.state="到着";t.speed=0;return;
+ }
+ const target=list[t.position+1];
+ const distance=(target.arrival-data.clock+1440)%1440;
+ const remaining=Math.max(0,distance*60-t.progress);
+ if(t.speed===0)t.speed=30;
+ const move=t.speed/3.6*seconds;
+ if(move>=remaining*0.5 || remaining<=0){
+  t.position++;
+  t.progress=0;t.speed=0;t.state="停車";
+  t.stationIndex=t.position;
+  if(t.position>=list.length-1)t.state="到着";
+ }else{
+  t.progress+=move;
+ }
+}
+
+function renderDrive(){
+ const t=currentTrain;
+ if(!t){
+  document.getElementById("driveNumber").textContent="列車未選択";
+  document.getElementById("drivePosition").textContent="---";
+  return;
+ }
+ const r=route(t.routeId);
+ const list=stationTimes(t);
+ const current=list[t.position];
+ const next=list[Math.min(t.position+1,list.length-1)];
+ document.getElementById("driveNumber").textContent=
+  t.number+" / "+t.type;
+ document.getElementById("drivePosition").textContent=
+  r.name+" ・ "+current.name+" → "+next.name;
+ document.getElementById("speedDisplay").textContent=t.speed;
+ document.getElementById("speedBar").style.width=(t.speed/120*100)+"%";
+ document.getElementById("driveMessage").textContent=
+  "運行状態："+t.state+" / "+t.direction;
+ document.getElementById("nextStation").textContent=
+  t.position>=list.length-1?"終点到着":next.name;
+ document.getElementById("insideDestination").textContent=
+  "行先："+list.at(-1).name;
+ document.getElementById("insideCurrent").textContent=current.name;
+}
+
+function renderBoard(){
+ const rid=document.getElementById("boardRoute").value;
+ const r=route(rid);
+ if(!r)return;
+ const s=document.getElementById("boardStation").value;
+ document.getElementById("boardStationName").textContent=s+"駅";
+ document.getElementById("boardClock").textContent=timeText(data.clock);
+ const count=Number(document.getElementById("boardCount").value);
+ let arrivals=[];
+ data.trains.forEach(t=>{
+  if(t.routeId!==rid)return;
+  const list=stationTimes(t);
+  const item=list.find(x=>x.name===s);
+  if(!item)return;
+  const diff=((item.departure-data.clock)%1440+1440)%1440;
+  if(diff>720)return;
+  const current=getTrain(t.id);
+  let status=diff===0?"発車時刻":diff<=2?"まもなく":"予定";
+  if(current.state==="運転中" && current.position<list.findIndex(x=>x.name===s))
+   status="接近";
+  if(current.position===list.findIndex(x=>x.name===s) && current.state==="停車")
+   status="停車中";
+  arrivals.push({t,item,diff,status});
+ });
+ arrivals.sort((a,b)=>a.diff-b.diff);
+ document.getElementById("boardRows").innerHTML=
+ arrivals.slice(0,count).map(x=>`
+  <div class="board-row">
+   <strong>${timeText(x.item.departure)}</strong>
+   <div>${escapeHTML(x.t.type)}<br><small>${escapeHTML(x.t.number)}</small></div>
+   <div class="destination">${escapeHTML(x.t.direction==="上り"?r.stations.at(-1):r.stations[0])}<br>
+   <small>${x.status}</small></div>
+  </div>`).join("")||
+  '<div class="empty" style="color:#b5c5d5">現在、表示する列車はありません。</div>';
+}
+
+function renderHome(){
+ document.getElementById("statRoutes").textContent=data.routes.length;
+ document.getElementById("statStations").textContent=
+  data.routes.reduce((a,r)=>a+r.stations.length,0);
+ document.getElementById("statTrains").textContent=data.trains.length;
+ document.getElementById("statRunning").textContent=
+  data.trains.filter(t=>t.state==="運転中").length;
+ document.getElementById("operationStatus").textContent=
+  data.clockRunning?"シミュレーション運行中":"時計停止中";
+ document.getElementById("operationTable").innerHTML=
+ data.trains.map(t=>{
+  const r=route(t.routeId);
+  return `<tr><td>${escapeHTML(t.number)}</td>
+  <td>${escapeHTML(r?.name||"")}</td>
+  <td>${escapeHTML(t.type)}</td>
+  <td>${escapeHTML(r?.stations[t.position]||"")}</td>
+  <td><span class="status ${t.state==="運転中"?"":"stop"}">${t.state}</span></td></tr>`;
+ }).join("")||'<tr><td colspan="5" class="empty">ダイヤがありません</td></tr>';
+
+ document.getElementById("network").innerHTML=data.routes.map(r=>`
+  <div class="panel" style="margin:8px 0;padding:12px">
+   <strong>${escapeHTML(r.name)}</strong>
+   <div class="track">${r.stations.map(s=>`
+    <div class="station">${escapeHTML(s)}</div>`).join("")}</div>
+  </div>`).join("");
+}
+
+function renderRoutes(){
+ document.getElementById("routeList").innerHTML=data.routes.map(r=>`
+  <div class="route-item">
+   <div><strong>${escapeHTML(r.name)}</strong>
+   <div class="muted">${r.stations.length}駅：${r.stations.map(escapeHTML).join(" → ")}</div></div>
+   <button class="danger" onclick="deleteRoute('${r.id}')">削除</button>
+  </div>`).join("");
+}
+
+function addRoute(){
+ const name=document.getElementById("newRouteName").value.trim();
+ const stations=document.getElementById("newRouteStations").value
+  .split(/[、,，\n]/).map(s=>s.trim()).filter(Boolean);
+ if(!name||stations.length<2)return alert("路線名と2駅以上を入力してください。");
+ const id="route_"+Date.now();
+ data.routes.push({id,name,stations});
+ save();updateSelects();renderAll();
+ document.getElementById("newRouteName").value="";
+ document.getElementById("newRouteStations").value="";
+}
+
+function deleteRoute(id){
+ if(!confirm("この路線と関連ダイヤを削除しますか？"))return;
+ data.routes=data.routes.filter(r=>r.id!==id);
+ data.trains=data.trains.filter(t=>t.routeId!==id);
+ if(currentTrain?.routeId===id)currentTrain=null;
+ save();updateSelects();renderAll();
+}
+
+function addStation(){
+ const r=route(document.getElementById("editRoute").value);
+ const name=document.getElementById("newStation").value.trim();
+ const pos=Number(document.getElementById("stationPosition").value);
+ if(!r||!name)return alert("駅名を入力してください。");
+ r.stations.splice(Math.max(0,Math.min(r.stations.length,pos)),0,name);
+ save();updateSelects();renderAll();
+ document.getElementById("newStation").value="";
+ alert("駅を追加しました。ダイヤを再生成してください。");
+}
+
+function resetClock(){
+ data.clock=parseTime(document.getElementById("initialClock").value);
+ save();renderAll();
+}
+
+function toggleClock(){
+ data.clockRunning=!data.clockRunning;
+ save();renderAll();
+}
+
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="railway-backup.json";a.click();
+ URL.revokeObjectURL(url);
+}
+
+function importData(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   if(!Array.isArray(d.routes)||!Array.isArray(d.trains))throw Error();
+   data=d;save();updateSelects();renderAll();
+   alert("復元しました。");
+  }catch(e){alert("バックアップファイルが正しくありません。");}
+ };
+ reader.readAsText(file);
+}
+
+function resetAll(){
+ if(!confirm("全データを初期化しますか？"))return;
+ data=structuredClone(defaultData);
+ currentTrain=null;
+ save();updateSelects();renderAll();
+}
+
+function printBoard(){
+ const content=document.getElementById("stationBoard").outerHTML;
+ const w=window.open("","_blank");
+ if(!w)return;
+ w.document.write(`<html><head><title>駅掲示板</title>
+ <style>body{padding:30px;font-family:Arial}
+ .board{background:#101820;color:white;padding:25px}
+ .board-row{display:grid;grid-template-columns:100px 1fr 150px;padding:15px;border-bottom:1px solid #555}
+ .board-title,small{color:#b5c5d5}</style></head>
+ <body>${content}</body></html>`);
+ w.document.close();w.print();
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function renderAll(){
+ renderHome();
+ renderTimetable();
+ renderDrive();
+ renderBoard();
+ renderRoutes();
+}
+
+function startTimer(){
+ if(simTimer)clearInterval(simTimer);
+ simTimer=setInterval(()=>{
+  if(data.clockRunning){
+   data.clock=(data.clock+data.speed)%1440;
+   data.trains.forEach(t=>{
+    if(t.state==="運転中")advanceTrain(t,data.speed);
+   });
+  }
+  document.getElementById("clock").textContent=timeText(data.clock);
+  document.getElementById("boardClock").textContent=timeText(data.clock);
+  renderBoard();
+  renderHome();
+  renderDrive();
+ },1000);
+}
+
+initialize();
+</script>
+</body>
+</html>
