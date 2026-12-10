@@ -15,7 +15,7 @@
 <section class="page active" id="dashboard"><h1>鉄道システム概要</h1><p class="sub">登録路線・駅・時刻表の状況を確認できます。運転操作機能はありません。</p><div class="grid"><div class="card"><div class="metric-label">登録路線</div><div class="metric" id="metricRoutes">0</div></div><div class="card"><div class="metric-label">登録駅</div><div class="metric" id="metricStations">0</div></div><div class="card"><div class="metric-label">時刻表本数</div><div class="metric" id="metricSchedules">0</div></div></div><div class="panel"><h2>路線別設定状況</h2><div class="table-wrap"><table><thead><tr><th>路線</th><th>駅数</th><th>上り終点</th><th>下り終点</th><th>時刻表</th></tr></thead><tbody id="dashboardRows"></tbody></table></div></div><div class="notice">終点は「路線・駅・終点設定」から管理者が設定します。設定した2駅を結ぶ駅順に沿って、時刻表と電光掲示板を作成します。</div></section>
 <section class="page" id="board"><h1>駅電光掲示板</h1><p class="sub">選択した駅に停車する列車と、その列車の全停車駅を表示します。</p><div class="panel"><div class="form"><select id="boardRoute"></select><select id="boardStation"></select><button id="refreshBoard">更新</button></div><div class="board"><div class="board-title" id="boardHeading">駅　発車案内 / DEPARTURES</div><div id="boardRows"></div></div></div></section>
 <section class="page" id="timetable"><h1>時刻表管理</h1><p class="sub">管理者が上下の終点・運行時間を設定して時刻表を自動作成できます。</p><div class="panel"><h2>自動時刻表作成・時間設定</h2><div class="notice">駅の終点設定が必要です。上り終点・下り終点の間にある駅を駅順で結びます。終点を変更した場合、以前の時刻表は自動変更されません。必ず「時刻表を自動作成」で再作成してください。再作成前の古い時刻表は電光掲示板に表示しません。</div><div class="form"><select id="scheduleRoute"></select><label>運行開始 <input id="serviceStart" type="time" value="06:00"></label><label>運行終了 <input id="serviceEnd" type="time" value="22:00"></label><label>駅間走行（分） <input id="segmentMinutes" type="number" min="1" max="60" value="2" style="width:90px"></label><label>途中駅停車（分） <input id="dwellMinutes" type="number" min="0" max="30" value="1" style="width:90px"></label><label>終点折返し（分） <input id="turnbackMinutes" type="number" min="0" max="60" value="2" style="width:90px"></label><button class="admin-only" id="generateSchedule">時刻表を自動作成</button></div><p class="sub">発車時刻を個別に変更すると、その列車の全停車駅の時刻も同じ分だけ変更します。</p></div><div class="panel"><div class="spread"><h2>時刻表一覧</h2><button class="secondary" id="reloadSchedules">再読み込み</button></div><div class="stats" id="scheduleSummary"></div><div class="table-wrap"><table class="schedule-table"><thead><tr><th>No.</th><th>発車</th><th>列車番号</th><th>方向</th><th>始発駅</th><th>行先</th><th>終着駅</th><th>到着</th><th>停車駅</th><th>時刻変更</th></tr></thead><tbody id="scheduleRows"></tbody></table></div></div></section>
-<section class="page" id="routes"><h1>路線・駅・終点設定</h1><div class="panel admin-only"><h2>路線を追加</h2><div class="form"><input id="routeCode" placeholder="路線コード 例 R01"><input id="routeName" placeholder="路線名"><input id="routeColor" type="color" value="#2563eb" style="max-width:65px"><button id="addRoute">路線を登録</button></div></div><div class="panel"><h2>登録路線</h2><div class="table-wrap"><table><thead><tr><th>コード</th><th>路線名</th><th>駅数</th><th>操作</th></tr></thead><tbody id="routeRows"></tbody></table></div></div><div class="panel"><h2>駅を追加</h2><div class="form admin-only"><select id="stationRoute"></select><input id="stationCode" placeholder="駅コード"><input id="stationName" placeholder="駅名"><input id="stationOrder" type="number" min="1" placeholder="駅順"><label><input id="stationTransfer" type="checkbox"> 乗換駅</label><button id="addStation">駅を登録</button></div><p class="sub">駅を登録したあと、下の一覧で各駅を「途中駅・上り終点・下り終点」に設定してください。1路線に上り終点1駅、下り終点1駅が必要です。</p><div class="table-wrap"><table><thead><tr><th>路線</th><th>駅順</th><th>駅名</th><th>駅コード</th><th>終点設定</th><th>設定保存</th><th>操作</th></tr></thead><tbody id="stationRows"></tbody></table></div></div></section>
+<section class="page" id="routes"><h1>路線・駅・終点設定</h1><div class="panel admin-only"><h2>路線を追加</h2><div class="form"><input id="routeCode" placeholder="路線コード 例 R01"><input id="routeName" placeholder="路線名"><input id="routeColor" type="color" value="#2563eb" style="max-width:65px"><button id="addRoute">路線を登録</button></div></div><div class="panel"><h2>登録路線</h2><div class="table-wrap"><table><thead><tr><th>コード</th><th>路線名</th><th>駅数</th><th>操作</th></tr></thead><tbody id="routeRows"></tbody></table></div></div><div class="panel admin-only"><div class="spread"><div><h2>標準終点の一括設定</h2><p class="sub">中央線・キッチン線・納戸線・沢坂線の標準終点を設定します。実行後も駅一覧から自由に変更できます。</p></div><button class="secondary" id="applyDefaultTerminals">標準終点を設定</button></div></div><div class="panel"><h2>駅を追加</h2><div class="form admin-only"><select id="stationRoute"></select><input id="stationCode" placeholder="駅コード"><input id="stationName" placeholder="駅名"><input id="stationOrder" type="number" min="1" placeholder="駅順"><label><input id="stationTransfer" type="checkbox"> 乗換駅</label><button id="addStation">駅を登録</button></div><p class="sub">初期設定：中央線＝玄関・台所／キッチン線＝納戸ゲートウェイ・台所／納戸線＝白坂・リビング／沢坂線＝白沢・白坂。初期設定後も、下の一覧で各駅の終点を自由に変更できます。上り終点・下り終点は各1駅です。</p><div class="table-wrap"><table><thead><tr><th>路線</th><th>駅順</th><th>駅名</th><th>駅コード</th><th>終点設定</th><th>設定保存</th><th>操作</th></tr></thead><tbody id="stationRows"></tbody></table></div></div></section>
 <section class="page" id="trains"><h1>車両管理</h1><div class="panel admin-only"><h2>車両を登録</h2><div class="form"><select id="trainRoute"></select><input id="trainCode" placeholder="車両番号"><input id="trainName" placeholder="車両名"><select id="trainType"><option>普通</option><option>快速</option><option>急行</option><option>特急</option></select><input id="trainCars" type="number" min="1" value="1" placeholder="両数"><input id="trainSpeed" type="number" min="1" value="60" placeholder="最高速度"><button id="addTrain">車両を登録</button></div></div><div class="panel"><h2>車両一覧</h2><div class="table-wrap"><table><thead><tr><th>路線</th><th>番号</th><th>車両名</th><th>種別</th><th>両数</th><th>最高速度</th><th>状態</th></tr></thead><tbody id="trainRows"></tbody></table></div></div></section>
 </main><footer>RAILWAY CONTROL SYSTEM</footer><div id="toast"></div>
 <script>
@@ -36,6 +36,13 @@ async function logout(){await sb.auth.signOut();session=null;isAdmin=false;updat
 async function checkAdmin(){isAdmin=false;if(session){const {data,error}=await sb.from("railway_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();isAdmin=!error&&!!data}updateAuthUI()}
 function updateAuthUI(){$("loginButton").textContent=session?"ログアウト":"管理者ログイン";document.querySelectorAll(".admin-only").forEach(e=>e.style.display=isAdmin?(e.tagName==="BUTTON"?"inline-block":(e.classList.contains("form")?"flex":"block")):"none");renderSchedules();renderStations()}
 async function loadAll(){if(!sb)return;try{const names=[sb.from("railway_routes").select("*").order("route_code"),sb.from("railway_stations").select("*").order("station_order"),sb.from("railway_trains").select("*").order("train_code"),sb.from("railway_schedules").select("*").eq("is_active",true).order("departure_time")];const rs=await Promise.all(names);for(const r of rs)if(r.error)throw r.error;[routes,stations,trains,schedules]=rs.map(r=>r.data||[]);await loadScheduleStops();fillSelectors();renderAll();setConnection("● 接続中")}catch(e){console.error(e);setConnection("接続エラー");toast("読み込みエラー："+e.message)}}
+
+const DEFAULT_TERMINAL_PAIRS=[
+  {route:"中央線",up:"玄関",down:"台所"},
+  {route:"キッチン線",up:"納戸ゲートウェイ",down:"台所"},
+  {route:"納戸線",up:"白坂",down:"リビング"},
+  {route:"沢坂線",up:"白沢",down:"白坂"}
+];
 async function loadScheduleStops(){if(!sb)return;const {data,error}=await sb.from("railway_schedule_stops").select("*").order("stop_order");if(error){console.error(error);toast("停車駅読み込みエラー："+error.message);return}scheduleStopsCache={};(data||[]).forEach(x=>(scheduleStopsCache[x.schedule_id]??=[]).push(x))}
 function fillSelect(id,items,label){const e=$(id),old=e.value;e.innerHTML=`<option value="">${esc(label)}</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.route_name)}</option>`).join("");if(items.some(x=>x.id===old))e.value=old}
 function fillSelectors(){["boardRoute","scheduleRoute","stationRoute","trainRoute"].forEach(id=>fillSelect(id,routes,"路線を選択"));updateBoardStations()}
@@ -49,18 +56,53 @@ function renderStations(){$("stationRows").innerHTML=stations.map(s=>`<tr><td>${
 $("addRoute").onclick=async()=>{if(!requireAdmin())return;const route_code=$("routeCode").value.trim(),route_name=$("routeName").value.trim(),color=$("routeColor").value;if(!route_code||!route_name){toast("路線コードと路線名を入力してください");return}const {error}=await sb.from("railway_routes").insert({route_code,route_name,color});if(error){toast(error.message);return}$("routeCode").value="";$("routeName").value="";await loadAll();toast("路線を登録しました")};
 $("routeRows").addEventListener("click",async e=>{const id=e.target.dataset.delRoute;if(!id||!requireAdmin())return;if(!confirm("この路線を削除しますか？"))return;const {error}=await sb.from("railway_routes").delete().eq("id",id);if(error){toast(error.message);return}await loadAll();toast("路線を削除しました")});
 $("addStation").onclick=async()=>{if(!requireAdmin())return;const route_id=$("stationRoute").value,station_code=$("stationCode").value.trim(),station_name=$("stationName").value.trim(),station_order=Number($("stationOrder").value),is_transfer=$("stationTransfer").checked;if(!route_id||!station_code||!station_name||!Number.isInteger(station_order)||station_order<1){toast("路線・駅コード・駅名・駅順を正しく入力してください");return}const {error}=await sb.from("railway_stations").insert({route_id,station_code,station_name,station_order,dwell_minutes:1,is_transfer,terminal_direction:"なし"});if(error){toast(error.message);return}$("stationCode").value=$("stationName").value=$("stationOrder").value="";$("stationTransfer").checked=false;await loadAll();toast("駅を登録しました")};
-$("stationRows").addEventListener("click",async e=>{const sid=e.target.dataset.saveTerminal;if(sid){if(!requireAdmin())return;const sel=document.querySelector(`[data-terminal-select="${CSS.escape(sid)}"]`);const value=sel?.value;const station=stations.find(x=>x.id===sid);if(!station||!value)return;
-  // まず対象駅の古い方向設定を解除し、同一路線の同じ方向の終点を解除してから登録する
-  const own=await sb.from("railway_stations").update({terminal_direction:"なし"}).eq("id",sid);
-  if(own.error){toast("駅の既存終点解除エラー："+own.error.message);return}
-  if(value!=="なし"){
-    const clear=await sb.from("railway_stations").update({terminal_direction:"なし"}).eq("route_id",station.route_id).eq("terminal_direction",value);
-    if(clear.error){toast("既存終点の解除エラー："+clear.error.message);return}
-    const set=await sb.from("railway_stations").update({terminal_direction:value}).eq("id",sid);
-    if(set.error){toast("終点設定エラー："+set.error.message);return}
+$("applyDefaultTerminals").onclick=async()=>{
+  if(!requireAdmin())return;
+  const targets=DEFAULT_TERMINAL_PAIRS.map(d=>({def:d,route:routes.find(r=>String(r.route_name||"").includes(d.route))}));
+  if(targets.some(x=>!x.route)){toast("4路線（中央線・キッチン線・納戸線・沢坂線）をすべて登録してください。");return;}
+  const assignments=[];
+  for(const x of targets){
+    const list=stations.filter(s=>String(s.route_id)===String(x.route.id));
+    const up=list.find(s=>String(s.station_name).trim()===x.def.up);
+    const down=list.find(s=>String(s.station_name).trim()===x.def.down);
+    if(!up||!down||String(up.id)===String(down.id)){toast(`${x.def.route}：駅「${x.def.up}」「${x.def.down}」が見つかりません。駅名を確認してください。`);return;}
+    assignments.push({id:up.id,value:"上り終点"},{id:down.id,value:"下り終点"});
   }
-  await loadAll();toast("終点設定を保存しました。既存時刻表は再作成してください。");return
-}const del=e.target.dataset.delStation;if(del&&requireAdmin()){if(!confirm("この駅を削除しますか？関連する停車駅データがある場合は先に時刻表を削除してください。"))return;const {error}=await sb.from("railway_stations").delete().eq("id",del);if(error){toast(error.message);return}await loadAll();toast("駅を削除しました")}});
+  if(!confirm("標準終点を4路線に一括設定します。現在の4路線の終点設定は置き換わります。よろしいですか？"))return;
+  for(const x of targets){const r=await sb.from("railway_stations").update({terminal_direction:"なし"}).eq("route_id",x.route.id);if(r.error){toast("既存終点の解除エラー："+r.error.message);return;}}
+  for(const a of assignments){const r=await sb.from("railway_stations").update({terminal_direction:a.value}).eq("id",a.id);if(r.error){toast("標準終点の保存エラー："+r.error.message);return;}}
+  await loadAll();toast("標準終点を設定しました。駅一覧からいつでも変更できます。");
+};
+
+$("stationRows").addEventListener("click",async e=>{
+  const sid=e.target.dataset.saveTerminal;
+  if(sid){
+    if(!requireAdmin())return;
+    const sel=document.querySelector(`[data-terminal-select="${CSS.escape(sid)}"]`);
+    const value=sel?.value;
+    const station=stations.find(x=>String(x.id)===String(sid));
+    if(!station||!value)return;
+    // 同一路線の同じ方向は必ず1駅だけ。更新対象の駅自身の旧設定も解除してから保存。
+    const clear=await sb.from("railway_stations").update({terminal_direction:"なし"}).eq("route_id",station.route_id).eq("terminal_direction",value);
+    if(clear.error){toast("既存終点の解除エラー："+clear.error.message);return;}
+    const own=await sb.from("railway_stations").update({terminal_direction:"なし"}).eq("id",sid);
+    if(own.error){toast("駅設定の解除エラー："+own.error.message);return;}
+    if(value!=="なし"){
+      const set=await sb.from("railway_stations").update({terminal_direction:value}).eq("id",sid);
+      if(set.error){toast("終点設定エラー："+set.error.message);return;}
+    }
+    await loadAll();
+    toast(value==="なし"?"途中駅に変更しました":"終点を変更しました。時刻表は新しい終点で再作成してください。");
+    return;
+  }
+  const del=e.target.dataset.delStation;
+  if(del&&requireAdmin()){
+    if(!confirm("この駅を削除しますか？関連する停車駅データがある場合は先に時刻表を削除してください。"))return;
+    const {error}=await sb.from("railway_stations").delete().eq("id",del);
+    if(error){toast(error.message);return;}
+    await loadAll();toast("駅を削除しました");
+  }
+});
 function renderTrains(){$("trainRows").innerHTML=trains.map(t=>`<tr><td>${esc(routeName(t.route_id))}</td><td>${esc(t.train_code)}</td><td>${esc(t.train_name)}</td><td>${esc(t.train_type)}</td><td>${t.car_count}両</td><td>${t.max_speed_kmh}km/h</td><td>${t.is_active?'<span class="badge green">稼働</span>':'停止'}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">車両が登録されていません。</td></tr>'}
 $("addTrain").onclick=async()=>{if(!requireAdmin())return;const route_id=$("trainRoute").value,train_code=$("trainCode").value.trim(),train_name=$("trainName").value.trim(),train_type=$("trainType").value,car_count=Number($("trainCars").value),max_speed_kmh=Number($("trainSpeed").value);if(!route_id||!train_code||!train_name||car_count<1||max_speed_kmh<1){toast("車両情報を入力してください");return}if(trainForRoute(route_id)){toast("この路線には稼働車両が登録済みです");return}const {error}=await sb.from("railway_trains").insert({route_id,train_code,train_name,train_type,car_count,max_speed_kmh,capacity:100,is_active:true});if(error){toast(error.message);return}await loadAll();toast("車両を登録しました")};
 function timeString(n){n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")+":00"}function mins(v){const [h,m]=String(v||"00:00").split(":").map(Number);return h*60+m}function hhmm(v){return String(v||"00:00").slice(0,5)}function stopsFor(id){return (scheduleStopsCache[id]||[]).slice().sort((a,b)=>Number(a.stop_order)-Number(b.stop_order))}
@@ -72,7 +114,17 @@ function scheduleIsCurrent(s){
   const expected=ep.path.map(x=>String(x.id));
   return actual.length===expected.length && actual.every((id,i)=>id===expected[i]);
 }
-function routePath(routeId){const list=stations.filter(s=>s.route_id===routeId).slice().sort((a,b)=>Number(a.station_order)-Number(b.station_order));const up=list.filter(s=>s.terminal_direction==="上り終点"),down=list.filter(s=>s.terminal_direction==="下り終点");if(up.length!==1||down.length!==1)return {error:`${routeName(routeId)}：上り終点と下り終点をそれぞれ1駅ずつ設定してください。（現在：上り${up.length}駅・下り${down.length}駅）`};const ui=list.findIndex(s=>s.id===up[0].id),di=list.findIndex(s=>s.id===down[0].id);if(ui===di)return {error:"上り終点と下り終点は別の駅にしてください"};const path=list.slice(Math.min(ui,di),Math.max(ui,di)+1);if(path.length<2)return {error:"終点間に2駅以上必要です"};if(path[0].id!==up[0].id)path.reverse();return {path,up:up[0],down:down[0]}}
+function routePath(routeId){
+  const list=stations.filter(s=>String(s.route_id)===String(routeId)).slice().sort((a,b)=>Number(a.station_order)-Number(b.station_order));
+  const up=list.filter(s=>s.terminal_direction==="上り終点"),down=list.filter(s=>s.terminal_direction==="下り終点");
+  if(up.length!==1||down.length!==1)return {error:`${routeName(routeId)}：上り終点・下り終点を各1駅に設定してください（上り${up.length}駅／下り${down.length}駅）。「路線・駅・終点設定」で変更できます。`};
+  const ui=list.findIndex(s=>String(s.id)===String(up[0].id)),di=list.findIndex(s=>String(s.id)===String(down[0].id));
+  if(ui<0||di<0||ui===di)return {error:"上り終点と下り終点は別々の駅に設定してください。"};
+  const low=Math.min(ui,di),high=Math.max(ui,di),path=list.slice(low,high+1);
+  if(path.length<2)return {error:"終点間に2駅以上必要です。"};
+  if(path[0].id!==up[0].id)path.reverse();
+  return {path,up:up[0],down:down[0]};
+}
 function dirEndpoints(routeId,direction){const p=routePath(routeId);if(p.error)return null;return direction==="下り"?{start:p.up,end:p.down,path:p.path}:{start:p.down,end:p.up,path:[...p.path].reverse()}}
 function destination(routeId,direction){const x=dirEndpoints(routeId,direction);return x?.end.station_name||"終点未設定"}
 function renderSchedules(){if(!$('scheduleSummary'))return;const rid=$("scheduleRoute").value,rows=schedules.filter(s=>!rid||s.route_id===rid).slice().sort((a,b)=>String(a.departure_time).localeCompare(String(b.departure_time)));const down=rows.filter(s=>s.direction==="下り").length,up=rows.filter(s=>s.direction==="上り").length;$("scheduleSummary").innerHTML=`<div class="stat"><small>合計本数</small><strong>${rows.length}本</strong></div><div class="stat"><small>下り</small><strong>${down}本</strong></div><div class="stat"><small>上り</small><strong>${up}本</strong></div>`;$("scheduleRows").innerHTML=rows.map((s,i)=>{const st=stopsFor(s.id),first=st[0],last=st[st.length-1],stopNames=st.map(x=>stationName(x.station_id)).join(" → ");const current=scheduleIsCurrent(s);return `<tr><td>${i+1}</td><td><b>${hhmm(s.departure_time)}</b></td><td>${esc(s.train_number||"-")}</td><td><span class="badge ${s.direction==="下り"?"blue":"orange"}">${esc(s.direction)}</span></td><td>${esc(first?stationName(first.station_id):"未設定")}</td><td><b>${current?esc(destination(s.route_id,s.direction))+"行":"要再作成"}</b></td><td>${esc(last?stationName(last.station_id):"未設定")}</td><td>${hhmm(s.arrival_time)}</td><td title="${esc(stopNames)}">${st.length}駅 ${current?"":'<span class="badge orange">終点変更前のデータ</span>'}</td><td>${isAdmin?`<div class="schedule-edit"><input type="time" value="${hhmm(s.departure_time)}" data-time="${esc(s.id)}"><button data-save-time="${esc(s.id)}">保存</button></div>`:"管理者のみ"}</td></tr>`}).join("")||'<tr><td colspan="10" class="empty">時刻表がありません。</td></tr>'}
