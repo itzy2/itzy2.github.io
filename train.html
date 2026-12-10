@@ -7,16 +7,20 @@
 <style>
 :root{--bg:#f3f5f8;--panel:#fff;--nav:#101827;--text:#172033;--muted:#718096;--line:#e5e9f0;--blue:#2563eb;--green:#0d9668;--red:#dc3545;--orange:#e58b16}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans JP",sans-serif}header{height:64px;background:var(--nav);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.brand{font-size:19px;font-weight:800;letter-spacing:1px}.brand span{color:#60a5fa}.header-right{display:flex;align-items:center;gap:12px;font-size:12px}nav{background:#1a2639;display:flex;gap:5px;padding:8px 14px;overflow-x:auto}nav button{background:transparent;color:#cbd5e1;border:0;padding:11px 15px;border-radius:7px;white-space:nowrap;cursor:pointer}nav button.active,nav button:hover{background:#33445f;color:#fff}main{max-width:1300px;margin:auto;padding:22px}.page{display:none}.page.active{display:block}h1{font-size:23px;margin:5px 0 18px}h2{font-size:17px;margin:0 0 14px}p.sub{color:var(--muted);font-size:13px;margin-top:-10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 2px 8px #17203308}.metric{font-size:28px;font-weight:800;margin-top:9px}.metric-label{font-size:12px;color:var(--muted)}.panel{margin-bottom:17px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}button,.btn{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:10px 14px;font-weight:700;cursor:pointer;font-size:13px}button.secondary{background:#e9eef6;color:#26364c}button.danger{background:var(--red)}button.success{background:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}input,select{padding:10px;border:1px solid #d8dee8;border-radius:7px;background:#fff;color:var(--text);font-size:14px;max-width:100%}input:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}.form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.form input,.form select{flex:1;min-width:130px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f8fafc;color:#64748b;font-weight:700}.table-wrap{overflow-x:auto}.badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;background:#e8edf5;color:#34445b}.badge.green{background:#dcfce7;color:#166534}.badge.orange{background:#ffedd5;color:#9a3412}.badge.blue{background:#dbeafe;color:#1e40af}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.notice{padding:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:8px;font-size:13px;margin-bottom:14px}.board{background:#101827;color:#fff;border-radius:12px;padding:18px;overflow:hidden}.board-title{font-size:13px;color:#9db4d4;margin-bottom:13px}.board-row{padding:14px 5px;border-bottom:1px solid #34445f}.board-main{display:grid;grid-template-columns:90px 1fr 100px;gap:10px;align-items:center}.board-time{font-size:23px;font-weight:800;color:#facc15}.board-dest{font-size:18px;font-weight:800}.board-type{font-size:12px;color:#cbd5e1}.board-train{text-align:right;color:#93c5fd;font-size:12px}.board-stops{margin:8px 0 0 100px;color:#bfdbfe;font-size:12px;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}.stat{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:9px;padding:12px}.stat small{display:block;color:#64748b;font-size:11px}.stat strong{display:block;font-size:23px;margin-top:4px}.schedule-edit{display:flex;gap:6px;align-items:center;min-width:150px}.schedule-edit input{width:112px;min-width:112px;padding:7px}.schedule-table td{white-space:nowrap}.terminal-select{min-width:135px}.admin-only{display:none}#loginPanel{max-width:420px;margin:70px auto}#loginPanel .panel{padding:25px}#loginPanel input{width:100%;margin:7px 0}#loginPanel button{width:100%;margin-top:10px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:12px 20px;border-radius:9px;display:none;z-index:20;font-size:13px;max-width:90%}footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}@media(max-width:750px){main{padding:13px}.grid{grid-template-columns:repeat(2,1fr)}.board-main{grid-template-columns:68px 1fr 60px;gap:7px}.board-stops{margin-left:75px}.board-time{font-size:19px}.board-dest{font-size:16px}header{padding:0 13px}.brand{font-size:16px}.stats{gap:6px}.stat{padding:9px 7px}.stat strong{font-size:20px}}
+
+.trip-search-panel{padding:20px}.trip-search-grid{display:grid;grid-template-columns:minmax(180px,1fr) 44px minmax(180px,1fr) minmax(130px,.65fr) minmax(130px,.65fr) auto;gap:10px;align-items:end}.trip-search-grid label{display:flex;flex-direction:column;gap:6px;color:#475569;font-size:12px;font-weight:700}.trip-search-grid select,.trip-search-grid input{width:100%;min-width:0}.swap-button{height:40px;padding:0;background:#e9eef6;color:#26364c;font-size:20px}.search-trip-button{height:40px;white-space:nowrap}.trip-result{margin-top:16px}.trip-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}.trip-summary .stat strong{font-size:22px}.trip-route-card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin-top:14px}.trip-route-head{padding:15px 17px;background:#f8fafc;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.trip-route-head strong{font-size:16px}.trip-timeline{padding:16px 18px}.trip-point{display:grid;grid-template-columns:76px 22px 1fr;gap:10px;align-items:start;min-height:56px}.trip-point-time{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}.trip-point-marker{position:relative;display:flex;justify-content:center;height:100%;min-height:45px}.trip-point-marker:before{content:"";position:absolute;top:7px;bottom:-9px;width:3px;background:#cbd5e1;border-radius:3px}.trip-point-marker:after{content:"";position:absolute;top:5px;width:10px;height:10px;border-radius:50%;background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 1px #2563eb}.trip-point:last-child .trip-point-marker:before{display:none}.trip-point-name{font-weight:800}.trip-point-sub{font-size:12px;color:#64748b;margin-top:3px}.trip-ride{margin:0 0 13px 108px;padding:11px 13px;border-left:4px solid var(--line);background:#f8fafc;border-radius:0 8px 8px 0}.trip-ride-line{font-size:13px;font-weight:800}.trip-ride-detail{font-size:12px;color:#64748b;margin-top:4px;line-height:1.6}.trip-transfer{margin:0 0 13px 108px;padding:10px 13px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;color:#9a3412;font-size:12px}.trip-fare{font-size:25px!important;color:#0f766e}.trip-empty{padding:25px;text-align:center;color:var(--muted)}.route-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#334155;background:#f1f5f9;padding:4px 8px;border-radius:20px}.route-chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+@media(max-width:950px){.trip-search-grid{grid-template-columns:1fr 42px 1fr}.trip-search-grid label:nth-of-type(3),.trip-search-grid label:nth-of-type(4){grid-row:2}.search-trip-button{grid-column:1/-1}.trip-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.trip-search-grid{grid-template-columns:1fr 40px 1fr;gap:8px}.trip-search-grid label:nth-of-type(3){grid-column:1/2}.trip-search-grid label:nth-of-type(4){grid-column:2/4}.trip-point{grid-template-columns:58px 18px 1fr;gap:7px}.trip-ride,.trip-transfer{margin-left:83px}.trip-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.trip-timeline{padding:13px 10px}.trip-route-head{padding:12px}}
 </style></head><body>
 <header><div class="brand">RAILWAY <span>CONTROL</span></div><div class="header-right"><span id="connection">接続確認中</span><button class="secondary" id="loginButton">管理者ログイン</button></div></header>
 <nav><button class="active" data-page="dashboard">概要</button><button data-page="board">駅電光掲示板</button><button data-page="timetable">時刻表管理</button><button data-page="routes">路線・駅・終点設定</button><button data-page="trains">車両管理</button><button data-page="transfer">乗り換え案内</button></nav>
 <div id="loginPanel" style="display:none"><div class="panel"><h2>管理者ログイン</h2><p class="sub">登録済み管理者アカウントでログインしてください。</p><input id="loginEmail" type="email" placeholder="メールアドレス"><input id="loginPassword" type="password" placeholder="パスワード"><button id="doLogin">ログイン</button><button class="secondary" id="cancelLogin">戻る</button><p id="loginError" style="color:#dc3545;font-size:12px"></p></div></div>
 <main id="app">
-<section class="page active" id="dashboard"><h1>鉄道システム概要</h1><p class="sub">登録路線・駅・時刻表の状況を確認できます。運転操作機能はありません。</p><div class="grid"><div class="card"><div class="metric-label">登録路線</div><div class="metric" id="metricRoutes">0</div></div><div class="card"><div class="metric-label">登録駅</div><div class="metric" id="metricStations">0</div></div><div class="card"><div class="metric-label">時刻表本数</div><div class="metric" id="metricSchedules">0</div></div></div><div class="panel"><h2>路線別設定状況</h2><div class="table-wrap"><table><thead><tr><th>路線</th><th>駅数</th><th>上り終点</th><th>下り終点</th><th>時刻表</th></tr></thead><tbody id="dashboardRows"></tbody></table></div></div><div class="notice">終点は「路線・駅・終点設定」から管理者が設定します。設定した2駅を結ぶ駅順に沿って、時刻表と電光掲示板を作成します。</div></section>
+<section class="page active" id="dashboard"><h1>鉄道システム概要</h1><p class="sub">登録路線・駅・時刻表の状況を確認できます。運転操作機能はありません。</p><div class="grid"><div class="card"><div class="metric-label">登録路線</div><div class="metric" id="metricRoutes">0</div></div><div class="card"><div class="metric-label">登録駅</div><div class="metric" id="metricStations">0</div></div><div class="card"><div class="metric-label">時刻表本数</div><div class="metric" id="metricSchedules">0</div></div></div><div class="panel"><h2>路線別設定状況</h2><div class="table-wrap"><table><thead><tr><th>路線</th><th>駅数</th><th>上り終点</th><th>下り終点</th><th>時刻表</th></tr></thead><tbody id="dashboardRows"></tbody></table></div></div><div class="notice">上り終点から下り終点までを駅順で結び、下りは上り終点→下り終点、上りはその逆向きに固定します。駅順が重複している場合は時刻表を作成せずエラーを表示します。</div></section>
 <section class="page" id="board"><h1>駅電光掲示板</h1><p class="sub">選択した駅に停車する列車と、その列車の全停車駅を表示します。</p><div class="panel"><div class="form"><select id="boardRoute"></select><select id="boardStation"></select><button id="refreshBoard">更新</button></div><div class="board"><div class="board-title" id="boardHeading">駅　発車案内 / DEPARTURES</div><div id="boardRows"></div></div></div></section>
 <section class="page" id="timetable"><h1>時刻表管理</h1><p class="sub">管理者が上下の終点・運行時間を設定して時刻表を自動作成できます。</p><div class="panel"><h2>自動時刻表作成・時間設定</h2><div class="notice">駅の終点設定が必要です。上り終点・下り終点の間にある駅を駅順で結びます。終点を変更した場合、以前の時刻表は自動変更されません。必ず「時刻表を自動作成」で再作成してください。再作成前の古い時刻表は電光掲示板に表示しません。</div><div class="form"><select id="scheduleRoute"></select><label>運行開始 <input id="serviceStart" type="time" value="06:00"></label><label>運行終了 <input id="serviceEnd" type="time" value="22:00"></label><label>駅間走行（分） <input id="segmentMinutes" type="number" min="1" max="60" value="2" style="width:90px"></label><label>途中駅停車（分） <input id="dwellMinutes" type="number" min="0" max="30" value="1" style="width:90px"></label><label>終点折返し（分） <input id="turnbackMinutes" type="number" min="0" max="60" value="2" style="width:90px"></label><button class="admin-only" id="generateSchedule">時刻表を自動作成</button></div><p class="sub">発車時刻を個別に変更すると、その列車の全停車駅の時刻も同じ分だけ変更します。</p></div><div class="panel"><div class="spread"><h2>時刻表一覧</h2><button class="secondary" id="reloadSchedules">再読み込み</button></div><div class="row" style="margin:10px 0"><button class="secondary" id="printTimetable">時刻表を印刷</button><span class="badge">運賃：全線一律210円</span></div><div class="panel" style="background:#f8fafc"><h2>この路線の終着駅を変更</h2><div class="form"><label>下り終着駅 <select id="editDownTerminal"></select></label><label>上り終着駅 <select id="editUpTerminal"></select></label><button id="saveRouteTerminals" class="admin-only">終着駅を保存</button></div><p class="sub">ここで変更した終着駅は、駅の終点設定にも反映されます。変更後は時刻表を再作成してください。</p></div><div class="stats" id="scheduleSummary"></div><div class="table-wrap"><table class="schedule-table"><thead><tr><th>No.</th><th>発車</th><th>列車番号</th><th>方向</th><th>始発駅</th><th>行先</th><th>終着駅</th><th>到着</th><th>停車駅</th><th>時刻変更</th></tr></thead><tbody id="scheduleRows"></tbody></table></div></div></section>
 <section class="page" id="routes"><h1>路線・駅・終点設定</h1><div class="panel admin-only"><h2>路線を追加</h2><div class="form"><input id="routeCode" placeholder="路線コード 例 R01"><input id="routeName" placeholder="路線名"><input id="routeColor" type="color" value="#2563eb" style="max-width:65px"><button id="addRoute">路線を登録</button></div></div><div class="panel"><h2>登録路線</h2><div class="table-wrap"><table><thead><tr><th>コード</th><th>路線名</th><th>駅数</th><th>操作</th></tr></thead><tbody id="routeRows"></tbody></table></div></div><div class="panel admin-only"><div class="spread"><div><h2>標準終点の一括設定</h2><p class="sub">中央線・キッチン線・納戸線・沢坂線の標準終点を設定します。実行後も駅一覧から自由に変更できます。</p></div><button class="secondary" id="applyDefaultTerminals">標準終点を設定</button></div></div><div class="panel"><h2>駅を追加</h2><div class="form admin-only"><select id="stationRoute"></select><input id="stationCode" placeholder="駅コード"><input id="stationName" placeholder="駅名"><input id="stationOrder" type="number" min="1" placeholder="駅順"><label><input id="stationTransfer" type="checkbox"> 乗換駅</label><button id="addStation">駅を登録</button></div><p class="sub">初期設定：中央線＝玄関・台所／キッチン線＝納戸ゲートウェイ・台所／納戸線＝白坂・リビング／沢坂線＝白沢・白坂。初期設定後も、下の一覧で各駅の終点を自由に変更できます。上り終点・下り終点は各1駅です。</p><div class="table-wrap"><table><thead><tr><th>路線</th><th>駅順</th><th>駅名</th><th>駅コード</th><th>終点設定</th><th>設定保存</th><th>操作</th></tr></thead><tbody id="stationRows"></tbody></table></div></div></section>
-<section class="page" id="transfer"><h1>乗り換え案内</h1><p class="sub">登録済みの時刻表を使って、所要時間と乗り換え経路を案内します。</p><div class="panel"><div class="form"><label>出発駅 <select id="tripFrom"></select></label><label>到着駅 <select id="tripTo"></select></label><label>出発時刻 <input id="tripTime" type="time"></label><button id="searchTrip">経路を検索</button></div><div class="notice">運賃は乗車する路線数にかかわらず全線一律210円です。乗換時間は3分として計算します。</div><div id="tripResult" class="empty">出発駅と到着駅を選択して検索してください。</div></div></section>
+<section class="page" id="transfer"><h1>乗り換え案内</h1><p class="sub">登録済みの時刻表から、実際の発車時刻・乗車区間・乗換待ち時間を計算します。</p><div class="panel trip-search-panel"><div class="trip-search-grid"><label>出発駅<select id="tripFrom"></select></label><button type="button" class="swap-button" id="swapTrip" title="出発駅と到着駅を入れ替え">⇅</button><label>到着駅<select id="tripTo"></select></label><label>出発時刻<input id="tripTime" type="time"></label><label>乗換時間（分）<input id="transferMinutes" type="number" min="1" max="30" value="3"></label><button id="searchTrip" class="search-trip-button">経路を検索</button></div><div class="notice">時刻表に登録された便を使って検索します。駅名が同じ駅が複数路線にある場合、その駅同士を乗換駅として扱います。運賃は全線一律210円です。</div><div id="tripResult" class="empty">出発駅・到着駅・出発時刻を選択して「経路を検索」を押してください。</div></div></section>
 <section class="page" id="trains"><h1>車両管理</h1><div class="panel admin-only"><h2>車両を登録</h2><div class="form"><select id="trainRoute"></select><input id="trainCode" placeholder="車両番号"><input id="trainName" placeholder="車両名"><select id="trainType"><option>普通</option><option>快速</option><option>急行</option><option>特急</option></select><input id="trainCars" type="number" min="1" value="1" placeholder="両数"><input id="trainSpeed" type="number" min="1" value="60" placeholder="最高速度"><button id="addTrain">車両を登録</button></div></div><div class="panel"><h2>車両一覧</h2><div class="table-wrap"><table><thead><tr><th>路線</th><th>番号</th><th>車両名</th><th>種別</th><th>両数</th><th>最高速度</th><th>状態</th></tr></thead><tbody id="trainRows"></tbody></table></div></div></section>
 </main><footer>RAILWAY CONTROL SYSTEM</footer><div id="toast"></div>
 <script>
@@ -36,7 +40,7 @@ $("doLogin").onclick=async()=>{const email=$("loginEmail").value.trim(),password
 async function logout(){await sb.auth.signOut();session=null;isAdmin=false;updateAuthUI();await loadAll();toast("ログアウトしました")}
 async function checkAdmin(){isAdmin=false;if(session){const {data,error}=await sb.from("railway_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();isAdmin=!error&&!!data}updateAuthUI()}
 function updateAuthUI(){$("loginButton").textContent=session?"ログアウト":"管理者ログイン";document.querySelectorAll(".admin-only").forEach(e=>e.style.display=isAdmin?(e.tagName==="BUTTON"?"inline-block":(e.classList.contains("form")?"flex":"block")):"none");renderSchedules();renderStations()}
-async function loadAll(){if(!sb)return;try{const names=[sb.from("railway_routes").select("*").order("route_code"),sb.from("railway_stations").select("*").order("station_order"),sb.from("railway_trains").select("*").order("train_code"),sb.from("railway_schedules").select("*").eq("is_active",true).order("departure_time")];const rs=await Promise.all(names);for(const r of rs)if(r.error)throw r.error;[routes,stations,trains,schedules]=rs.map(r=>r.data||[]);await loadScheduleStops();fillSelectors();renderAll();renderTerminalEditors();renderTripSelectors();setConnection("● 接続中")}catch(e){console.error(e);setConnection("接続エラー");toast("読み込みエラー："+e.message)}}
+async function loadAll(){if(!sb)return;try{const names=[sb.from("railway_routes").select("*").order("route_code"),sb.from("railway_stations").select("*").order("route_id").order("station_order").order("station_code"),sb.from("railway_trains").select("*").order("train_code"),sb.from("railway_schedules").select("*").eq("is_active",true).order("departure_time")];const rs=await Promise.all(names);for(const r of rs)if(r.error)throw r.error;[routes,stations,trains,schedules]=rs.map(r=>r.data||[]);await loadScheduleStops();fillSelectors();renderAll();renderTerminalEditors();renderTripSelectors();setConnection("● 接続中")}catch(e){console.error(e);setConnection("接続エラー");toast("読み込みエラー："+e.message)}}
 
 const DEFAULT_TERMINAL_PAIRS=[
   {route:"中央線",up:"玄関",down:"台所"},
@@ -50,10 +54,10 @@ function fillSelectors(){["boardRoute","scheduleRoute","stationRoute","trainRout
 function updateBoardStations(){const rid=$("boardRoute").value,list=stations.filter(s=>s.route_id===rid),e=$("boardStation"),old=e.value;e.innerHTML='<option value="">駅を選択</option>'+list.map(s=>`<option value="${esc(s.id)}">${esc(s.station_name)}</option>`).join("");if(list.some(s=>s.id===old))e.value=old;else if(list.length)e.value=list[0].id}
 $("boardRoute").addEventListener("change",updateBoardStations);$("boardStation").addEventListener("change",renderBoard);$("scheduleRoute").addEventListener("change",renderSchedules);
 function renderAll(){renderDashboard();renderRoutes();renderStations();renderTrains();renderSchedules();renderBoard()}
-function terminalName(routeId,role){const s=stations.find(x=>x.route_id===routeId&&x.terminal_direction===role);return s?.station_name||"未設定"}
+function terminalName(routeId,role){const list=stations.filter(x=>String(x.route_id)===String(routeId)&&String(x.terminal_direction||"").trim()===role);return list.length===1?list[0].station_name:(list.length?"複数登録・要修正":"未設定")}
 function renderDashboard(){$("metricRoutes").textContent=routes.length;$("metricStations").textContent=stations.length;$("metricSchedules").textContent=schedules.length;$("dashboardRows").innerHTML=routes.map(r=>`<tr><td><b>${esc(r.route_name)}</b></td><td>${stations.filter(s=>s.route_id===r.id).length}駅</td><td>${esc(terminalName(r.id,"上り終点"))}</td><td>${esc(terminalName(r.id,"下り終点"))}</td><td>${schedules.filter(s=>s.route_id===r.id).length}本</td></tr>`).join("")||'<tr><td colspan="5" class="empty">路線がありません。</td></tr>'}
 function renderRoutes(){$("routeRows").innerHTML=routes.map(r=>`<tr><td>${esc(r.route_code)}</td><td><b>${esc(r.route_name)}</b></td><td>${stations.filter(s=>s.route_id===r.id).length}駅</td><td>${isAdmin?`<button class="danger" data-del-route="${esc(r.id)}">削除</button>`:"-"}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">路線がありません。</td></tr>'}
-function renderStations(){$("stationRows").innerHTML=stations.map(s=>`<tr><td>${esc(routeName(s.route_id))}</td><td>${s.station_order}</td><td><b>${esc(s.station_name)}</b></td><td>${esc(s.station_code)}</td><td><select class="terminal-select" data-terminal-select="${esc(s.id)}" ${isAdmin?"":"disabled"}><option value="なし" ${(!s.terminal_direction||s.terminal_direction==="なし")?"selected":""}>途中駅</option><option value="上り終点" ${s.terminal_direction==="上り終点"?"selected":""}>上り終点</option><option value="下り終点" ${s.terminal_direction==="下り終点"?"selected":""}>下り終点</option></select></td><td>${isAdmin?`<button data-save-terminal="${esc(s.id)}">保存</button>`:"-"}</td><td>${isAdmin?`<button class="danger" data-del-station="${esc(s.id)}">削除</button>`:"-"}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">駅が登録されていません。</td></tr>'}
+function renderStations(){$("stationRows").innerHTML=stations.map(s=>`<tr><td>${esc(routeName(s.route_id))}</td><td>${s.station_order}</td><td><b>${esc(s.station_name)}</b> ${s.is_transfer?'<span class="badge blue">乗換駅</span>':''}</td><td>${esc(s.station_code)}</td><td><select class="terminal-select" data-terminal-select="${esc(s.id)}" ${isAdmin?"":"disabled"}><option value="なし" ${(!s.terminal_direction||s.terminal_direction==="なし")?"selected":""}>途中駅</option><option value="上り終点" ${s.terminal_direction==="上り終点"?"selected":""}>上り終点</option><option value="下り終点" ${s.terminal_direction==="下り終点"?"selected":""}>下り終点</option></select></td><td>${isAdmin?`<button data-save-terminal="${esc(s.id)}">保存</button>`:"-"}</td><td>${isAdmin?`<button class="danger" data-del-station="${esc(s.id)}">削除</button>`:"-"}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">駅が登録されていません。</td></tr>'}
 $("addRoute").onclick=async()=>{if(!requireAdmin())return;const route_code=$("routeCode").value.trim(),route_name=$("routeName").value.trim(),color=$("routeColor").value;if(!route_code||!route_name){toast("路線コードと路線名を入力してください");return}const {error}=await sb.from("railway_routes").insert({route_code,route_name,color});if(error){toast(error.message);return}$("routeCode").value="";$("routeName").value="";await loadAll();toast("路線を登録しました")};
 $("routeRows").addEventListener("click",async e=>{const id=e.target.dataset.delRoute;if(!id||!requireAdmin())return;if(!confirm("この路線を削除しますか？"))return;const {error}=await sb.from("railway_routes").delete().eq("id",id);if(error){toast(error.message);return}await loadAll();toast("路線を削除しました")});
 $("addStation").onclick=async()=>{if(!requireAdmin())return;const route_id=$("stationRoute").value,station_code=$("stationCode").value.trim(),station_name=$("stationName").value.trim(),station_order=Number($("stationOrder").value),is_transfer=$("stationTransfer").checked;if(!route_id||!station_code||!station_name||!Number.isInteger(station_order)||station_order<1){toast("路線・駅コード・駅名・駅順を正しく入力してください");return}const {error}=await sb.from("railway_stations").insert({route_id,station_code,station_name,station_order,dwell_minutes:1,is_transfer,terminal_direction:"なし"});if(error){toast(error.message);return}$("stationCode").value=$("stationName").value=$("stationOrder").value="";$("stationTransfer").checked=false;await loadAll();toast("駅を登録しました")};
@@ -106,27 +110,55 @@ $("stationRows").addEventListener("click",async e=>{
 });
 function renderTrains(){$("trainRows").innerHTML=trains.map(t=>`<tr><td>${esc(routeName(t.route_id))}</td><td>${esc(t.train_code)}</td><td>${esc(t.train_name)}</td><td>${esc(t.train_type)}</td><td>${t.car_count}両</td><td>${t.max_speed_kmh}km/h</td><td>${t.is_active?'<span class="badge green">稼働</span>':'停止'}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">車両が登録されていません。</td></tr>'}
 $("addTrain").onclick=async()=>{if(!requireAdmin())return;const route_id=$("trainRoute").value,train_code=$("trainCode").value.trim(),train_name=$("trainName").value.trim(),train_type=$("trainType").value,car_count=Number($("trainCars").value),max_speed_kmh=Number($("trainSpeed").value);if(!route_id||!train_code||!train_name||car_count<1||max_speed_kmh<1){toast("車両情報を入力してください");return}if(trainForRoute(route_id)){toast("この路線には稼働車両が登録済みです");return}const {error}=await sb.from("railway_trains").insert({route_id,train_code,train_name,train_type,car_count,max_speed_kmh,capacity:100,is_active:true});if(error){toast(error.message);return}await loadAll();toast("車両を登録しました")};
-function timeString(n){n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")+":00"}function mins(v){const [h,m]=String(v||"00:00").split(":").map(Number);return h*60+m}function hhmm(v){return String(v||"00:00").slice(0,5)}function stopsFor(id){return (scheduleStopsCache[id]||[]).slice().sort((a,b)=>Number(a.stop_order)-Number(b.stop_order))}
-// 保存済み時刻表の停車駅順が、現在の明示的な終点設定と一致するか検査
-function scheduleIsCurrent(s){
-  const ep=dirEndpoints(s.route_id,s.direction);
-  if(!ep)return false;
-  const actual=stopsFor(s.id).map(x=>String(x.station_id));
-  const expected=ep.path.map(x=>String(x.id));
-  return actual.length===expected.length && actual.every((id,i)=>id===expected[i]);
+function timeString(n){n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")+":00"}function mins(v){const [h,m]=String(v||"00:00").split(":").map(Number);return h*60+m}function hhmm(v){return String(v||"00:00").slice(0,5)}function stopsFor(id){return (scheduleStopsCache[id]||[]).slice().sort((a,b)=>Number(a.stop_order)-Number(b.stop_order)||String(a.station_id).localeCompare(String(b.station_id))||String(a.id||"").localeCompare(String(b.id||"")))}
+// 駅順と終点を必ず決定的に並べる。駅順が重複している場合は推測せずエラーにする。
+function routeStationList(routeId){
+  return stations.filter(s=>String(s.route_id)===String(routeId)).slice().sort((a,b)=>{
+    const d=Number(a.station_order)-Number(b.station_order);
+    if(d!==0)return d;
+    const c=String(a.station_code||"").localeCompare(String(b.station_code||""),"ja");
+    if(c!==0)return c;
+    return String(a.id).localeCompare(String(b.id));
+  });
 }
 function routePath(routeId){
-  const list=stations.filter(s=>String(s.route_id)===String(routeId)).slice().sort((a,b)=>Number(a.station_order)-Number(b.station_order));
-  const up=list.filter(s=>s.terminal_direction==="上り終点"),down=list.filter(s=>s.terminal_direction==="下り終点");
-  if(up.length!==1||down.length!==1)return {error:`${routeName(routeId)}：上り終点・下り終点を各1駅に設定してください（上り${up.length}駅／下り${down.length}駅）。「路線・駅・終点設定」で変更できます。`};
-  const ui=list.findIndex(s=>String(s.id)===String(up[0].id)),di=list.findIndex(s=>String(s.id)===String(down[0].id));
-  if(ui<0||di<0||ui===di)return {error:"上り終点と下り終点は別々の駅に設定してください。"};
-  const low=Math.min(ui,di),high=Math.max(ui,di),path=list.slice(low,high+1);
-  if(path.length<2)return {error:"終点間に2駅以上必要です。"};
-  if(path[0].id!==up[0].id)path.reverse();
+  const list=routeStationList(routeId);
+  const up=list.filter(s=>String(s.terminal_direction||"").trim()==="上り終点");
+  const down=list.filter(s=>String(s.terminal_direction||"").trim()==="下り終点");
+  if(up.length!==1||down.length!==1){
+    return {error:`${routeName(routeId)}：上り終点・下り終点を各1駅に設定してください（上り${up.length}駅／下り${down.length}駅）。`};
+  }
+  if(String(up[0].id)===String(down[0].id))return {error:"上り終点と下り終点は別々の駅に設定してください。"};
+  const ui=list.findIndex(s=>String(s.id)===String(up[0].id));
+  const di=list.findIndex(s=>String(s.id)===String(down[0].id));
+  if(ui<0||di<0||ui===di)return {error:"終点駅を駅一覧から特定できません。"};
+  const low=Math.min(ui,di),high=Math.max(ui,di),between=list.slice(low,high+1);
+  const orders=between.map(s=>Number(s.station_order));
+  if(orders.some(n=>!Number.isFinite(n)))return {error:`${routeName(routeId)}：駅順が数値ではない駅があります。駅順を修正してください。`};
+  if(new Set(orders).size!==orders.length)return {error:`${routeName(routeId)}：終点間の駅順が重複しています。駅順を1駅ずつ異なる番号にしてください。`};
+  let path=between.slice();
+  if(String(path[0].id)!==String(up[0].id))path.reverse();
+  // 上り終点→下り終点の順に固定。配列の並びやDB取得順には依存しない。
+  if(String(path[0].id)!==String(up[0].id)||String(path[path.length-1].id)!==String(down[0].id)){
+    return {error:`${routeName(routeId)}：終点間の駅順を確定できません。`};
+  }
   return {path,up:up[0],down:down[0]};
 }
-function dirEndpoints(routeId,direction){const p=routePath(routeId);if(p.error)return null;return direction==="下り"?{start:p.up,end:p.down,path:p.path}:{start:p.down,end:p.up,path:[...p.path].reverse()}}
+function dirEndpoints(routeId,direction){
+  const p=routePath(routeId);if(p.error)return null;
+  if(direction==="下り")return {start:p.up,end:p.down,path:p.path.slice()};
+  if(direction==="上り")return {start:p.down,end:p.up,path:p.path.slice().reverse()};
+  return null;
+}
+function scheduleIsCurrent(s){
+  const ep=dirEndpoints(s.route_id,s.direction);if(!ep)return false;
+  const stopRows=stopsFor(s.id);
+  const actual=stopRows.map(x=>String(x.station_id));
+  const expected=ep.path.map(x=>String(x.id));
+  // stop_order が重複・欠番・逆順の便は有効扱いしない。
+  const orderIsValid=stopRows.every((x,i)=>Number(x.stop_order)===i+1);
+  return orderIsValid&&actual.length===expected.length&&actual.every((id,i)=>id===expected[i]);
+}
 function destination(routeId,direction){const x=dirEndpoints(routeId,direction);return x?.end.station_name||"終点未設定"}
 function renderSchedules(){if(!$('scheduleSummary'))return;const rid=$("scheduleRoute").value,rows=schedules.filter(s=>!rid||s.route_id===rid).slice().sort((a,b)=>String(a.departure_time).localeCompare(String(b.departure_time)));const down=rows.filter(s=>s.direction==="下り").length,up=rows.filter(s=>s.direction==="上り").length;$("scheduleSummary").innerHTML=`<div class="stat"><small>合計本数</small><strong>${rows.length}本</strong></div><div class="stat"><small>下り</small><strong>${down}本</strong></div><div class="stat"><small>上り</small><strong>${up}本</strong></div>`;$("scheduleRows").innerHTML=rows.map((s,i)=>{const st=stopsFor(s.id),first=st[0],last=st[st.length-1],stopNames=st.map(x=>stationName(x.station_id)).join(" → ");const current=scheduleIsCurrent(s);return `<tr><td>${i+1}</td><td><b>${hhmm(s.departure_time)}</b></td><td>${esc(s.train_number||"-")}</td><td><span class="badge ${s.direction==="下り"?"blue":"orange"}">${esc(s.direction)}</span></td><td>${esc(first?stationName(first.station_id):"未設定")}</td><td><b>${current?esc(destination(s.route_id,s.direction))+"行":"要再作成"}</b></td><td>${esc(last?stationName(last.station_id):"未設定")}</td><td>${hhmm(s.arrival_time)}</td><td title="${esc(stopNames)}">${st.length}駅 ${current?"":'<span class="badge orange">終点変更前のデータ</span>'}</td><td>${isAdmin?`<div class="schedule-edit"><input type="time" value="${hhmm(s.departure_time)}" data-time="${esc(s.id)}"><button data-save-time="${esc(s.id)}">保存</button></div>`:"管理者のみ"}</td></tr>`}).join("")||'<tr><td colspan="10" class="empty">時刻表がありません。</td></tr>'}
 async function generateSchedule(){if(!requireAdmin())return;const rid=$("scheduleRoute").value;if(!rid){toast("路線を選択してください");return}const p=routePath(rid);if(p.error){toast(p.error);return}const train=trainForRoute(rid);if(!train){toast("先に車両管理でこの路線の車両を1編成登録してください");return}const start=mins($("serviceStart").value),end=mins($("serviceEnd").value),run=Number($("segmentMinutes").value),dwell=Number($("dwellMinutes").value),turn=Number($("turnbackMinutes").value);if(end<=start||!Number.isInteger(run)||run<1||run>60||!Number.isInteger(dwell)||dwell<0||!Number.isInteger(turn)||turn<0){toast("運行時間・走行時間・停車時間を確認してください");return}const oneWay=(p.path.length-1)*run+Math.max(0,p.path.length-2)*dwell;if(start+oneWay+turn>end){toast(`上下運転を作成するには最低${oneWay+turn}分必要です。運行終了時刻を遅くしてください。`);return}if(!confirm(`${routeName(rid)}の時刻表を作成します。\n下り：${p.up.station_name} → ${p.down.station_name}\n上り：${p.down.station_name} → ${p.up.station_name}\n合計運行時間：${$("serviceStart").value}〜${$("serviceEnd").value}\n既存時刻表は置き換わります。よろしいですか？`))return;
@@ -142,13 +174,15 @@ $("refreshBoard").onclick=async()=>{await loadAll();renderBoard()};
 // 時刻表ページから終着駅を直接変更（DBの既存 terminal_direction を利用）
 function renderTerminalEditors(){
  const rid=$("scheduleRoute")?.value;if(!rid)return;
- const list=stations.filter(x=>String(x.route_id)===String(rid)).sort((a,b)=>Number(a.station_order)-Number(b.station_order));
+ const list=routeStationList(rid);
  for(const [id,role] of [["editDownTerminal","下り終点"],["editUpTerminal","上り終点"]]){
-  const el=$(id);if(!el)continue;const old=el.value;el.innerHTML='<option value="">駅を選択</option>'+list.map(x=>`<option value="${esc(x.id)}">${esc(x.station_name)}</option>`).join("");
-  const selected=list.find(x=>x.terminal_direction===role);el.value=list.some(x=>String(x.id)===old)?old:(selected?.id||"");
+  const el=$(id);if(!el)continue;
+  const selected=list.find(x=>String(x.terminal_direction||"").trim()===role);
+  el.innerHTML='<option value="">駅を選択</option>'+list.map(x=>`<option value="${esc(x.id)}">${esc(x.station_order)}　${esc(x.station_name)}</option>`).join("");
+  el.value=selected?String(selected.id):"";
  }
 }
-$("scheduleRoute").addEventListener("change",renderTerminalEditors);
+$("scheduleRoute").addEventListener("change",()=>{renderSchedules();renderTerminalEditors()});
 $("saveRouteTerminals").onclick=async()=>{
  if(!requireAdmin())return;const rid=$("scheduleRoute").value,down=$("editDownTerminal").value,up=$("editUpTerminal").value;
  if(!rid||!down||!up||down===up){toast("上り・下りに別々の駅を選択してください");return}
@@ -162,35 +196,153 @@ $("printTimetable").onclick=()=>window.print();
 // 印刷時は選択路線の時刻表を一覧印刷
 const printStyle=document.createElement("style");printStyle.textContent='@media print{header,nav,footer,#dashboard,#board,#routes,#trains,#transfer,#loginPanel,.admin-only,#reloadSchedules,#printTimetable,.schedule-edit,.notice{display:none!important}body{background:#fff}main{padding:0;max-width:none}.page{display:none!important}#timetable{display:block!important}.panel,.card{box-shadow:none;border:0;padding:6px}.table-wrap{overflow:visible}table{font-size:10px}th,td{padding:5px;border:1px solid #bbb}h1{font-size:18px}}';document.head.appendChild(printStyle);
 function renderTripSelectors(){
- const all=stations.slice().sort((a,b)=>a.station_name.localeCompare(b.station_name,'ja'));
- for(const id of ["tripFrom","tripTo"]){const el=$(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">駅を選択</option>'+all.map(x=>`<option value="${esc(x.id)}">${esc(x.station_name)}（${esc(routeName(x.route_id))}）</option>`).join("");if(all.some(x=>String(x.id)===old))el.value=old;}
+ const all=stations.slice().sort((a,b)=>routeName(a.route_id).localeCompare(routeName(b.route_id),"ja")||Number(a.station_order)-Number(b.station_order)||String(a.id).localeCompare(String(b.id)));
+ for(const id of ["tripFrom","tripTo"]){
+  const el=$(id);if(!el)continue;const old=el.value;
+  el.innerHTML='<option value="">駅を選択してください</option>'+all.map(x=>`<option value="${esc(x.id)}">${esc(x.station_name)}（${esc(routeName(x.route_id))}）</option>`).join("");
+  if(all.some(x=>String(x.id)===String(old)))el.value=old;
+ }
+ if(!$("tripTime").value){const d=new Date();$("tripTime").value=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+}
+function normalizeStationName(value){return String(value||"").normalize("NFKC").replace(/[\s　]/g,"").trim()}
+function timeLabel(absMinutes){const n=((Math.round(absMinutes)%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function timeDiff(a,b){let d=mins(b)-mins(a);if(d<0)d+=1440;return d}
+function buildTripGraph(transferMinutes){
+ const rideEdges=[],transferEdges=[];
+ for(const sch of schedules){
+  if(!sch.is_active||!scheduleIsCurrent(sch))continue;
+  const st=stopsFor(sch.id).filter(x=>x.is_stop!==false);
+  if(st.length<2)continue;
+  // 1本の列車について、途中駅から途中駅まで乗車できる全区間を作る。
+  // これにより別列車の停車時刻を誤ってつなぐことを防ぐ。
+  for(let i=0;i<st.length-1;i++){
+   for(let j=i+1;j<st.length;j++){
+    const a=stations.find(x=>String(x.id)===String(st[i].station_id));
+    const b=stations.find(x=>String(x.id)===String(st[j].station_id));
+    if(!a||!b)continue;
+    const dep=mins(hhmm(st[i].departure_time));
+    const arr=mins(hhmm(st[j].arrival_time));
+    const duration=timeDiff(timeLabel(dep),timeLabel(arr));
+    if(duration<=0)continue;
+    rideEdges.push({kind:"ride",from:String(a.id),to:String(b.id),fromName:a.station_name,toName:b.station_name,routeId:sch.route_id,route:routeName(sch.route_id),routeColor:routes.find(r=>String(r.id)===String(sch.route_id))?.color||"#2563eb",trainNumber:sch.train_number||"",trainType:sch.train_type||"普通",direction:sch.direction||"",scheduleId:String(sch.id),departureMin:dep,arrivalMin:arr,duration});
+   }
+  }
+ }
+ // 異なる路線に同じ駅名がある場合だけ、同一駅の乗換リンクを作成。
+ const groups=new Map();
+ stations.forEach(st=>{const key=normalizeStationName(st.station_name);if(!key)return;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(st)});
+ for(const group of groups.values()){
+  const routeIds=new Set(group.map(x=>String(x.route_id)));
+  if(routeIds.size<2)continue;
+  for(let i=0;i<group.length;i++)for(let j=0;j<group.length;j++){
+   if(i===j||String(group[i].route_id)===String(group[j].route_id))continue;
+   transferEdges.push({kind:"transfer",from:String(group[i].id),to:String(group[j].id),fromName:group[i].station_name,toName:group[j].station_name,duration:transferMinutes,route:"乗換"});
+  }
+ }
+ const edges=[...rideEdges,...transferEdges],byFrom=new Map();
+ for(const edge of edges){if(!byFrom.has(edge.from))byFrom.set(edge.from,[]);byFrom.get(edge.from).push(edge)}
+ return {rideEdges,transferEdges,edges,byFrom};
+}
+function earliestDeparture(departureMin,absoluteNow){
+ const day=Math.floor(absoluteNow/1440),candidate=day*1440+departureMin;
+ return candidate+1e-7<absoluteNow?candidate+1440:candidate;
+}
+function findBestJourney(fromId,toId,startMinute,transferMinutes){
+ const graph=buildTripGraph(transferMinutes);
+ const dist=new Map(stations.map(x=>[String(x.id),Infinity]));
+ const transferCount=new Map(stations.map(x=>[String(x.id),Infinity]));
+ const previous=new Map();const visited=new Set();
+ dist.set(String(fromId),startMinute);transferCount.set(String(fromId),0);
+ for(let count=0;count<stations.length;count++){
+  let current=null,best=Infinity,bestTransfers=Infinity;
+  for(const [id,t] of dist){if(visited.has(id))continue;const tc=transferCount.get(id)??Infinity;if(t<best||(t===best&&tc<bestTransfers)){current=id;best=t;bestTransfers=tc}}
+  if(current===null||!Number.isFinite(best))break;
+  if(current===String(toId))break;
+  visited.add(current);
+  for(const e of (graph.byFrom.get(current)||[])){
+   let depart=best,arrive,wait=0,transferDelta=0;
+   if(e.kind==="transfer"){
+    arrive=best+e.duration;transferDelta=1;
+   }else{
+    depart=earliestDeparture(e.departureMin,best);
+    wait=depart-best;
+    // 毎日運行する時刻表として翌日分まで探索。24時間を超える待ちは採用しない。
+    if(wait>1440)continue;
+    const duration=e.duration;
+    arrive=depart+duration;
+   }
+   const candidateTransfers=bestTransfers+transferDelta;
+   const old=dist.get(e.to)??Infinity,oldTransfers=transferCount.get(e.to)??Infinity;
+   if(arrive<old||(arrive===old&&candidateTransfers<oldTransfers)){
+    dist.set(e.to,arrive);transferCount.set(e.to,candidateTransfers);
+    previous.set(e.to,{from:current,edge:e,depart,arrive,wait});
+   }
+  }
+ }
+ const finish=dist.get(String(toId));
+ if(!Number.isFinite(finish))return {error:"この出発時刻で利用できる経路が見つかりません。時刻表・終点設定・乗換駅の登録を確認してください。"};
+ const path=[];let cursor=String(toId),guard=0;
+ while(cursor!==String(fromId)&&guard++<=stations.length+5){const p=previous.get(cursor);if(!p)return {error:"経路を復元できませんでした。駅・時刻表データを確認してください。"};path.unshift(p);cursor=p.from;}
+ if(cursor!==String(fromId))return {error:"経路が循環しています。時刻表データを確認してください。"};
+ // 同じ列車の連続区間を1つの乗車区間にまとめる。
+ const legs=[];
+ for(const item of path){const e=item.edge,last=legs[legs.length-1];
+  if(e.kind==="ride"&&last&&last.kind==="ride"&&last.scheduleId===e.scheduleId&&last.to===e.from){last.to=e.to;last.toName=e.toName;last.arrive=item.arrive;last.duration=last.arrive-last.depart;}
+  else legs.push({kind:e.kind,from:e.from,to:e.to,fromName:e.fromName,toName:e.toName,route:e.route,routeId:e.routeId,routeColor:e.routeColor,trainNumber:e.trainNumber,trainType:e.trainType,direction:e.direction,scheduleId:e.scheduleId,depart:item.depart,arrive:item.arrive,wait:item.wait||0,duration:e.duration});
+ }
+ const ride=legs.filter(x=>x.kind==="ride").reduce((n,x)=>n+x.duration,0);
+ const waiting=legs.filter(x=>x.kind==="ride").reduce((n,x)=>n+x.wait,0);
+ const walking=legs.filter(x=>x.kind==="transfer").reduce((n,x)=>n+x.duration,0);
+ return {legs,arrival:finish,total:finish-startMinute,ride,waiting,walking,transfers:legs.filter(x=>x.kind==="transfer").length,graph};
+}
+function renderJourneyResult(from,to,start,result){
+ const fmt=timeLabel;
+ const rideLegs=result.legs.filter(x=>x.kind==="ride");
+ let html=`<div class="trip-summary">
+  <div class="stat"><small>到着時刻</small><strong>${fmt(result.arrival)}</strong></div>
+  <div class="stat"><small>所要時間</small><strong>${result.total}分</strong></div>
+  <div class="stat"><small>乗換回数</small><strong>${result.transfers}回</strong></div>
+  <div class="stat"><small>乗車時間</small><strong>${result.ride}分</strong></div>
+  <div class="stat"><small>運賃</small><strong class="trip-fare">210円</strong></div>
+ </div>`;
+ html+=`<div class="trip-route-card"><div class="trip-route-head"><div><strong>${esc(from.station_name)} → ${esc(to.station_name)}</strong><div class="trip-point-sub">${fmt(start)} 出発予定 ・ ${fmt(result.arrival)} 到着予定</div></div><span class="badge green">経路が見つかりました</span></div><div class="trip-timeline">`;
+ html+=`<div class="trip-point"><div class="trip-point-time">${fmt(start)}</div><div class="trip-point-marker"></div><div><div class="trip-point-name">${esc(from.station_name)} 出発</div><div class="trip-point-sub">${esc(routeName(from.route_id))}</div></div></div>`;
+ for(const leg of result.legs){
+  if(leg.kind==="transfer"){
+   html+=`<div class="trip-transfer"><b>${esc(leg.fromName)}で乗り換え</b><br>駅構内移動の目安：約${leg.duration}分</div>`;
+   continue;
+  }
+  const chip=`<span class="route-chip"><i style="background:${esc(leg.routeColor||"#2563eb")}"></i>${esc(leg.route)}</span>`;
+  html+=`<div class="trip-ride" style="border-left-color:${esc(leg.routeColor||"#2563eb")}"><div class="trip-ride-line">${chip} ${esc(leg.trainType)} ${esc(leg.trainNumber)}</div><div class="trip-ride-detail">${esc(leg.direction)}　${esc(leg.fromName)} ${fmt(leg.depart)} 発 → ${esc(leg.toName)} ${fmt(leg.arrive)} 着<br>乗車時間 ${leg.duration}分${leg.wait?` ・発車待ち ${leg.wait}分`:""}</div></div>`;
+  html+=`<div class="trip-point"><div class="trip-point-time">${fmt(leg.arrive)}</div><div class="trip-point-marker"></div><div><div class="trip-point-name">${esc(leg.toName)} ${leg.to===String(to.id)?"到着":""}</div><div class="trip-point-sub">${esc(leg.route)} ・ ${esc(leg.trainNumber)}</div></div></div>`;
+ }
+ html+=`</div><div class="trip-route-head"><div><strong>合計 ${result.total}分</strong><div class="trip-point-sub">乗車 ${result.ride}分 ・ 待ち時間 ${result.waiting}分 ・ 乗換移動 ${result.walking}分</div></div><strong class="trip-fare">運賃 210円</strong></div></div>`;
+ $("tripResult").innerHTML=html;
 }
 function tripSearch(){
  const from=stations.find(x=>String(x.id)===$("tripFrom").value),to=stations.find(x=>String(x.id)===$("tripTo").value);
- if(!from||!to){$("tripResult").textContent="出発駅と到着駅を選択してください。";return}
- if(String(from.id)===String(to.id)){ $("tripResult").textContent="出発駅と到着駅が同じです。";return; }
- const start=mins($("tripTime").value||new Date().toTimeString().slice(0,5));
- // 各路線の有効な便から、駅間所要時間を作成。駅名が同じ駅を乗換駅として扱う。
- const edges=[];
- for(const sch of schedules){if(!scheduleIsCurrent(sch))continue;const st=stopsFor(sch.id);for(let i=0;i<st.length-1;i++){
-  const a=stations.find(x=>String(x.id)===String(st[i].station_id)),b=stations.find(x=>String(x.id)===String(st[i+1].station_id));if(!a||!b)continue;
-  const dur=Math.max(1,mins(hhmm(st[i+1].arrival_time))-mins(hhmm(st[i].departure_time)));
-  edges.push({from:String(a.id),to:String(b.id),fromName:a.station_name,toName:b.station_name,route:routeName(sch.route_id),duration:dur,departure:mins(hhmm(st[i].departure_time)),arrival:mins(hhmm(st[i+1].arrival_time)),routeId:sch.route_id});
- }}
- // 同名駅間は徒歩乗換3分のリンクとして扱う
- const byName={};stations.forEach(x=>(byName[x.station_name]??=[]).push(x));Object.values(byName).forEach(group=>{for(let i=0;i<group.length;i++)for(let j=0;j<group.length;j++)if(i!==j)edges.push({from:String(group[i].id),to:String(group[j].id),transfer:true,duration:3,fromName:group[i].station_name,toName:group[j].station_name,route:"乗換"})});
- // 最短所要時間の簡易探索（便の発車時刻待ちも反映）
- const dist={},prev={},used=new Set();stations.forEach(x=>dist[String(x.id)]=Infinity);dist[String(from.id)]=start;
- for(let n=0;n<stations.length;n++){let cur=null,best=Infinity;for(const id in dist)if(!used.has(id)&&dist[id]<best){best=dist[id];cur=id}if(cur===null||cur===String(to.id))break;used.add(cur);
-  for(const e of edges.filter(x=>x.from===cur)){let depart=best,arrive;if(e.transfer){arrive=best+e.duration}else{let wait=e.departure-best;if(wait<0)wait+=1440;if(wait>720)continue;depart=best+wait;arrive=depart+e.duration}if(arrive<dist[e.to]){dist[e.to]=arrive;prev[e.to]={from:cur,edge:e,depart,arrive}}}
- }
- let cur=String(to.id);if(!Number.isFinite(dist[cur])){$("tripResult").innerHTML='<div class="empty">この出発駅から到着駅への経路が見つかりません。時刻表と乗換駅名を確認してください。</div>';return}
- const legs=[];while(cur!==String(from.id)){const p=prev[cur];if(!p)break;legs.unshift(p);cur=p.from}
- const fmt=n=>String(Math.floor((n%1440)/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');const ride=legs.reduce((a,x)=>a+(x.edge.transfer?0:x.edge.duration),0),transfers=legs.filter(x=>x.edge.transfer).length,total=Math.round(dist[String(to.id)]-start);
- $("tripResult").innerHTML=`<div class="stats"><div class="stat"><small>所要時間</small><strong>${total}分</strong></div><div class="stat"><small>乗換回数</small><strong>${transfers}回</strong></div><div class="stat"><small>運賃</small><strong>210円</strong></div></div><div class="panel"><b>${esc(from.station_name)} → ${esc(to.station_name)}</b><ol>${legs.map(x=>`<li style="margin:9px 0">${x.edge.transfer?`<b>${esc(x.edge.fromName)}で乗り換え</b>（約3分）`:`${esc(x.edge.route)}：${esc(x.edge.fromName)} ${fmt(x.depart)} 発 → ${esc(x.edge.toName)} ${fmt(x.arrive)} 着（${x.edge.duration}分）`}</li>`).join('')}</ol><p><b>合計所要時間：約${total}分／運賃210円</b></p></div>`;
+ if(!from||!to){$("tripResult").innerHTML='<div class="trip-empty">出発駅と到着駅を選択してください。</div>';return}
+ if(String(from.id)===String(to.id)){$("tripResult").innerHTML='<div class="trip-empty">出発駅と到着駅が同じです。</div>';return}
+ const startValue=$("tripTime").value||timeLabel(new Date().getHours()*60+new Date().getMinutes());
+ const start=mins(startValue),transferMinutes=Number($("transferMinutes").value||3);
+ if(!Number.isInteger(transferMinutes)||transferMinutes<1||transferMinutes>30){$("tripResult").innerHTML='<div class="trip-empty">乗換時間は1〜30分で指定してください。</div>';return}
+ const result=findBestJourney(from.id,to.id,start,transferMinutes);
+ if(result.error){$("tripResult").innerHTML=`<div class="trip-empty">${esc(result.error)}</div>`;return}
+ renderJourneyResult(from,to,start,result);
 }
 $("searchTrip").onclick=tripSearch;
+$("swapTrip").onclick=()=>{const a=$("tripFrom").value;$("tripFrom").value=$("tripTo").value;$("tripTo").value=a;};
+$("searchTrip").onclick=tripSearch;
 
-async function init(){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data}=await sb.auth.getSession();session=data.session;if(session)await checkAdmin();await loadAll();sb.auth.onAuthStateChange(async(_event,s)=>{session=s;if(session)await checkAdmin();else{isAdmin=false;updateAuthUI()}await loadAll()});setInterval(async()=>{await loadAll()},60000)}
+async function init(){
+ try{
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data,error}=await sb.auth.getSession();if(error)throw error;
+  session=data.session;if(session)await checkAdmin();
+  await loadAll();
+  sb.auth.onAuthStateChange(async(_event,s)=>{session=s;if(session)await checkAdmin();else{isAdmin=false;updateAuthUI()}await loadAll()});
+  setInterval(async()=>{await loadAll()},60000);
+ }catch(e){console.error(e);setConnection("接続エラー");toast("初期化エラー："+(e.message||e));}
+}
 init();
 </script></body></html>
