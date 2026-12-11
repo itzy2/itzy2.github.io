@@ -6,9 +6,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#f3f5f8;--panel:#fff;--nav:#101827;--text:#172033;--muted:#718096;--line:#e5e9f0;--blue:#2563eb;--green:#0d9668;--red:#dc3545;--orange:#e58b16}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans JP",sans-serif}header{height:64px;background:var(--nav);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.brand{font-size:19px;font-weight:800;letter-spacing:1px}.brand span{color:#60a5fa}.header-right{display:flex;align-items:center;gap:12px;font-size:12px}nav{background:#1a2639;display:flex;gap:5px;padding:8px 14px;overflow-x:auto}nav button{background:transparent;color:#cbd5e1;border:0;padding:11px 15px;border-radius:7px;white-space:nowrap;cursor:pointer}nav button.active,nav button:hover{background:#33445f;color:#fff}main{max-width:1300px;margin:auto;padding:22px}.page{display:none}.page.active{display:block}h1{font-size:23px;margin:5px 0 18px}h2{font-size:17px;margin:0 0 14px}p.sub{color:var(--muted);font-size:13px;margin-top:-10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 2px 8px #17203308}.metric{font-size:28px;font-weight:800;margin-top:9px}.metric-label{font-size:12px;color:var(--muted)}.panel{margin-bottom:17px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}button,.btn{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:10px 14px;font-weight:700;cursor:pointer;font-size:13px}button.secondary{background:#e9eef6;color:#26364c}button.danger{background:var(--red)}button.success{background:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}input,select{padding:10px;border:1px solid #d8dee8;border-radius:7px;background:#fff;color:var(--text);font-size:14px;max-width:100%}input:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}.form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.form input,.form select{flex:1;min-width:130px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f8fafc;color:#64748b;font-weight:700}.table-wrap{overflow-x:auto}.badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;background:#e8edf5;color:#34445b}.badge.green{background:#dcfce7;color:#166534}.badge.orange{background:#ffedd5;color:#9a3412}.badge.blue{background:#dbeafe;color:#1e40af}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.notice{padding:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:8px;font-size:13px;margin-bottom:14px}.board{background:#101827;color:#fff;border-radius:12px;padding:18px;overflow:hidden}.board-title{font-size:13px;color:#9db4d4;margin-bottom:13px}.board-row{padding:14px 5px;border-bottom:1px solid #34445f}.board-main{display:grid;grid-template-columns:90px 1fr 100px;gap:10px;align-items:center}.board-time{font-size:23px;font-weight:800;color:#facc15}.board-dest{font-size:18px;font-weight:800}.board-type{font-size:12px;color:#cbd5e1}.board-train{text-align:right;color:#93c5fd;font-size:12px}.board-stops{margin:8px 0 0 100px;color:#bfdbfe;font-size:12px;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}.stat{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:9px;padding:12px}.stat small{display:block;color:#64748b;font-size:11px}.stat strong{display:block;font-size:23px;margin-top:4px}.schedule-edit{display:flex;gap:6px;align-items:center;min-width:150px}.schedule-edit input{width:112px;min-width:112px;padding:7px}.schedule-table td{white-space:nowrap}.terminal-select{min-width:135px}.admin-only{display:none}.status-error{color:#b91c1c;font-weight:700}.status-ok{color:#15803d;font-weight:700}.route-path{font-size:12px;color:#64748b;line-height:1.7}.form label{display:flex;align-items:center;gap:6px;font-size:13px}.schedule-table td{vertical-align:middle}.alert-error{padding:12px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px;margin:10px 0}#loginPanel{max-width:420px;margin:70px auto}#loginPanel .panel{padding:25px}#loginPanel input{width:100%;margin:7px 0}#loginPanel button{width:100%;margin-top:10px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:12px 20px;border-radius:9px;display:none;z-index:20;font-size:13px;max-width:90%}footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}@media(max-width:750px){main{padding:13px}.grid{grid-template-columns:repeat(2,1fr)}.board-main{grid-template-columns:68px 1fr 60px;gap:7px}.board-stops{margin-left:75px}.board-time{font-size:19px}.board-dest{font-size:16px}header{padding:0 13px}.brand{font-size:16px}.stats{gap:6px}.stat{padding:9px 7px}.stat strong{font-size:20px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans JP",sans-serif}header{height:64px;background:var(--nav);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.brand{font-size:19px;font-weight:800;letter-spacing:1px}.brand span{color:#60a5fa}.header-right{display:flex;align-items:center;gap:12px;font-size:12px}nav{background:#1a2639;display:flex;gap:5px;padding:8px 14px;overflow-x:auto}nav button{background:transparent;color:#cbd5e1;border:0;padding:11px 15px;border-radius:7px;white-space:nowrap;cursor:pointer}nav button.active,nav button:hover{background:#33445f;color:#fff}main{max-width:1300px;margin:auto;padding:22px}.page{display:none}.page.active{display:block}h1{font-size:23px;margin:5px 0 18px}h2{font-size:17px;margin:0 0 14px}p.sub{color:var(--muted);font-size:13px;margin-top:-10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 2px 8px #17203308}.metric{font-size:28px;font-weight:800;margin-top:9px}.metric-label{font-size:12px;color:var(--muted)}.panel{margin-bottom:17px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}button,.btn{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:10px 14px;font-weight:700;cursor:pointer;font-size:13px}button.secondary{background:#e9eef6;color:#26364c}button.danger{background:var(--red)}button.success{background:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}input,select{padding:10px;border:1px solid #d8dee8;border-radius:7px;background:#fff;color:var(--text);font-size:14px;max-width:100%}input:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}.form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.form input,.form select{flex:1;min-width:130px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f8fafc;color:#64748b;font-weight:700}.table-wrap{overflow-x:auto}.badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;background:#e8edf5;color:#34445b}.badge.green{background:#dcfce7;color:#166534}.badge.orange{background:#ffedd5;color:#9a3412}.badge.blue{background:#dbeafe;color:#1e40af}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.notice{padding:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:8px;font-size:13px;margin-bottom:14px}.board{background:#101827;color:#fff;border-radius:12px;padding:18px;overflow:hidden}.board-title{font-size:13px;color:#9db4d4;margin-bottom:13px}.board-row{padding:14px 5px;border-bottom:1px solid #34445f}.board-main{display:grid;grid-template-columns:90px 1fr 100px;gap:10px;align-items:center}.board-time{font-size:23px;font-weight:800;color:#facc15}.board-dest{font-size:18px;font-weight:800}.board-type{font-size:12px;color:#cbd5e1}.board-train{text-align:right;color:#93c5fd;font-size:12px}.board-stops{margin:8px 0 0 100px;color:#bfdbfe;font-size:12px;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}.stat{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:9px;padding:12px}.stat small{display:block;color:#64748b;font-size:11px}.stat strong{display:block;font-size:23px;margin-top:4px}.schedule-edit{display:flex;gap:6px;align-items:center;min-width:150px}.schedule-edit input{width:112px;min-width:112px;padding:7px}.schedule-table td{white-space:nowrap}.terminal-select{min-width:135px}.admin-only{display:none}.status-error{color:#b91c1c;font-weight:700}.status-ok{color:#15803d;font-weight:700}#adminStatus{font-size:11px;white-space:nowrap}.route-path{font-size:12px;color:#64748b;line-height:1.7}.form label{display:flex;align-items:center;gap:6px;font-size:13px}.schedule-table td{vertical-align:middle}.alert-error{padding:12px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px;margin:10px 0}#loginPanel{max-width:420px;margin:70px auto}#loginPanel .panel{padding:25px}#loginPanel input{width:100%;margin:7px 0}#loginPanel button{width:100%;margin-top:10px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:12px 20px;border-radius:9px;display:none;z-index:20;font-size:13px;max-width:90%}footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}@media(max-width:750px){main{padding:13px}.grid{grid-template-columns:repeat(2,1fr)}.board-main{grid-template-columns:68px 1fr 60px;gap:7px}.board-stops{margin-left:75px}.board-time{font-size:19px}.board-dest{font-size:16px}header{padding:0 13px}.brand{font-size:16px}.stats{gap:6px}.stat{padding:9px 7px}.stat strong{font-size:20px}}
 </style></head><body>
-<header><div class="brand">RAILWAY <span>CONTROL</span></div><div class="header-right"><span id="connection">接続確認中</span><button class="secondary" id="loginButton">管理者ログイン</button></div></header>
+<header><div class="brand">RAILWAY <span>CONTROL</span></div><div class="header-right"><span id="connection">接続確認中</span><span id="adminStatus">権限確認中</span><button class="secondary" id="loginButton">管理者ログイン</button></div></header>
 <nav><button class="active" data-page="dashboard">概要</button><button data-page="board">駅電光掲示板</button><button data-page="timetable">時刻表管理</button><button data-page="routes">路線・駅・番線設定</button><button data-page="trains">車両管理</button><button data-page="transfer">乗り換え案内</button></nav>
 <div id="loginPanel" style="display:none"><div class="panel"><h2>管理者ログイン</h2><p class="sub">登録済み管理者アカウントでログインしてください。</p><input id="loginEmail" type="email" placeholder="メールアドレス"><input id="loginPassword" type="password" placeholder="パスワード"><button id="doLogin">ログイン</button><button class="secondary" id="cancelLogin">戻る</button><p id="loginError" style="color:#dc3545;font-size:12px"></p></div></div>
 <main id="app">
@@ -43,8 +43,41 @@ function showLogin(){$("loginPanel").style.display="block";$("app").style.displa
 $("loginButton").onclick=()=>session?logout():showLogin();$("cancelLogin").onclick=hideLogin;
 $("doLogin").onclick=async()=>{const email=$("loginEmail").value.trim(),password=$("loginPassword").value;$("loginError").textContent="";if(!email||!password){$("loginError").textContent="メールアドレスとパスワードを入力してください。";return}const {data,error}=await sb.auth.signInWithPassword({email,password});if(error){$("loginError").textContent=error.message;return}session=data.session;await checkAdmin();hideLogin();await loadAll()};
 async function logout(){await sb.auth.signOut();session=null;isAdmin=false;updateAuthUI();await loadAll();toast("ログアウトしました")}
-async function checkAdmin(){isAdmin=false;if(session){const {data,error}=await sb.from("railway_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();isAdmin=!error&&!!data}updateAuthUI()}
-function updateAuthUI(){$("loginButton").textContent=session?"ログアウト":"管理者ログイン";document.querySelectorAll(".admin-only").forEach(e=>e.style.display=isAdmin?(e.tagName==="BUTTON"?"inline-block":(e.classList.contains("form")?"flex":"block")):"none");renderSchedules();renderStations()}
+async function checkAdmin(){
+  isAdmin=false;
+  if(session){
+    const {data,error}=await sb.from("railway_admins")
+      .select("user_id,display_name")
+      .eq("user_id",session.user.id)
+      .maybeSingle();
+    if(error){
+      console.error("管理者権限の確認に失敗:",error);
+      $("adminStatus").textContent="管理者権限を確認できません";
+      $("adminStatus").className="status-error";
+      toast("ログイン済みですが管理者権限を確認できません："+error.message);
+    }else if(data){
+      isAdmin=true;
+      $("adminStatus").textContent="管理者："+(data.display_name||"登録済み");
+      $("adminStatus").className="status-ok";
+    }else{
+      $("adminStatus").textContent="ログイン中・管理者未登録";
+      $("adminStatus").className="status-error";
+      toast("ログインはできていますが、このアカウントは railway_admins に登録されていません。");
+    }
+  }else{
+    $("adminStatus").textContent="未ログイン";
+    $("adminStatus").className="";
+  }
+  updateAuthUI();
+}
+function updateAuthUI(){
+  $("loginButton").textContent=session?"ログアウト":"管理者ログイン";
+  document.querySelectorAll(".admin-only").forEach(e=>{
+    e.style.display=isAdmin?(e.tagName==="BUTTON"?"inline-block":(e.classList.contains("form")?"flex":"block")):"none";
+  });
+  renderSchedules();
+  renderStations();
+}
 async function loadAll(){
   if(!sb)return;
   try{
@@ -120,21 +153,7 @@ function renderDashboard(){
     return `<tr><td><b>${esc(r.route_name)}</b><div class="route-path">${state}</div></td><td>${stations.filter(s=>String(s.route_id)===String(r.id)).length}駅</td><td>${esc(terminalName(r.id,"上り終点"))}</td><td>${esc(terminalName(r.id,"下り終点"))}</td><td>${schedules.filter(s=>String(s.route_id)===String(r.id)).length}本</td></tr>`;
   }).join("")||'<tr><td colspan="5" class="empty">路線がありません。</td></tr>';
 }
-function renderRoutes(){$("routeRows").innerHTML=routes.map(r=>`<tr><td>${esc(r.route_code)}</td><td><b>${esc(r.route_name)}</b></td><td>${stations.filter(s=>s.route_id===r.id).length}駅</td><td>${isAdmin?`<button class="danger" data-del-route="${esc(r.id)}">削除</button>`:"-"}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">路線がありません。</td></tr>'}
-function renderStations(){
-  $("stationRows").innerHTML=stations.map(s=>`<tr>
-    <td>${esc(routeName(s.route_id))}</td>
-    <td><div class="row"><input type="number" min="1" step="1" value="${esc(s.station_order)}" data-station-order="${esc(s.id)}" ${isAdmin?"":"disabled"} style="width:78px;min-width:78px;padding:7px"><button class="secondary" data-save-order="${esc(s.id)}" ${isAdmin?"":"disabled"}>保存</button></div></td>
-    <td><b>${esc(s.station_name)}</b></td><td>${esc(s.station_code)}</td>
-    <td><label><input type="checkbox" data-transfer-select="${esc(s.id)}" ${s.is_transfer===true?"checked":""} ${isAdmin?"":"disabled"}> 乗換駅</label></td>
-    <td>${isAdmin?`<button class="secondary" data-save-transfer="${esc(s.id)}">保存</button>`:"-"}</td>
-    <td><select class="terminal-select" data-terminal-select="${esc(s.id)}" ${isAdmin?"":"disabled"}><option value="なし" ${(!s.terminal_direction||s.terminal_direction==="なし")?"selected":""}>途中駅</option><option value="上り終点" ${s.terminal_direction==="上り終点"?"selected":""}>上り終点</option><option value="下り終点" ${s.terminal_direction==="下り終点"?"selected":""}>下り終点</option></select></td>
-    <td>${isAdmin?`<button data-save-terminal="${esc(s.id)}">保存</button>`:"-"}</td>
-    <td>${isAdmin?`<button class="danger" data-del-station="${esc(s.id)}">削除</button>`:"-"}</td>
-  </tr>`).join("")||'<tr><td colspan="9" class="empty">駅が登録されていません。</td></tr>';
-}
 $("addRoute").onclick=async()=>{if(!requireAdmin())return;const route_code=$("routeCode").value.trim(),route_name=$("routeName").value.trim(),color=$("routeColor").value;if(!route_code||!route_name){toast("路線コードと路線名を入力してください");return}const {error}=await sb.from("railway_routes").insert({route_code,route_name,color});if(error){toast(error.message);return}$("routeCode").value="";$("routeName").value="";await loadAll();toast("路線を登録しました")};
-$("routeRows").addEventListener("click",async e=>{const id=e.target.dataset.delRoute;if(!id||!requireAdmin())return;if(!confirm("この路線を削除しますか？"))return;const {error}=await sb.from("railway_routes").delete().eq("id",id);if(error){toast(error.message);return}await loadAll();toast("路線を削除しました")});
 $("addStation").onclick=async()=>{if(!requireAdmin())return;const route_id=$("stationRoute").value,station_code=$("stationCode").value.trim(),station_name=$("stationName").value.trim(),station_order=Number($("stationOrder").value),is_transfer=$("stationTransfer").checked;if(!route_id||!station_code||!station_name||!Number.isInteger(station_order)||station_order<1){toast("路線・駅コード・駅名・駅順を正しく入力してください");return}if(stations.some(x=>String(x.route_id)===String(route_id)&&Number(x.station_order)===station_order)){toast("この路線ではその駅順がすでに使われています。別の番号にしてください。");return}const {error}=await sb.from("railway_stations").insert({route_id,station_code,station_name,station_order,dwell_minutes:1,is_transfer,terminal_direction:"なし"});if(error){toast(error.message);return}$("stationCode").value=$("stationName").value=$("stationOrder").value="";$("stationTransfer").checked=false;await loadAll();toast("駅を登録しました")};
 $("applyDefaultTerminals").onclick=async()=>{
   if(!requireAdmin())return;
@@ -154,56 +173,6 @@ $("applyDefaultTerminals").onclick=async()=>{
   await loadAll();toast("標準終点を設定しました。駅一覧からいつでも変更できます。");
 };
 
-$("stationRows").addEventListener("click",async e=>{
-  const transferId=e.target.dataset.saveTransfer;
-  if(transferId){
-    if(!requireAdmin())return;
-    const checkbox=document.querySelector(`[data-transfer-select="${CSS.escape(transferId)}"]`);
-    const result=await sb.from("railway_stations").update({is_transfer:!!checkbox?.checked}).eq("id",transferId);
-    if(result.error){toast("乗換駅設定の保存エラー："+result.error.message);return;}
-    await loadAll();toast("乗換駅設定を保存しました。");return;
-  }
-  const orderId=e.target.dataset.saveOrder;
-  if(orderId){
-    if(!requireAdmin())return;
-    const station=stations.find(x=>String(x.id)===String(orderId));
-    const input=document.querySelector(`[data-station-order="${CSS.escape(orderId)}"]`);
-    const next=Number(input?.value);
-    if(!station||!Number.isInteger(next)||next<1){toast("駅順は1以上の整数で入力してください。");return;}
-    if(stations.some(x=>String(x.route_id)===String(station.route_id)&&String(x.id)!==String(orderId)&&Number(x.station_order)===next)){toast("同じ路線に同じ駅順がすでにあります。別の番号にしてください。");return;}
-    const updated=await sb.from("railway_stations").update({station_order:next}).eq("id",orderId);
-    if(updated.error){toast("駅順の保存エラー："+updated.error.message);return;}
-    await loadAll();toast("駅順を保存しました。時刻表を再作成してください。");return;
-  }
-  const sid=e.target.dataset.saveTerminal;
-  if(sid){
-    if(!requireAdmin())return;
-    const sel=document.querySelector(`[data-terminal-select="${CSS.escape(sid)}"]`);
-    const value=sel?.value;
-    const station=stations.find(x=>String(x.id)===String(sid));
-    if(!station||!value)return;
-    // 同一路線の同じ方向は必ず1駅だけ。更新対象の駅自身の旧設定も解除してから保存。
-    const clear=await sb.from("railway_stations").update({terminal_direction:"なし"}).eq("route_id",station.route_id).eq("terminal_direction",value);
-    if(clear.error){toast("既存終点の解除エラー："+clear.error.message);return;}
-    const own=await sb.from("railway_stations").update({terminal_direction:"なし"}).eq("id",sid);
-    if(own.error){toast("駅設定の解除エラー："+own.error.message);return;}
-    if(value!=="なし"){
-      const set=await sb.from("railway_stations").update({terminal_direction:value}).eq("id",sid);
-      if(set.error){toast("終点設定エラー："+set.error.message);return;}
-    }
-    await loadAll();
-    toast(value==="なし"?"途中駅に変更しました":"終点を変更しました。時刻表は新しい終点で再作成してください。");
-    return;
-  }
-  const del=e.target.dataset.delStation;
-  if(del&&requireAdmin()){
-    if(!confirm("この駅を削除しますか？関連する停車駅データがある場合は先に時刻表を削除してください。"))return;
-    const {error}=await sb.from("railway_stations").delete().eq("id",del);
-    if(error){toast(error.message);return;}
-    await loadAll();toast("駅を削除しました");
-  }
-});
-function renderTrains(){$("trainRows").innerHTML=trains.map(t=>`<tr><td>${esc(routeName(t.route_id))}</td><td>${esc(t.train_code)}</td><td>${esc(t.train_name)}</td><td>${esc(t.train_type)}</td><td>${t.car_count}両</td><td>${t.max_speed_kmh}km/h</td><td>${t.is_active?'<span class="badge green">稼働</span>':'停止'}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">車両が登録されていません。</td></tr>'}
 $("addTrain").onclick=async()=>{if(!requireAdmin())return;const route_id=$("trainRoute").value,train_code=$("trainCode").value.trim(),train_name=$("trainName").value.trim(),train_type=$("trainType").value,car_count=Number($("trainCars").value),max_speed_kmh=Number($("trainSpeed").value);if(!route_id||!train_code||!train_name||car_count<1||max_speed_kmh<1){toast("車両情報を入力してください");return}if(trainForRoute(route_id)){toast("この路線には稼働車両が登録済みです");return}const {error}=await sb.from("railway_trains").insert({route_id,train_code,train_name,train_type,car_count,max_speed_kmh,capacity:100,is_active:true});if(error){toast(error.message);return}await loadAll();toast("車両を登録しました")};
 function timeString(n){n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")+":00";}
 function mins(v){const [h,m]=String(v||"00:00").split(":").map(Number);return h*60+m;}
@@ -263,23 +232,8 @@ function scheduleIsCurrent(schedule){
   const expected=ep.path.map(x=>String(x.id));
   return actual.length===expected.length&&actual.every((id,i)=>id===expected[i]);
 }
-function renderSchedules(){
-  if(!$("scheduleSummary"))return;
-  const rid=$("scheduleRoute").value;
-  const rows=schedules.filter(s=>!rid||String(s.route_id)===String(rid)).slice().sort((a,b)=>String(a.departure_time).localeCompare(String(b.departure_time))||String(a.id).localeCompare(String(b.id)));
-  const down=rows.filter(s=>s.direction==="下り").length,up=rows.filter(s=>s.direction==="上り").length;
-  $("scheduleSummary").innerHTML=`<div class="stat"><small>合計本数</small><strong>${rows.length}本</strong></div><div class="stat"><small>下り</small><strong>${down}本</strong></div><div class="stat"><small>上り</small><strong>${up}本</strong></div>`;
-  $("scheduleRows").innerHTML=rows.map((s,i)=>{
-    const st=stopsFor(s.id),first=st[0],last=st[st.length-1],stopNames=st.map(x=>stationName(x.station_id)).join(" → ");
-    const current=scheduleIsCurrent(s),savedDestination=last?stationName(last.station_id):"未設定";
-    const intended=destination(s.route_id,s.direction);
-    return `<tr><td>${i+1}</td><td><b>${hhmm(s.departure_time)}</b></td><td>${esc(s.train_number||"-")}</td><td><span class="badge ${s.direction==="下り"?"blue":"orange"}">${esc(s.direction)}</span></td><td>${esc(first?stationName(first.station_id):"未設定")}</td><td><b>${esc(intended)}行</b>${current?"":' <span class="badge orange">要再作成</span>'}</td><td>${esc(savedDestination)}${current?"":'<br><small style="color:#d97706">保存済み旧データ</small>'}</td><td>${hhmm(s.arrival_time)}</td><td title="${esc(stopNames)}">${st.length}駅</td><td>${isAdmin?`<div class="schedule-edit"><input type="time" value="${hhmm(s.departure_time)}" data-time="${esc(s.id)}"><button data-save-time="${esc(s.id)}">保存</button></div>`:"管理者のみ"}</td></tr>`;
-  }).join("")||'<tr><td colspan="10" class="empty">時刻表がありません。</td></tr>';
-}
 // 時刻表の自動生成は行いません。便・停車駅は管理者が手動登録します。
 $("reloadSchedules").onclick=loadAll;
-async function saveScheduleTime(id){if(!requireAdmin())return;const input=document.querySelector(`[data-time="${CSS.escape(id)}"]`),s=schedules.find(x=>x.id===id);if(!s||!input?.value)return toast("変更する時刻を入力してください");let delta=mins(input.value)-mins(hhmm(s.departure_time));if(delta>720)delta-=1440;if(delta< -720)delta+=1440;if(!delta)return toast("時刻に変更はありません");const stops=stopsFor(id);for(const st of stops){const upd={arrival_time:timeString(mins(hhmm(st.arrival_time))+delta),departure_time:timeString(mins(hhmm(st.departure_time))+delta)};const r=await sb.from("railway_schedule_stops").update(upd).eq("id",st.id);if(r.error){toast("停車駅時刻の更新エラー："+r.error.message);return}}const r=await sb.from("railway_schedules").update({departure_time:timeString(mins(input.value)),arrival_time:timeString(mins(hhmm(s.arrival_time))+delta)}).eq("id",id);if(r.error){toast("時刻表更新エラー："+r.error.message);return}toast("発車時刻と全停車駅の時刻を変更しました");await loadAll()}
-$("scheduleRows").addEventListener("click",e=>{const id=e.target.dataset.saveTime;if(id)saveScheduleTime(id)});
 function renderBoard(){
   const rid=$("boardRoute").value,sid=$("boardStation").value;
   const station=stations.find(s=>String(s.id)===String(sid));
